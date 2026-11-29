@@ -301,8 +301,12 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </style>
 <style>
 .tp-letter-task :is(.tp-title, .tp-title-badge) { color: var(--green) }
-.tp-letter-label { display: block; margin-bottom: 5px; font-family: var(--serif) }
-.tp-letter-list { width: 100%; min-height: 8em; padding: 8px; border: 1px solid #705a40; background: #fffdf3; color: var(--ink); font: 1rem/1.4 var(--mono); resize: vertical }
+.tp-letter-label, .tp-letter-instructions { display: block; margin: 0 0 6px; font-family: var(--serif) }
+.tp-letter-input { width: 100%; min-height: 38px; padding: 6px 8px; border: 1px solid #705a40; background: #fffdf3; color: var(--ink); font: 1rem var(--mono) }
+.tp-letter-row { display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: center; gap: 8px; margin-bottom: 5px }
+.tp-letter-row label { color: var(--green); font: bold 1.25rem var(--mono); text-align: center }
+.tp-letter-input[aria-invalid="true"] { border-color: var(--red) }
+.tp-secret-error { margin: 6px 0 0; color: var(--red); font-family: var(--serif) }
 .tp-animation { display: block; width: min(300px, 92%); height: auto; margin: 0 auto 12px; border-radius: 4px }
 </style>
 </head>
@@ -378,7 +382,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </dialog>
 
 <script src="tree.js?v=winter-layout"></script>
-<script src="data.js?v=cambridge-2026"></script>
+<script src="data.js?v=cambridge-letters"></script>
 <script>
 (function(){
   "use strict";
@@ -616,8 +620,10 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const d = DOORS[day - 1];
     const name = NAMES[day] || "Window " + day;
     const letters = d.letterList
-      ? '<label class="tp-letter-label" for="tpLetters">Your words (one per line)</label>' +
-        '<textarea class="tp-letter-list" id="tpLetters" rows="5"></textarea>' : "";
+      ? '<div id="tpSecret"><label class="tp-letter-label" for="tpSecretWord">Enter the Word of the Year</label>' +
+        '<input class="tp-letter-input" id="tpSecretWord" type="text" autocomplete="off" spellcheck="false" aria-describedby="tpSecretError">' +
+        '<p class="tp-secret-error" id="tpSecretError" role="status"></p></div>' +
+        '<div id="tpLetters" hidden><p class="tp-letter-instructions">Write one word per letter. Link each word to the article’s theme.</p></div>' : "";
     const guidance = '<p class="tp-level" id="tpLevel">' + esc(d.b1) + '</p>';
     const animation = d.animation
       ? '<img class="tp-animation" src="' + esc(d.animation.src) + '" alt="' + esc(d.animation.alt) +
@@ -652,10 +658,45 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 
     page.classList.toggle("tp-letter-task", Boolean(d.letterList));
     if (d.letterList) {
+      const secret = el("#tpSecret");
+      const input = el("#tpSecretWord");
+      const error = el("#tpSecretError");
       const list = el("#tpLetters");
-      const key = "adv26.house.day" + day + ".letters";
-      list.value = load(key, "");
-      list.addEventListener("input", () => save(key, list.value));
+      const key = "adv26.house.day" + day + ".letterWords";
+      const previous = load(key, null);
+
+      function showLetters(word, words, focus = false) {
+        for (const [i, letter] of Array.from(word.toUpperCase()).entries()) {
+          const row = document.createElement("div");
+          row.className = "tp-letter-row";
+          row.innerHTML = '<label for="tpLetter' + i + '">' + esc(letter) + '</label>' +
+            '<input class="tp-letter-input" id="tpLetter' + i + '" type="text" autocomplete="off" aria-label="Word starting with ' + esc(letter) + '">';
+          const field = row.lastElementChild;
+          field.value = words[i] || "";
+          field.addEventListener("input", () => {
+            const value = field.value.trim();
+            const valid = !value || /^[a-z]+(?:[-’'][a-z]+)*$/i.test(value) && value[0].toUpperCase() === letter;
+            field.setAttribute("aria-invalid", String(!valid));
+            words[i] = field.value;
+            save(key, words);
+          });
+          list.append(row);
+        }
+        save(key, words);
+        secret.hidden = true;
+        list.hidden = false;
+        if (focus) list.querySelector("input").focus();
+      }
+
+      if (Array.isArray(previous)) showLetters(d.letterList, previous);
+      input.addEventListener("input", () => {
+        const word = input.value.trim().toLowerCase();
+        if (word === d.letterList) {
+          showLetters(word, [], true);
+        } else {
+          error.textContent = word.length >= d.letterList.length ? "Look at the headline." : "";
+        }
+      });
       el("#tpAns").setAttribute("aria-describedby", "tpLevel");
     }
     const ta = el("#tpAns");

@@ -16,9 +16,9 @@ window.ADVENT = {
   doors: [
     {
       d: 1, wd: "вт", type: "trend", min: 8, title: "Word of the Year",
-      task: "Find Cambridge’s 2026 Word of the Year. For each letter, write one word that starts with it and connects to the theme.",
+      task: "Find Cambridge’s 2026 Word of the Year.",
       b1: "Why did Cambridge choose it? Use one detail from the article and explain how your most surprising word fits.",
-      letterList: true,
+      letterList: "human",
       animation: { src: "assets/day-01.webp", alt: "Snow falls around a red mailbox." },
       links: [
         { label: "Read the Cambridge article", href: "https://www.cambridgeenglish.org/news/view/human-is-the-cambridge-dictionary-word-of-the-year-2026/" }
