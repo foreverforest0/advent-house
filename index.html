@@ -282,7 +282,7 @@ body::before{
 .snowball.active{opacity:1}
 .snowball.thrown{transition:transform .45s cubic-bezier(.2,.7,.3,1), opacity .3s}
 </style>
-<link rel="stylesheet" href="tree.css?v=advent-village-seamless">
+<link rel="stylesheet" href="tree.css?v=street-sprites">
 <style>
 .village-motion image { animation: none; }
 .turtle-crossing { animation: turtle-crossing 15s linear infinite; }
@@ -300,7 +300,7 @@ body::before{
 }
 @keyframes turtle-step { from { transform: translateY(1px) rotate(-1.5deg) } to { transform: translateY(-2px) rotate(1.5deg) } }
 @keyframes raccoon-tail { from { transform: rotate(-9deg) } to { transform: rotate(10deg) } }
-@keyframes car-head { 0%, 18% { transform: rotate(-7deg) translateX(-1px) } 70%, 100% { transform: rotate(8deg) translateX(2px) } }
+@keyframes car-head { 0%, 18% { transform: rotate(-2deg) } 70%, 100% { transform: rotate(2deg) } }
 @keyframes walk-step { from { transform: translate(-.45px, 0) rotate(-1deg) } to { transform: translate(.65px, -1px) rotate(1deg) } }
 @keyframes walk-forward { 0%, 100% { transform: translate(0, 0) } 55%, 75% { transform: translate(2px, -.5px) } }
 .garland-blink { filter: drop-shadow(0 0 2.5px #ffd879) drop-shadow(0 0 5px #ffb654aa); animation: garland-glimmer 3.2s var(--light-delay) ease-in-out infinite; }
@@ -317,63 +317,15 @@ body::before{
 
 <div class="stage" id="stage">
   <div class="village" id="houseWrapper">
-    <img class="village-art" src="assets/advent-village.png" width="1672" height="941" alt="Snowy Advent village with a fir tree and numbered windows">
+    <img class="village-art" fetchpriority="high" src="assets/motion/street.jpg" width="1672" height="941" alt="Snowy Advent village with a fir tree and numbered windows">
     <svg class="village-motion" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true">
-      <defs>
-        <radialGradient id="villageFeather">
-          <stop offset="65%" stop-color="white"/>
-          <stop offset="100%" stop-color="white" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="turtle-patch-edge">
-          <stop stop-color="white" stop-opacity="0"/><stop offset="12%" stop-color="white"/>
-          <stop offset="87%" stop-color="white"/><stop offset="100%" stop-color="white" stop-opacity="0"/>
-        </linearGradient>
-        <linearGradient id="turtle-patch-height" x2="0" y2="1">
-          <stop stop-color="white" stop-opacity="0"/><stop offset="9%" stop-color="white"/>
-          <stop offset="91%" stop-color="white"/><stop offset="100%" stop-color="white" stop-opacity="0"/>
-        </linearGradient>
-        <mask id="turtle-patch-horizontal" maskUnits="userSpaceOnUse" x="1044" y="663" width="157" height="181">
-          <rect x="1044" y="663" width="157" height="181" fill="url(#turtle-patch-edge)"/>
-        </mask>
-        <mask id="turtle-patch-vertical" maskUnits="userSpaceOnUse" x="1044" y="663" width="157" height="181">
-          <rect x="1044" y="663" width="157" height="181" fill="url(#turtle-patch-height)"/>
-        </mask>
-        <clipPath id="turtle-patch-crosswalk">
-          <path d="M1143 749L1201 752V775L1129 772ZM1116 795L1201 799V821L1103 819Z"/>
-        </clipPath>
-        <clipPath id="turtle-cutout"><path d="M1064 778 Q1063 752 1080 733 Q1095 714 1125 715 L1138 710 Q1136 699 1146 690 L1145 680 L1154 684 L1158 676 L1167 687 Q1185 687 1174 707 L1161 722 L1154 735 Q1169 743 1180 749 L1180 755 L1177 817 L1171 822 L1168 817 L1170 762 Q1158 759 1148 767 L1142 804 L1138 817 Q1131 825 1125 819 L1125 801 L1110 801 L1107 819 Q1103 827 1097 821 L1095 800 L1082 799 Q1066 803 1064 778Z"/></clipPath>
-        <clipPath id="tail-cutout"><path d="M1356 773 Q1339 780 1320 769 Q1303 762 1291 774 Q1277 766 1260 773 L1254 766 Q1264 754 1274 752 Q1289 736 1311 742 Q1329 742 1340 750 L1364 760Z"/></clipPath>
-        <mask id="village-car-left" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941"><ellipse cx="744" cy="729" rx="31" ry="28" fill="url(#villageFeather)"/></mask>
-        <mask id="village-car-right" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941"><ellipse cx="821" cy="735" rx="31" ry="26" fill="url(#villageFeather)"/></mask>
-        <mask id="village-walk-left" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941"><ellipse cx="494" cy="685" rx="34" ry="39" fill="url(#villageFeather)"/></mask>
-        <mask id="village-walk-middle" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941"><ellipse cx="560" cy="681" rx="31" ry="44" fill="url(#villageFeather)"/></mask>
-        <mask id="village-walk-right" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941"><ellipse cx="635" cy="680" rx="34" ry="46" fill="url(#villageFeather)"/></mask>
-        <mask id="village-walk-group" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941"><ellipse cx="551" cy="606" rx="123" ry="60" fill="url(#villageFeather)"/></mask>
-        <mask id="village-frog" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941"><ellipse cx="970" cy="624" rx="34" ry="45" fill="url(#villageFeather)"/></mask>
-        <mask id="village-rabbit" maskUnits="userSpaceOnUse" x="0" y="0" width="1672" height="941"><ellipse cx="1528" cy="635" rx="35" ry="52" fill="url(#villageFeather)"/></mask>
-      </defs>
-      <g mask="url(#turtle-patch-horizontal)">
-        <g mask="url(#turtle-patch-vertical)">
-          <image href="assets/advent-village.png" width="1672" height="941" transform="translate(-4076 0) scale(5 1)"/>
-          <g clip-path="url(#turtle-patch-crosswalk)">
-            <path d="M1080 749H1210V831H1080Z" fill="#deddd6"/>
-            <image href="assets/advent-village.png" width="1672" height="941" transform="translate(37 -57)" opacity=".25"/>
-          </g>
-        </g>
-      </g>
-      <g class="turtle-crossing">
-        <g class="turtle-step"><g clip-path="url(#turtle-cutout)"><image href="assets/advent-village.png" width="1672" height="941"/></g></g>
-      </g>
-      <g clip-path="url(#tail-cutout)"><image href="assets/advent-village.png" width="1672" height="941" transform="translate(0 -46)"/></g>
-      <g class="raccoon-tail" style="transform-origin:1358px 767px"><g clip-path="url(#tail-cutout)"><image href="assets/advent-village.png" width="1672" height="941"/></g></g>
-      <g mask="url(#village-car-left)"><g class="car-head" style="--motion-delay:-.8s;transform-origin:746px 751px"><image href="assets/advent-village.png" width="1672" height="941"/></g></g>
-      <g mask="url(#village-car-right)"><g class="car-head" style="--motion-delay:-2.1s;transform-origin:823px 755px"><image href="assets/advent-village.png" width="1672" height="941"/></g></g>
-      <g mask="url(#village-walk-left)"><g class="walk-step" style="--motion-delay:0s;transform-origin:493px 664px"><image href="assets/advent-village.png" width="1672" height="941"/></g></g>
-      <g mask="url(#village-walk-middle)"><g class="walk-step" style="--motion-delay:-.32s;transform-origin:559px 658px"><image href="assets/advent-village.png" width="1672" height="941"/></g></g>
-      <g mask="url(#village-walk-right)"><g class="walk-step" style="--motion-delay:-.61s;transform-origin:637px 653px"><image href="assets/advent-village.png" width="1672" height="941"/></g></g>
-      <g mask="url(#village-walk-group)"><g class="walk-forward" style="--motion-delay:0s;transform-origin:555px 667px"><image href="assets/advent-village.png" width="1672" height="941"/></g></g>
-      <g mask="url(#village-frog)"><g class="car-head" style="--motion-delay:-.5s;transform-origin:973px 653px"><image href="assets/advent-village.png" width="1672" height="941"/></g></g>
-      <g mask="url(#village-rabbit)"><g class="car-head" style="--motion-delay:-1.6s;transform-origin:1526px 672px"><image href="assets/advent-village.png" width="1672" height="941"/></g></g>
+      <g class="car-head" style="transform-origin:746px 751px;--motion-delay:-0s"><image href="assets/motion/passenger.png" x="719" y="705" width="52" height="46"/></g>
+      <g class="car-head" style="transform-origin:823px 755px;--motion-delay:-0.33s"><image href="assets/motion/driver.png" x="798" y="711" width="50" height="37"/></g>
+      <g class="walk-step" style="transform-origin:512px 704px;--motion-delay:-0.66s"><image href="assets/motion/boot1.png" x="510" y="703" width="15" height="19"/></g>
+      <g class="walk-step" style="transform-origin:574px 703px;--motion-delay:-0.99s"><image href="assets/motion/boot2.png" x="570" y="702" width="15" height="21"/></g>
+      <g class="walk-step" style="transform-origin:652px 701px;--motion-delay:-1.32s"><image href="assets/motion/boot3.png" x="649" y="700" width="15" height="17"/></g>
+      <g class="raccoon-tail" style="transform-origin:1358px 767px;--motion-delay:-1.6500000000000001s"><image href="assets/motion/tail.png" x="1258" y="739" width="108" height="41"/></g>
+      <g class="turtle-crossing"><g class="turtle-step" style="transform-origin:1118px 797px;--motion-delay:-1.98s"><image href="assets/motion/turtle.png" x="1062" y="676" width="121" height="149"/></g></g>
     </svg>
     <button class="village-tree" id="treeHome" type="button" aria-label="Christmas tree" hidden>
       <span class="village-ornaments" id="homeBranches"></span>
@@ -405,10 +357,10 @@ body::before{
   <h1 id="treeTitle">Christmas Tree</h1>
   <button class="tree-button tree-back" id="treeBack" type="button">← Back</button>
   <button class="tree-tools" id="treeTools" type="button" aria-label="Draw an ornament">
-    <img src="assets/pencil.png" alt="">
+    <img loading="lazy" src="assets/pencil.png" alt="">
   </button>
   <div class="tree-branches" id="treeBranches">
-    <img src="assets/tree.png" alt="Christmas tree">
+    <img loading="lazy" src="assets/tree.png" alt="Christmas tree">
   </div>
   <p class="tree-status" id="treeStatus" role="status"></p>
 </section>
@@ -523,7 +475,7 @@ body::before{
   /* ---------- SOUND ---------- */
   let ac = null;
   const paperSound = new Audio("assets/window-tear.mp3");
-  paperSound.preload = "auto";
+  paperSound.preload = "none";
   function audio(){
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     if (!AudioContext) return null;

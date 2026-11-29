@@ -282,7 +282,7 @@ body { background: #252e50 }
     content: "";
     grid-column: 1;
     place-self: stretch;
-    background-image: url("assets/advent-village.png");
+    background-image: url("assets/motion/street.jpg");
     background-size: 100% 6500%;
     background-repeat: no-repeat;
     pointer-events: none;
@@ -314,5 +314,5 @@ body { background: #252e50 }
 .countdown { top: 31px; height: 34px; border: 0; background: transparent; color: #fff4df; pointer-events: none }
 .countdown .label, .countdown .num { color: #fff4df; text-shadow: none }
 @media (prefers-reduced-motion: reduce) {
-  .village-motion { display: none }
+  .village-motion g, .village-motion image { animation: none !important }
 }
