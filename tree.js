@@ -4,7 +4,7 @@
   const byId = id => document.getElementById(id);
   const frames = [
     "red-corners", "green-loops", "checker", "candy-stripe", "red-stars", "holly",
-    "wavy-candy", "fine-loops", "green-wave", "blue-loops", "lights"
+    "wavy-candy", "fine-loops", "green-wave", "blue-loops", "red-corners"
   ];
   const palette = [
     ["Holly berry", "#AD1010"], ["Pink", "#F4C5C5"], ["Gilded glow", "#D1A33C"],
@@ -219,7 +219,7 @@
   window.AdventTree = {
     frame(page, dayNumber) {
       const filename = frames[(dayNumber - 1) % frames.length];
-      page.style.setProperty("--frame-image", 'url("assets/' + filename + '.png")');
+      page.style.setProperty("--frame-image", 'url("assets/' + filename + '.webp")');
       page.classList.add("framed");
     },
     open(dayNumber, draw = false) {

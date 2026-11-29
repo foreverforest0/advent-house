@@ -148,9 +148,9 @@
 .tree-tools { background: transparent; mix-blend-mode: multiply }
 .tree-home:focus-visible { outline: 2px dotted var(--red); outline-offset: 4px }
 .task-page.framed {
-  --frame-x: max(10vw, 19px);
-  --frame-top: max(8dvh, 18px);
-  --frame-bottom: max(8dvh, 18px);
+  --frame-x: clamp(15px, 5.5vw, 80px);
+  --frame-top: clamp(12px, 4dvh, 34px);
+  --frame-bottom: clamp(12px, 4dvh, 34px);
   background: #fff;
   isolation: isolate;
   overflow: hidden;
@@ -165,23 +165,26 @@
   height: 100vw;
   transform: translate(-50%, -50%) rotate(90deg);
   pointer-events: none;
-  background: var(--frame-image) center / 100% 100% no-repeat;
+  background: var(--frame-image) center / 106% 106% no-repeat;
 }
-.task-page.framed .garland {
-  inset: var(--frame-top) var(--frame-x) auto;
-  width: calc(100% - 2 * var(--frame-x));
-  height: 23px;
+@media (orientation: portrait) {
+  .task-page.framed::before {
+    inset: 0;
+    width: auto;
+    height: auto;
+    transform: none;
+  }
 }
 .task-page.framed .back {
   position: absolute;
-  top: calc(var(--frame-top) + 26px);
+  top: var(--frame-top);
   left: var(--frame-x);
   min-height: 32px;
   padding: 4px 9px;
 }
 .framed .task-sheet {
   position: absolute;
-  inset: calc(var(--frame-top) + 63px) var(--frame-x) var(--frame-bottom);
+  inset: calc(var(--frame-top) + 40px) var(--frame-x) var(--frame-bottom);
   overflow: auto;
   overscroll-behavior: contain;
 }
@@ -191,6 +194,7 @@
   align-items: center;
   gap: clamp(12px, 3vw, 44px);
   width: min(1180px, 100%);
+  max-width: none;
   min-height: 100%;
   padding: 3px 5px;
 }
@@ -212,13 +216,12 @@
 .framed .tp-actions { margin-top: 6px; gap: 6px 10px }
 .framed .tp-done { min-height: 34px; padding: 4px 10px }
 @media (max-width: 680px) {
-  .framed .tp-inner { grid-template-columns: minmax(0, 1fr); align-content: center; gap: 6px }
+  .framed .tp-inner { grid-template-columns: minmax(0, 1fr); align-content: safe center; gap: 6px }
   .framed .tp-num { font-size: 24px }
   .framed .tp-title { font-size: clamp(25px, 8vw, 39px) }
   .framed .tp-title-badge { font-size: clamp(18px, 5vw, 26px) }
   .framed .tp-answer textarea { height: clamp(54px, 12dvh, 88px) }
 }
-.task-page .tp-title, .task-page .tp-title-badge { -webkit-text-stroke: .35px currentColor }
 @media (max-width: 660px) {
   .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 61%); column-gap: 4px }
   .tree-page h1 { max-width: 62%; text-align: center }
@@ -228,10 +231,6 @@
 .stage { top: 76px; background: var(--paper) }
 .house-wrapper { width: min(100%, calc((100dvh - 120px) * 1122 / 1402)) }
 .tree-home { width: min(100%, calc((100dvh - 120px) * .716)) }
-.home-garland {
-  position: fixed; inset: 0 0 auto; width: 100%; height: 35px;
-  pointer-events: none; z-index: 26;
-}
 .countdown { top: 24px; height: 52px }
 .bank { touch-action: none; cursor: grab }
 .bank:active, .snowball-held { cursor: grabbing }
@@ -282,22 +281,14 @@ body { background: #252e50 }
     content: "";
     grid-column: 1;
     place-self: stretch;
-    background-image: url("assets/motion/street.jpg");
-    background-size: 100% 6500%;
-    background-repeat: no-repeat;
     pointer-events: none;
   }
-  .stage::before { grid-row: 1; background-position: top center }
-  .stage::after { grid-row: 3; background-position: bottom center }
+  .stage::before { grid-row: 1; background: linear-gradient(#252e50, #2d3659) }
+  .stage::after { grid-row: 3; background: linear-gradient(#a9c3cb, #b5ccd2) }
   .village { grid-area: 2 / 1; height: auto; aspect-ratio: 1672 / 941 }
 }
 .village-art, .village-motion { display: block; position: absolute; inset: 0; width: 100%; height: 100% }
 .village-motion { pointer-events: none }
-.village-motion image { animation: village-sway 5.4s var(--motion-delay) ease-in-out infinite; }
-@keyframes village-sway {
-  0%, 100% { transform: rotate(-.9deg) translateY(1px) }
-  50% { transform: rotate(1.3deg) translateY(-2px) }
-}
 .village .win { z-index: 2; }
 .village .win .flap::after { border-color: transparent }
 .village .win:is(:hover,:focus-visible) .flap::after { border-color: #fff9d9; }
@@ -311,7 +302,7 @@ body { background: #252e50 }
 }
 .village-ornaments { display: block; position: absolute; inset: 0; pointer-events: none }
 .village-tree:focus-visible { background: #fff3; }
-.countdown { top: 31px; height: 34px; border: 0; background: transparent; color: #fff4df; pointer-events: none }
+.countdown { top: 10px; height: 34px; border: 0; background: transparent; color: #fff4df; pointer-events: none }
 .countdown .label, .countdown .num { color: #fff4df; text-shadow: none }
 @media (prefers-reduced-motion: reduce) {
   .village-motion g, .village-motion image { animation: none !important }

@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Lora:ital,wght@0,400;0,500;1,400&family=Sacramento&display=swap" rel="stylesheet">
 <style>
+@font-face { font-family: "Abbassy Script"; src: local("Abbassy Script"), local("AbbassyScript-Regular"); font-weight: 400; font-style: normal; font-display: swap; }
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 
@@ -25,7 +26,7 @@
   --white:#fffbe9;
   --mono:'Cutive Mono','Courier New',monospace;
   --serif:'Lora',Georgia,serif;
-  --heading:'Sacramento','Snell Roundhand','Segoe Script',cursive;
+  --heading:'Abbassy Script','Sacramento','Snell Roundhand','Segoe Script',cursive;
 }
 
 html,body{height:100%;margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--mono)}
@@ -98,7 +99,6 @@ body::before{
   animation:pageIn .3s cubic-bezier(.2,.7,.3,1);
 }
 @keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.task-page .garland{position:absolute;inset:0 0 auto;width:100%;height:52px;display:block;pointer-events:none;opacity:.95}
 .tp-inner{position:relative;max-width:840px;margin:0 auto;padding:112px 24px 120px}
 .back{position:fixed;left:14px;top:52px;z-index:32}
 .task-page :is(.back,.tp-links a,.tp-done){
@@ -282,15 +282,12 @@ body::before{
 .snowball.active{opacity:1}
 .snowball.thrown{transition:transform .45s cubic-bezier(.2,.7,.3,1), opacity .3s}
 </style>
-<link rel="stylesheet" href="tree.css?v=street-sprites">
+<link rel="stylesheet" href="tree.css?v=winter-layout">
 <style>
-.village-motion image { animation: none; }
+.raccoon-tail { transform-origin: 1359px 765px; animation: tail-sway 2.3s ease-in-out infinite alternate; }
+@keyframes tail-sway { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
 .turtle-crossing { animation: turtle-crossing 15s linear infinite; }
 .turtle-step { animation: turtle-step .52s ease-in-out infinite alternate; transform-origin: 1118px 797px; }
-.raccoon-tail { animation: raccoon-tail 2.1s ease-in-out infinite alternate; }
-.car-head { animation: car-head 4.8s var(--motion-delay) ease-in-out infinite alternate; }
-.walk-step { animation: walk-step .65s var(--motion-delay) ease-in-out infinite alternate; }
-.walk-forward { animation: walk-forward 4.8s ease-in-out infinite; }
 @keyframes turtle-crossing {
   0%, 7% { transform: translate(0, 0); opacity: 1 }
   70%, 86% { transform: translate(96px, 31px); opacity: 1 }
@@ -298,33 +295,22 @@ body::before{
   95% { transform: translate(0, 0); opacity: 0 }
   100% { transform: translate(0, 0); opacity: 1 }
 }
+@media (prefers-reduced-motion: reduce) { .turtle-crossing, .turtle-step, .raccoon-tail { animation: none } }
+body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { animation-play-state: paused }
 @keyframes turtle-step { from { transform: translateY(1px) rotate(-1.5deg) } to { transform: translateY(-2px) rotate(1.5deg) } }
-@keyframes raccoon-tail { from { transform: rotate(-9deg) } to { transform: rotate(10deg) } }
-@keyframes car-head { 0%, 18% { transform: rotate(-2deg) } 70%, 100% { transform: rotate(2deg) } }
-@keyframes walk-step { from { transform: translate(-.45px, 0) rotate(-1deg) } to { transform: translate(.65px, -1px) rotate(1deg) } }
-@keyframes walk-forward { 0%, 100% { transform: translate(0, 0) } 55%, 75% { transform: translate(2px, -.5px) } }
-.garland-blink { filter: drop-shadow(0 0 2.5px #ffd879) drop-shadow(0 0 5px #ffb654aa); animation: garland-glimmer 3.2s var(--light-delay) ease-in-out infinite; }
-@keyframes garland-glimmer { 0%, 22%, 100% { opacity: 1 } 43%, 64% { opacity: .56 } 82% { opacity: .91 } }
-@media (prefers-reduced-motion: reduce) { .garland-blink { animation: none } }
 </style>
 </head>
 <body>
 
 <canvas id="snow"></canvas>
 
-<svg id="homeGarland" class="home-garland" viewBox="0 0 1000 52" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div class="countdown"><span class="label">days before the new year</span><span class="num" id="countdown"></span></div>
 
 <div class="stage" id="stage">
   <div class="village" id="houseWrapper">
-    <img class="village-art" fetchpriority="high" src="assets/motion/street.jpg" width="1672" height="941" alt="Snowy Advent village with a fir tree and numbered windows">
+    <img class="village-art" fetchpriority="high" src="assets/motion/street.webp" width="1672" height="941" alt="Snowy Advent village with a fir tree and numbered windows">
     <svg class="village-motion" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true">
-      <g class="car-head" style="transform-origin:746px 751px;--motion-delay:-0s"><image href="assets/motion/passenger.png" x="719" y="705" width="52" height="46"/></g>
-      <g class="car-head" style="transform-origin:823px 755px;--motion-delay:-0.33s"><image href="assets/motion/driver.png" x="798" y="711" width="50" height="37"/></g>
-      <g class="walk-step" style="transform-origin:512px 704px;--motion-delay:-0.66s"><image href="assets/motion/boot1.png" x="510" y="703" width="15" height="19"/></g>
-      <g class="walk-step" style="transform-origin:574px 703px;--motion-delay:-0.99s"><image href="assets/motion/boot2.png" x="570" y="702" width="15" height="21"/></g>
-      <g class="walk-step" style="transform-origin:652px 701px;--motion-delay:-1.32s"><image href="assets/motion/boot3.png" x="649" y="700" width="15" height="17"/></g>
-      <g class="raccoon-tail" style="transform-origin:1358px 767px;--motion-delay:-1.6500000000000001s"><image href="assets/motion/tail.png" x="1258" y="739" width="108" height="41"/></g>
+      <g class="raccoon-tail"><image href="assets/motion/tail-clean.png" x="1258" y="737" width="108" height="43"/></g>
       <g class="turtle-crossing"><g class="turtle-step" style="transform-origin:1118px 797px;--motion-delay:-1.98s"><image href="assets/motion/turtle.png" x="1062" y="676" width="121" height="149"/></g></g>
     </svg>
     <button class="village-tree" id="treeHome" type="button" aria-label="Christmas tree" hidden>
@@ -348,7 +334,6 @@ body::before{
 </div>
 
 <section class="task-page" id="taskPage" hidden>
-  <svg class="garland" id="garland" viewBox="0 0 1000 52" preserveAspectRatio="none" aria-hidden="true"></svg>
   <button class="back" id="back" type="button">← the house</button>
   <div class="task-sheet"><div class="tp-inner" id="tpInner"></div></div>
 </section>
@@ -386,7 +371,7 @@ body::before{
   <output id="editorStatus" role="status"></output>
 </dialog>
 
-<script src="tree.js"></script>
+<script src="tree.js?v=winter-layout"></script>
 <script src="data.js"></script>
 <script>
 (function(){
@@ -507,53 +492,6 @@ body::before{
     if (now > ny) { el("#countdown").textContent = "0"; return; }
     const diff = Math.ceil((ny - now) / 86400000);
     el("#countdown").textContent = diff;
-  }
-
-  /* ---------- GARLAND (realistic) ---------- */
-  function drawLights(){
-    const colors = ["#ff6050", "#ffcf57", "#79d387", "#ff96ad"];
-    const bulbs = [
-      "M-1.7 0 Q-4 4 -3.4 7 Q-2.7 10 .1 9.5 Q3.8 8.6 3.3 5 Q2.5 2 1.5 0Z",
-      "M-1.4 0 Q-4.8 3.6 -3.1 7.8 Q-1.4 10.8 1.7 8.7 Q4.4 6.8 2.7 3.2 L1.1 0Z",
-      "M-1.4 0 Q-3.5 2.2 -3.7 5.4 Q-4 8.3 -.7 9.7 Q2.9 9.6 3.1 6 Q3 2.6 1.2 0Z"
-    ];
-
-    function strand(svg, points, count, seed, scale, height) {
-      const random = () => {
-        seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
-        return seed / 4294967296;
-      };
-      let wire = "M" + points[0].join(" ");
-      for (let i = 1; i < points.length; i++) {
-        const [x, y] = points[i];
-        const [previousX, previousY] = points[i - 1];
-        const span = x - previousX;
-        wire += " C" + [previousX + span * .27, previousY + 7 * scale,
-          x - span * .28, y + 5 * scale, x, y].join(" ");
-      }
-      svg.innerHTML = '<path d="' + wire + '" fill="none" stroke="#4a4738" stroke-width="' +
-        (.85 * scale) + '" stroke-linecap="round" opacity=".78"/>';
-      const ns = "http://www.w3.org/2000/svg";
-      const path = svg.firstElementChild;
-      const length = path.getTotalLength();
-      for (let i = 0; i < count; i++) {
-        const pos = path.getPointAtLength(length * (i + .18 + random() * .67) / count);
-        const angle = Math.round((random() - .5) * 72);
-        const size = scale * (.74 + .44 * random());
-        const group = document.createElementNS(ns, "g");
-        group.setAttribute("transform", "translate(" + pos.x + " " + pos.y + ") rotate(" +
-          angle + ") scale(" + size + ")");
-        const color = colors[Math.floor(random() * colors.length)];
-        group.innerHTML = '<path d="M0 0 q-.7 2 .2 4 m-1.6 .3 3-.4" fill="none" stroke="#484336" stroke-width="1.1" stroke-linecap="round"/>' +
-          '<g class="garland-blink" style="--light-delay:' + (-random() * 3.2) + 's" transform="translate(0 4) scale(1 ' + height + ')"><path d="' + bulbs[i % bulbs.length] +
-          '" fill="' + color + '" stroke="#4e3529" stroke-opacity=".46" stroke-width=".55"/>' +
-          '<path d="M-1.5 3.2 q-.8 1.2 -.45 2.45" fill="none" stroke="#fff4cf" stroke-opacity=".57" stroke-width=".65" stroke-linecap="round"/></g>';
-        svg.append(group);
-      }
-    }
-
-    strand(el("#homeGarland"), [[0,8],[109,16],[246,7],[378,22],[546,11],[691,18],[857,9],[1000,15]], 31, 72, 1.15, 1);
-    strand(el("#garland"), [[0,9],[157,19],[307,8],[425,15],[591,9],[718,21],[884,10],[1000,15]], 28, 93, 1.10, 1);
   }
 
   /* ---------- SNOWBALL DRAG ---------- */
@@ -725,14 +663,17 @@ body::before{
 
   /* ---------- SNOW LOOP ---------- */
   const cv = el("#snow"), ctx = cv.getContext("2d");
-  let flakes = [], SW = 0, SH = 0, dpr = Math.min(devicePixelRatio || 1, 2);
+  const taskPage = el("#taskPage");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  let flakes = [], SW = 0, SH = 0, lastFrame = 0;
 
   function resizeSnow(){
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
     SW = innerWidth; SH = innerHeight;
     cv.width = SW * dpr; cv.height = SH * dpr;
     cv.style.width = SW + "px"; cv.style.height = SH + "px";
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const N = Math.round(SW / 10);
+    const N = Math.min(110, Math.round(SW / 12));
     flakes = Array.from({length: N}, () => {
       const layer = Math.random() < .5 ? 0 : (Math.random() < .75 ? 1 : 2);
       return {
@@ -747,9 +688,9 @@ body::before{
     });
   }
 
-  function drawFlake(f, t){
+  function drawFlake(f, t, onTask){
     if (f.layer === 2){
-      ctx.strokeStyle = "rgba(255,255,255,.95)";
+      ctx.strokeStyle = onTask ? "rgba(116,155,184,.38)" : "rgba(255,255,255,.95)";
       ctx.lineWidth = 1.4;
       const a = t / 2200 + f.ph;
       ctx.beginPath();
@@ -762,7 +703,7 @@ body::before{
       ctx.beginPath(); ctx.arc(f.x, f.y, f.r * .18, 0, 7);
       ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.fill();
     } else if (f.layer === 1){
-      ctx.strokeStyle = "rgba(255,255,255,.8)";
+      ctx.strokeStyle = onTask ? "rgba(116,155,184,.3)" : "rgba(255,255,255,.8)";
       ctx.lineWidth = 1.1;
       const a = f.ph;
       ctx.beginPath();
@@ -773,27 +714,32 @@ body::before{
       }
       ctx.stroke();
     } else {
-      ctx.fillStyle = "rgba(255,255,255,.65)";
+      ctx.fillStyle = onTask ? "rgba(116,155,184,.2)" : "rgba(255,255,255,.65)";
       ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill();
     }
   }
 
   function snowLoop(t){
+    requestAnimationFrame(snowLoop);
+    if (t - lastFrame < 32) return;
+    const step = Math.min((t - lastFrame) / 16.67, 3);
+    lastFrame = t;
     ctx.clearRect(0, 0, SW, SH);
+    if (reducedMotion.matches || document.hidden) return;
+    const onTask = !taskPage.hidden;
     for (const f of flakes){
-      f.y += f.vy;
-      f.x += f.vx + Math.sin((t / 1900) + f.ph) * (.12 + f.layer * .16);
+      f.y += f.vy * step;
+      f.x += (f.vx + Math.sin((t / 1900) + f.ph) * (.12 + f.layer * .16)) * step;
       if (f.y > SH - 12){ f.y = -10; f.x = Math.random() * SW; }
       if (f.x < -14) f.x = SW + 14;
       if (f.x > SW + 14) f.x = -14;
-      drawFlake(f, t);
+      drawFlake(f, t, onTask);
     }
-    requestAnimationFrame(snowLoop);
   }
 
   /* ---------- INIT ---------- */
   document.addEventListener("DOMContentLoaded", () => {
-    build(); drawLights(); resizeSnow(); updateCountdown();
+    build(); resizeSnow(); updateCountdown();
     requestAnimationFrame(snowLoop);
     window.addEventListener("resize", resizeSnow);
     setInterval(updateCountdown, 30000);
