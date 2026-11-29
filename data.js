@@ -16,16 +16,16 @@ window.ADVENT = {
   doors: [
     {
       d: 1, wd: "вт", type: "trend", min: 8, title: "Word of the Year",
-      task: "Every December dictionaries choose a Word of the Year. Open one shortlist, pick the word that best describes 2026 for you — and explain why in three sentences.",
-      b1: "The page gives definitions. Match each shortlisted word to its meaning, then finish the sentence: “2026 was the year of ___ because ___.”",
-      b2: "Which of these words will people still use in 2030? Defend your choice — and name one word you think is overrated.",
-      out: "Три предложения или голосовое на 40 секунд.",
-      word: "a shortlist",
-      note: "Открывает месяц не с Рождества, а с итогов года. Снимает ожидание «ёлочки» и сразу включает opinion language.",
-      prompt: "2026 was the year of … because …",
+      task: "Match three entries from Merriam-Webster’s 2025 Word of the Year list to their meanings.",
+      b1: "Choose one entry. In 2–3 sentences, explain why it stood out in 2025 and why you’d pick it as Word of the Year. Give one example.",
+      prompt: "I’d choose … because … For example, …",
+      matching: [
+        { word: "slop", meaning: "Low-quality online content made in large amounts with AI." },
+        { word: "touch grass", meaning: "Take a break from being online and do something in the real world." },
+        { word: "performative", meaning: "Done mainly to impress others or look sincere." }
+      ],
+      animation: { src: "assets/day-01.webp", alt: "Snow falls around a red mailbox." },
       links: [
-        { label: "Collins WOTY", href: "https://www.collinsdictionary.com/woty" },
-        { label: "Oxford WOTY", href: "https://languages.oup.com/word-of-the-year/" },
         { label: "Merriam-Webster", href: "https://www.merriam-webster.com/wordplay/word-of-the-year" }
       ]
     },
