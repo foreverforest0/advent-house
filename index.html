@@ -300,24 +300,10 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 @keyframes turtle-step { from { transform: translateY(1px) rotate(-1.5deg) } to { transform: translateY(-2px) rotate(1.5deg) } }
 </style>
 <style>
-.tp-match { margin: 0 0 10px; border: 0; padding: 0; min-width: 0 }
-.tp-match legend, .tp-writing label { font: 600 1rem var(--serif); color: var(--green) }
-.tp-match-row { display: grid; grid-template-columns: 7.5rem minmax(0,1fr); align-items: center; gap: .3rem .55rem; margin: .4rem 0; font-family: var(--serif) }
-.tp-match select, .tp-writing select {
-  min-width: 0; min-height: 34px; padding: 3px 6px; border: 1px solid #705a40;
-  color: var(--ink); background: #fffdf3; font: inherit;
-}
-.tp-match-row [data-result] { grid-column: 2; font-size: .86rem; }
-.tp-match-row select[data-correct="true"] { border: 2px solid var(--green) }
-.tp-match-row select[aria-invalid="true"] { border: 2px solid var(--red) }
-.tp-match-summary { margin-inline-start: .65rem; font: .88rem var(--serif) }
-.tp-writing { display: grid; justify-items: start; gap: 6px; margin-bottom: 8px }
-.tp-writing .tp-level { margin: 0 }
-.tp-animation { display: block; width: min(180px, 60%); height: auto; margin: 0 auto 10px; border-radius: 4px }
-@media (max-width: 480px) {
-  .tp-match-row { grid-template-columns: minmax(0,1fr) }
-  .tp-match-row [data-result] { grid-column: 1 }
-}
+.tp-letter-task :is(.tp-title, .tp-title-badge) { color: var(--green) }
+.tp-letter-label { display: block; margin-bottom: 5px; font-family: var(--serif) }
+.tp-letter-list { width: 100%; min-height: 8em; padding: 8px; border: 1px solid #705a40; background: #fffdf3; color: var(--ink); font: 1rem/1.4 var(--mono); resize: vertical }
+.tp-animation { display: block; width: min(300px, 92%); height: auto; margin: 0 auto 12px; border-radius: 4px }
 </style>
 </head>
 <body>
@@ -392,7 +378,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </dialog>
 
 <script src="tree.js?v=winter-layout"></script>
-<script src="data.js?v=day-one"></script>
+<script src="data.js?v=cambridge-2026"></script>
 <script>
 (function(){
   "use strict";
@@ -626,60 +612,13 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   }
 
   /* ---------- TASK PAGE ---------- */
-  function renderMatching(entries) {
-    const definitions = [...entries].sort((a, b) => a.meaning.localeCompare(b.meaning));
-    const options = definitions.map(entry =>
-      '<option value="' + esc(entry.word) + '">' + esc(entry.meaning) + '</option>').join("");
-    return '<fieldset class="tp-match"><legend>Match the meanings</legend>' +
-      entries.map((entry, i) =>
-        '<div class="tp-match-row"><label for="tpMatch' + i + '">' + esc(entry.word) + '</label>' +
-        '<select id="tpMatch' + i + '" aria-describedby="tpMatchResult' + i + '">' +
-        '<option value="">Choose a meaning</option>' + options + '</select>' +
-        '<span data-result id="tpMatchResult' + i + '" hidden></span></div>').join("") +
-      '<button class="tp-done" id="tpCheck" type="button">Check matches</button>' +
-      '<output class="tp-match-summary" id="tpMatchSummary" aria-live="polite"></output></fieldset>';
-  }
-
-  function bindMatching(entries) {
-    const rows = entries.map((entry, i) => ({
-      word: entry.word, select: el("#tpMatch" + i), result: el("#tpMatchResult" + i)
-    }));
-    const summary = el("#tpMatchSummary");
-    for (const { select, result } of rows) {
-      select.addEventListener("change", () => {
-        result.hidden = true;
-        select.removeAttribute("aria-invalid");
-        delete select.dataset.correct;
-        summary.textContent = "";
-      });
-    }
-    el("#tpCheck").addEventListener("click", () => {
-      let correct = 0;
-      for (const { word, select, result } of rows) {
-        const matches = select.value === word;
-        correct += Number(matches);
-        select.dataset.correct = String(matches);
-        select.setAttribute("aria-invalid", String(!matches));
-        result.textContent = matches ? "Correct" : select.value ? "Try again" : "Choose a meaning";
-        result.hidden = false;
-      }
-      summary.textContent = correct + " of " + rows.length + " correct.";
-    });
-    const word = el("#tpWord");
-    const key = "adv26.house.wordOfTheYear";
-    word.value = load(key, "");
-    word.addEventListener("change", () => save(key, word.value));
-  }
-
   function openTask(day){
     const d = DOORS[day - 1];
     const name = NAMES[day] || "Window " + day;
-    const matching = d.matching ? renderMatching(d.matching) : "";
-    const writing = d.matching
-      ? '<div class="tp-writing"><label for="tpWord">Your Word of the Year</label>' +
-        '<select id="tpWord"><option value="">Choose a word</option>' +
-        d.matching.map(({ word }) => '<option>' + esc(word) + '</option>').join("") +
-        '</select><p class="tp-level" id="tpLevel">' + esc(d.b1) + '</p></div>' : "";
+    const letters = d.letterList
+      ? '<label class="tp-letter-label" for="tpLetters">Your words (one per line)</label>' +
+        '<textarea class="tp-letter-list" id="tpLetters" rows="5"></textarea>' : "";
+    const guidance = '<p class="tp-level" id="tpLevel">' + esc(d.b1) + '</p>';
     const animation = d.animation
       ? '<img class="tp-animation" src="' + esc(d.animation.src) + '" alt="' + esc(d.animation.alt) +
         '" width="300" height="225" decoding="async">' : "";
@@ -695,12 +634,11 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 
     el("#tpInner").innerHTML =
       '<div class="tp-reading"><header class="tp-heading"><div class="tp-num">' + String(day).padStart(2, "0") + '</div>' +
-      '<div class="tp-title-badge">' + esc(name) + '</div>' +
+      (d.letterList ? '' : '<div class="tp-title-badge">' + esc(name) + '</div>') +
       '<h2 class="tp-title">' + esc(d.title) + '</h2></header>' +
       '<p class="tp-text">' + esc(d.task) + '</p>' +
-      items + shots + matching + media +
-      (d.matching ? "" : '<p class="tp-level" id="tpLevel">' + esc(d.b1) + '</p>') + '</div>' +
-      '<div class="tp-answer">' + animation + writing + '<textarea id="tpAns" aria-label="Your answer" placeholder="' + esc(d.prompt || "Write your answer…") + '"></textarea>' +
+      items + shots + media + letters + (d.letterList ? "" : guidance) + '</div>' +
+      '<div class="tp-answer">' + animation + (d.letterList ? guidance : "") + '<textarea id="tpAns" aria-label="Your answer" placeholder="' + esc(d.prompt || "Write your answer…") + '"></textarea>' +
       '<div class="tp-actions"><button class="tp-done' + (done[day] ? " on" : "") + '" id="tpDone" type="button">' +
       (done[day] ? "✓ done" : "mark as done") + '</button>' +
       '<span class="tp-hint" id="tpHint">saved</span></div></div>';
@@ -712,7 +650,14 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     el(".task-sheet").scrollTop = 0;
     document.body.style.overflow = "hidden";
 
-    if (d.matching) bindMatching(d.matching);
+    page.classList.toggle("tp-letter-task", Boolean(d.letterList));
+    if (d.letterList) {
+      const list = el("#tpLetters");
+      const key = "adv26.house.day" + day + ".letters";
+      list.value = load(key, "");
+      list.addEventListener("input", () => save(key, list.value));
+      el("#tpAns").setAttribute("aria-describedby", "tpLevel");
+    }
     const ta = el("#tpAns");
     ta.value = ans[day] || "";
     ta.addEventListener("input", () => { ans[day] = ta.value; save(KA, ans); el("#tpHint").textContent = "saved"; });

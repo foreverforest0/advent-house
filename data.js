@@ -16,17 +16,12 @@ window.ADVENT = {
   doors: [
     {
       d: 1, wd: "вт", type: "trend", min: 8, title: "Word of the Year",
-      task: "Match three entries from Merriam-Webster’s 2025 Word of the Year list to their meanings.",
-      b1: "Choose one entry. In 2–3 sentences, explain why it stood out in 2025 and why you’d pick it as Word of the Year. Give one example.",
-      prompt: "I’d choose … because … For example, …",
-      matching: [
-        { word: "slop", meaning: "Low-quality online content made in large amounts with AI." },
-        { word: "touch grass", meaning: "Take a break from being online and do something in the real world." },
-        { word: "performative", meaning: "Done mainly to impress others or look sincere." }
-      ],
+      task: "Find Cambridge’s 2026 Word of the Year. For each letter, write one word that starts with it and connects to the theme.",
+      b1: "Why did Cambridge choose it? Use one detail from the article and explain how your most surprising word fits.",
+      letterList: true,
       animation: { src: "assets/day-01.webp", alt: "Snow falls around a red mailbox." },
       links: [
-        { label: "Merriam-Webster", href: "https://www.merriam-webster.com/wordplay/word-of-the-year" }
+        { label: "Read the Cambridge article", href: "https://www.cambridgeenglish.org/news/view/human-is-the-cambridge-dictionary-word-of-the-year-2026/" }
       ]
     },
     {
