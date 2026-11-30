@@ -1,6 +1,6 @@
 (() => {
   const onPages = location.origin === "https://foreverforest0.github.io";
-  const apiOrigin = onPages ? "https://advent-house-students.curlylapel2.chatgpt.site" : "";
+  const apiOrigin = onPages ? "https://adventcalendar-pdh4vfh2kq-uc.a.run.app" : "";
   const tokenKey = "advent.house.studentSession";
   let token = "";
   try { if (onPages) token = localStorage.getItem(tokenKey) || ""; } catch {}

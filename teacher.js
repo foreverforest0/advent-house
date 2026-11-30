@@ -1,4 +1,4 @@
-const apiOrigin = location.origin === "https://foreverforest0.github.io" ? "https://advent-house-students.curlylapel2.chatgpt.site" : "";
+const apiOrigin = location.origin === "https://foreverforest0.github.io" ? "https://adventcalendar-pdh4vfh2kq-uc.a.run.app" : "";
 const form = document.getElementById("teacherForm");
 const button = form.querySelector("button");
 const status = document.getElementById("teacherStatus");
