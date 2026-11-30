@@ -1,0 +1,316 @@
+.tree-page {
+  position: fixed;
+  inset: 0;
+  z-index: 42;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: #70251f;
+}
+.tree-page h1 {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  margin: 0;
+  font: 400 clamp(32px, 5vw, 64px)/1.1 var(--heading);
+}
+.tree-branches {
+  position: relative;
+  width: min(100vw, calc((100dvh - 64px) * .716));
+  aspect-ratio: .716;
+  align-self: end;
+  overflow: hidden;
+}
+.tree-branches > img:first-child {
+  position: absolute;
+  width: 136%;
+  max-width: none;
+  left: -18%;
+  top: -56%;
+}
+.tree-ornament {
+  position: absolute;
+  width: 15%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 1px 2px #0008);
+}
+.tree-tools, .tree-back {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+}
+.tree-back { left: 12px }
+.tree-tools {
+  right: 12px;
+  width: clamp(50px, 13vw, 126px);
+  padding: 0;
+  border: 0;
+  background: white;
+  cursor: pointer;
+}
+.tree-tools img { display: block; width: 100% }
+.tree-button {
+  min-height: 42px;
+  padding: 6px 12px;
+  border: 1px solid #174d1a;
+  border-radius: 2px;
+  background: #fcf9ed;
+  color: #70251f;
+  font: 16px var(--serif);
+  cursor: pointer;
+}
+.tree-button[aria-pressed="true"] { background: #e7efd9; box-shadow: inset 0 0 0 1px #174d1a }
+.tree-button:disabled, .tree-tools:disabled { opacity: .5; cursor: default }
+.tree-status {
+  position: absolute;
+  bottom: 4px;
+  max-width: calc(100% - 20px);
+  margin: 0;
+  padding: 4px 8px;
+  background: #fffe;
+  font: 14px var(--serif);
+  text-align: center;
+}
+.ornament-editor {
+  width: min(540px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 22px max(14px, 5%);
+  border: 0;
+  color: #70251f;
+  background: white;
+  box-shadow: 0 12px 45px #1a271842;
+  text-align: center;
+}
+.ornament-editor::backdrop { background: #14211669 }
+.ornament-editor h2 { margin: 0 0 8px; font: 400 clamp(32px,7vw,48px)/1.1 var(--heading) }
+.ornament-editor .editor-controls { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; margin: 8px 0 }
+.editor-paper {
+  position: relative;
+  width: min(100%, 300px, 43dvh);
+  aspect-ratio: 1;
+  margin: auto;
+  background: #fcfaf2;
+}
+.editor-paper > * { position: absolute; inset: 0; width: 100%; height: 100% }
+.editor-paper svg { pointer-events: none }
+.editor-paper canvas { touch-action: none; cursor: crosshair }
+.editor-swatch { width: 34px; height: 34px; border: 1px solid #174d1a; border-radius: 50%; cursor: pointer }
+.editor-swatch[aria-pressed="true"] { outline: 2px solid #174d1a; outline-offset: 2px }
+#editorStatus { display: block; font: 14px var(--serif); min-height: 1.2em }
+
+:root {
+  --paper: #f7f2e9;
+  --paper-2: #eee7da;
+  --red: #b7110e;
+}
+.countdown, .tree-page { background: var(--paper) }
+.stage {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 56%);
+  grid-template-rows: minmax(0, 1fr);
+  column-gap: clamp(6px, 2vw, 28px);
+  padding: 0 clamp(6px, 1vw, 16px);
+}
+.holiday-defs { position: absolute; pointer-events: none }
+.house-wrapper {
+  grid-area: 1 / 2;
+  justify-self: end;
+  width: min(100%, calc((100dvh - 100px) * 1122 / 1402));
+}
+.house img {
+  filter: url(#housePaper);
+  mix-blend-mode: multiply;
+  box-shadow: none;
+  border-radius: 0;
+}
+.tree-home {
+  grid-area: 1 / 1;
+  width: min(100%, calc((100dvh - 110px) * .716));
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.tree-home-picture {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: .716;
+  overflow: hidden;
+}
+.tree-home-picture > img:first-child, .tree-branches > img:first-child {
+  position: absolute;
+  width: 136%;
+  left: -18%;
+  top: -56%;
+  mix-blend-mode: multiply;
+}
+.tree-tools { background: transparent; mix-blend-mode: multiply }
+.tree-home:focus-visible { outline: 2px dotted var(--red); outline-offset: 4px }
+.task-page.framed {
+  --frame-x: clamp(15px, 5.5vw, 80px);
+  --frame-top: clamp(12px, 4dvh, 34px);
+  --frame-bottom: clamp(12px, 4dvh, 34px);
+  background: #fff;
+  isolation: isolate;
+  overflow: hidden;
+}
+.task-page.framed::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 100dvh;
+  height: 100vw;
+  transform: translate(-50%, -50%) rotate(90deg);
+  pointer-events: none;
+  background: var(--frame-image) center / 106% 106% no-repeat;
+}
+@media (orientation: portrait) {
+  .task-page.framed::before {
+    inset: 0;
+    width: auto;
+    height: auto;
+    transform: none;
+  }
+}
+.task-page.framed .back {
+  position: absolute;
+  top: var(--frame-top);
+  left: var(--frame-x);
+  min-height: 32px;
+  padding: 4px 9px;
+}
+.framed .task-sheet {
+  position: absolute;
+  inset: calc(var(--frame-top) + 40px) var(--frame-x) var(--frame-bottom);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.framed .tp-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(12px, 3vw, 44px);
+  width: min(1180px, 100%);
+  max-width: none;
+  min-height: 100%;
+  padding: 3px 5px;
+}
+.tp-reading, .tp-answer { min-width: 0 }
+.tp-heading { margin-bottom: 10px }
+.framed .tp-num { font-size: clamp(24px, 6dvh, 52px) }
+.framed .tp-title { font-size: clamp(28px, 7dvh, 64px); margin: 2px 0 0 }
+.framed .tp-title-badge { font-size: clamp(19px, 4.5dvh, 34px); margin: 3px 0 0 }
+.framed :is(.tp-text, .tp-level, .tp-list li, .tp-answer textarea) {
+  font-size: clamp(14px, 2.7dvh, 19px);
+  line-height: 1.35;
+}
+.framed :is(.tp-text, .tp-level, .tp-list, .tp-links, .tp-shots) { margin-bottom: 10px }
+.framed .tp-list { columns: 2; column-gap: 14px }
+.framed .tp-list li { padding-left: 13px; break-inside: avoid }
+.framed .tp-shots a { height: clamp(48px, 12dvh, 112px); aspect-ratio: auto }
+.framed .tp-links a { min-height: 30px; padding: 3px 8px; font-size: 13px }
+.framed .tp-answer textarea { height: clamp(90px, 24dvh, 200px); min-height: 0; resize: none; padding: 9px 11px }
+.framed .tp-actions { margin-top: 6px; gap: 6px 10px }
+.framed .tp-done { min-height: 34px; padding: 4px 10px }
+@media (max-width: 680px) {
+  .framed .tp-inner { grid-template-columns: minmax(0, 1fr); align-content: safe center; gap: 6px }
+  .framed .tp-num { font-size: 24px }
+  .framed .tp-title { font-size: clamp(25px, 8vw, 39px) }
+  .framed .tp-title-badge { font-size: clamp(18px, 5vw, 26px) }
+  .framed .tp-answer textarea { height: clamp(54px, 12dvh, 88px) }
+}
+@media (max-width: 660px) {
+  .stage { grid-template-columns: minmax(0, 1fr) minmax(0, 61%); column-gap: 4px }
+  .tree-page h1 { max-width: 62%; text-align: center }
+}
+
+
+.stage { top: 76px; background: var(--paper) }
+.house-wrapper { width: min(100%, calc((100dvh - 120px) * 1122 / 1402)) }
+.tree-home { width: min(100%, calc((100dvh - 120px) * .716)) }
+.countdown { top: 24px; height: 52px }
+.bank { touch-action: none; cursor: grab }
+.bank:active, .snowball-held { cursor: grabbing }
+.snowman-ball {
+  position: fixed; z-index: 16;
+  width: var(--ball-size); height: var(--ball-size);
+  transform: translate(-50%, -50%);
+  border: 1px solid #9ea89d; border-radius: 50%;
+  background: radial-gradient(circle at 33% 28%, #fff 34%, #e2e8e3);
+  box-shadow: 0 3px 7px #37453e26;
+  cursor: grab; touch-action: none;
+}
+.snowball-held { z-index: 41 }
+.snowman-ball span { display: none; position: absolute; pointer-events: none }
+.snowman-head .snowman-face, .snowman-head .snowman-nose, .snowman-head .snowman-scarf {
+  display: block; animation: decorate-snowman .35s ease-out both;
+}
+.snowman-face { inset: 28% 19% auto; height: 9%;
+  background: radial-gradient(circle at 25% 50%, #34463b 13%, transparent 17%),
+    radial-gradient(circle at 75% 50%, #34463b 13%, transparent 17%); }
+.snowman-nose { top: 42%; left: 46%; width: 33%; height: 17%; background: #dd6931;
+  clip-path: polygon(0 0, 100% 63%, 0 100%); animation-delay: .12s !important; }
+.snowman-scarf { inset: 78% 3% auto; height: 18%; border-radius: 45%; background: var(--red);
+  transform-origin: left center; animation-delay: .23s !important; }
+.snowman-scarf::after { content: ""; position: absolute; top: 45%; right: 11%;
+  width: 19%; height: 230%; border-radius: 3px; background: inherit; transform: rotate(-22deg); }
+@keyframes decorate-snowman { from { scale: .25; opacity: 0 } to { scale: 1; opacity: 1 } }
+@media (prefers-reduced-motion: reduce) {
+  .snowman-head span { animation: none !important }
+}
+
+body { background: #252e50 }
+.stage {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  inset: 0;
+  background: #252e50;
+  padding: 0;
+}
+.village {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+@media (max-aspect-ratio: 5/4) {
+  .stage { grid-template-rows: 1fr auto 1fr }
+  .stage::before, .stage::after {
+    content: "";
+    grid-column: 1;
+    place-self: stretch;
+    pointer-events: none;
+  }
+  .stage::before { grid-row: 1; background: linear-gradient(#252e50, #2d3659) }
+  .stage::after { grid-row: 3; background: linear-gradient(#a9c3cb, #b5ccd2) }
+  .village { grid-area: 2 / 1; height: auto; aspect-ratio: 1672 / 941 }
+}
+.village-art, .village-motion { display: block; position: absolute; inset: 0; width: 100%; height: 100% }
+.village-motion { pointer-events: none }
+.village .win { z-index: 2; }
+.village .win .flap::after { border-color: transparent }
+.village .win:is(:hover,:focus-visible) .flap::after { border-color: #fff9d9; }
+.village-tree {
+  position: absolute;
+  left: 0; top: 2%;
+  width: 26.5%; height: 84%;
+  padding: 0; border: 0;
+  background: transparent; cursor: pointer;
+  clip-path: polygon(50% 0, 78% 44%, 100% 95%, 91% 100%, 7% 100%, 0 94%, 17% 47%);
+}
+.village-ornaments { display: block; position: absolute; inset: 0; pointer-events: none }
+.village-tree:focus-visible { background: #fff3; }
+.countdown { top: 10px; height: 34px; border: 0; background: transparent; color: #fff4df; pointer-events: none }
+.countdown .label, .countdown .num { color: #fff4df; text-shadow: none }
+@media (prefers-reduced-motion: reduce) {
+  .village-motion g, .village-motion image { animation: none !important }
+}
+
+.tree-ornament-movable { cursor: grab; touch-action: none; user-select: none }
+.tree-ornament-movable:active { cursor: grabbing; z-index: 1 }
+.tree-ornament-movable:focus-visible { outline: 2px dotted var(--red); outline-offset: 2px; z-index: 1 }
+.tree-status { pointer-events: none }
+.tree-status p { margin: 3px 0 }
+.tree-status p:empty { display: none }
