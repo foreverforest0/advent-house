@@ -37,6 +37,7 @@
   const history = [];
   const brushCache = new Map();
   let pencilScale = 1;
+  let classmates = [], loadingClassmates = false;
   let day, color = palette[0][1], erase = false, pointer, last, outline, dirty = false, busy = false;
 
   function read(dayNumber) {
@@ -49,9 +50,39 @@
     template.disabled = busy || dirty;
   }
 
+  function renderClassmates() {
+    for (const branch of [byId("treeBranches"), byId("homeBranches")]) {
+      branch.querySelectorAll(".tree-classmate").forEach(item => item.remove());
+      for (const { png, number, seed, position } of classmates) {
+        const image = new Image();
+        image.src = png;
+        image.alt = "Classmate’s ornament";
+        image.className = "tree-ornament tree-classmate";
+        image.draggable = false;
+        const slot = slots[(seed % slots.length + number - 1) % slots.length];
+        place(image, position || slot);
+        branch.append(image);
+      }
+    }
+  }
+
+  async function refreshClassmates() {
+    if (loadingClassmates || document.hidden) return;
+    loadingClassmates = true;
+    try {
+      classmates = await account.sharedOrnaments();
+      renderClassmates();
+      byId("treeSharedStatus").textContent = "";
+    } catch {
+      byId("treeSharedStatus").textContent = "Classmates’ ornaments couldn’t load. We’ll retry shortly.";
+    } finally {
+      loadingClassmates = false;
+    }
+  }
+
   function displayTree() {
     for (const branch of [byId("treeBranches"), byId("homeBranches")]) {
-      branch.querySelectorAll(".tree-ornament").forEach(item => item.remove());
+      branch.querySelectorAll(".tree-ornament:not(.tree-classmate)").forEach(item => item.remove());
       for (let n = 1; n <= 31; n++) {
         const artwork = read(n);
         if (!artwork) continue;
@@ -306,10 +337,17 @@
   byId("treeBack").addEventListener("click", () => { scene.hidden = true; });
   displayTree();
   window.AdventTree = {
-    refresh: displayTree,
+    refresh() {
+      displayTree();
+      void refreshClassmates();
+      setInterval(refreshClassmates, 30000);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) void refreshClassmates();
+      });
+    },
     frame(page, dayNumber) {
       const filename = frames[(dayNumber - 1) % frames.length];
-      page.style.setProperty("--frame-image", 'url("assets/' + filename + '.webp")');
+      byId("taskFrame").src = "assets/" + filename + ".webp";
       page.classList.add("framed");
     },
     open(dayNumber, draw = false) {
@@ -319,6 +357,7 @@
       byId("treeMoveHint").hidden = !Array.from({ length: 31 }, (_, i) => read(i + 1)).some(Boolean);
       treeStatus.textContent = day ? "" : "Complete a task to draw an ornament.";
       displayTree();
+      void refreshClassmates();
       if (draw) openEditor();
       else byId("treeBack").focus();
     }

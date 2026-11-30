@@ -282,7 +282,7 @@ body::before{
 .snowball.active{opacity:1}
 .snowball.thrown{transition:transform .45s cubic-bezier(.2,.7,.3,1), opacity .3s}
 </style>
-<link rel="stylesheet" href="student-tree.css?v=movable-ornaments">
+<link rel="stylesheet" href="student-tree.css?v=shared-tree-frames">
 <style>
 .raccoon-tail { transform-origin: 1359px 765px; animation: tail-sway 2.3s ease-in-out infinite alternate; }
 @keyframes tail-sway { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
@@ -359,6 +359,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 
 <section class="task-page" id="taskPage" hidden>
+  <img class="task-frame" id="taskFrame" alt="" aria-hidden="true">
   <button class="back" id="back" type="button">← the house</button>
   <div class="task-sheet"><div class="tp-inner" id="tpInner"></div></div>
 </section>
@@ -375,6 +376,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   <div class="tree-status">
     <p id="treeMoveHint" hidden>Drag an ornament to move it, or use the arrow keys.</p>
     <p id="treeStatus" role="status"></p>
+    <p id="treeSharedStatus" role="status"></p>
   </div>
 </section>
 <dialog class="ornament-editor" id="ornamentEditor" aria-labelledby="ornamentTitle">
@@ -402,8 +404,8 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </dialog>
 
 </div>
-<script src="account.js?v=github-pages"></script>
-<script src="student-tree.js?v=movable-ornaments"></script>
+<script src="account.js?v=shared-tree-frames"></script>
+<script src="student-tree.js?v=shared-tree-frames"></script>
 <script src="data.js?v=cambridge-letters"></script>
 <script>
 (function(){

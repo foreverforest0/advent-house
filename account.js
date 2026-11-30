@@ -156,5 +156,16 @@
     if (document.visibilityState === "hidden") void flush(true);
     else void flush();
   });
-  window.AdventAccount = { attach, read, save, saveNow };
+  async function sharedOrnaments() {
+    const ornaments = [];
+    let cursor;
+    do {
+      const query = cursor ? "?cursor=" + encodeURIComponent(cursor) : "";
+      const page = await request("/api/tree" + query);
+      ornaments.push(...page.ornaments);
+      cursor = page.cursor;
+    } while (cursor);
+    return ornaments;
+  }
+  window.AdventAccount = { attach, read, save, saveNow, sharedOrnaments };
 })();
