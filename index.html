@@ -13,109 +13,75 @@
 [hidden]{display:none!important}
 
 :root{
-  --paper:#FCE8C2;
-  --paper-2:#F8DFB4;
-  --red:#8f0500;
-  --red-soft:rgba(143,5,0,.12);
-  --green:#044529;
-  --green-soft:rgba(4,69,41,.08);
-  --gold:#562400;
-  --cream:#ffecc5;
-  --ink:#562400;
-  --ink-soft:rgba(86,36,0,.55);
-  --white:#fffbe9;
+  --paper:#FCE8C2; --paper-2:#F8DFB4; --red:#8f0500; --red-soft:rgba(143,5,0,.12);
+  --green:#044529; --green-soft:rgba(4,69,41,.08); --gold:#562400; --cream:#ffecc5;
+  --ink:#562400; --ink-soft:rgba(86,36,0,.55); --white:#fffbe9;
   --mono:'Cutive Mono','Courier New',monospace;
   --serif:'Lora',Georgia,serif;
   --heading:'Abbassy Script','Sacramento','Snell Roundhand','Segoe Script',cursive;
 }
 
 html,body{height:100%;margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--mono)}
-body::before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.045;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
-}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.045;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");}
 
-/* ---------- COUNTDOWN BAR ---------- */
-.countdown{
-  position:fixed;left:0;right:0;top:0;height:56px;z-index:25;
-  display:flex;align-items:center;justify-content:center;gap:16px;
-  padding:0 20px;font-family:var(--mono);font-size:13px;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--ink);
-  background:linear-gradient(var(--paper) 70%, rgba(252,232,194,0));
-  border-bottom:2px dotted rgba(143,5,0,.22);
-}
+/* COUNTDOWN */
+.countdown{position:fixed;left:0;right:0;top:0;height:56px;z-index:25;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 20px;font-family:var(--mono);font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:linear-gradient(var(--paper) 70%, rgba(252,232,194,0));border-bottom:2px dotted rgba(143,5,0,.22);}
 .countdown .label{color:var(--green);font-weight:400;font-size:12px}
 .countdown .num{font-size:28px;font-weight:400;color:var(--red);letter-spacing:.06em;font-variant-numeric:tabular-nums;text-shadow:0 1px 0 rgba(252,232,194,.8)}
 
-/* ---------- STAGE ---------- */
 .stage{position:fixed;inset:56px 0 44px;z-index:1;overflow:hidden;display:grid;place-items:center}
-
-/* ---------- HOUSE ---------- */
-.house-wrapper{
-  position:relative;
-  width:min(calc(100vw - 16px), calc((100vh - 100px) * 1122 / 1402), 1122px);
-  width:min(calc(100vw - 16px), calc((100dvh - 100px) * 1122 / 1402), 1122px);
-  aspect-ratio:1122 / 1402;
-}
+.house-wrapper{position:relative;width:min(calc(100vw - 16px), calc((100vh - 100px) * 1122 / 1402), 1122px);width:min(calc(100vw - 16px), calc((100dvh - 100px) * 1122 / 1402), 1122px);aspect-ratio:1122 / 1402;}
 .house{position:relative;width:100%;height:100%}
 .house > svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .house img{display:block;width:100%;height:100%;border-radius:6px;box-shadow:0 30px 60px -30px rgba(86,36,0,.45)}
 .house canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 
-/* ---------- SNOW & DRIFTS ---------- */
 #snow{position:fixed;inset:0;z-index:40;pointer-events:none}
 .bank{position:fixed;left:0;right:0;bottom:0;height:44px;z-index:12;cursor:crosshair}
 .bank svg{width:100%;height:100%;display:block}
-.snowball{
-  position:fixed;z-index:41;width:28px;height:28px;border-radius:50%;background:#fff;
-  border:1px solid rgba(86,36,0,.22);pointer-events:none;opacity:0;
-  box-shadow:0 2px 6px rgba(86,36,0,.18);
-  transition:transform .12s, opacity .12s;
-}
+.snowball{position:fixed;z-index:41;width:28px;height:28px;border-radius:50%;background:#fff;border:1px solid rgba(86,36,0,.22);pointer-events:none;opacity:0;box-shadow:0 2px 6px rgba(86,36,0,.18);transition:transform .12s, opacity .12s;}
 .snowball.active{opacity:1}
 .snowball.thrown{transition:transform .45s cubic-bezier(.2,.7,.3,1), opacity .3s}
 
-/* ---------- CHIP PROGRESS ---------- */
-.chip{position:fixed;left:12px;bottom:12px;z-index:22;
-  display:flex;align-items:center;gap:10px;
-  font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--ink-soft);background:rgba(252,232,194,.88);
-  border:1px dotted rgba(143,5,0,.3);border-radius:999px;padding:6px 12px;
-  backdrop-filter:blur(3px)}
+.chip{position:fixed;left:12px;bottom:12px;z-index:22;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);background:rgba(252,232,194,.88);border:1px dotted rgba(143,5,0,.3);border-radius:999px;padding:6px 12px;backdrop-filter:blur(3px)}
 .chip b{color:var(--red);font-weight:400}
 .chip .rst{margin-left:6px;color:rgba(86,36,0,.4);cursor:pointer;border:0;background:none;font:inherit;letter-spacing:.14em}
 .chip .rst:hover{color:var(--red)}
 
-/* ---------- GARLAND ---------- */
 .bulb{animation:blink 3s infinite}
 .bulb:nth-child(2n){animation-delay:.6s}
 .bulb:nth-child(3n){animation-delay:1.2s}
 @keyframes blink{0%,68%,100%{opacity:1}76%,84%{opacity:.18}}
 @media(prefers-reduced-motion:reduce){.bulb{animation:none}}
 
-/* ---------- TASK PAGE ---------- */
+/* TASK PAGE — fixed, no page scroll */
 .task-page{
-  position:fixed;inset:0;z-index:30;background:var(--paper);overflow-y:auto;
+  position:fixed;inset:0;z-index:30;background:var(--paper);
+  display:flex; flex-direction:column; overflow:hidden;
   animation:pageIn .3s cubic-bezier(.2,.7,.3,1);
 }
 @keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-.tp-inner{position:relative;max-width:840px;margin:0 auto;padding:112px 24px 120px}
+.task-sheet{flex:1 1 auto; overflow-y:auto; overscroll-behavior:contain;}
+
+/* Widened inner — closer to screen edges */
+.tp-inner{
+  position:relative; max-width:1440px; margin:0 auto;
+  padding: clamp(76px, 8vw, 96px) clamp(20px, 4vw, 56px) clamp(24px, 3vw, 40px);
+  display:flex; flex-direction:column;
+}
 .back{position:fixed;left:14px;top:52px;z-index:32}
 .task-page :is(.back,.tp-links a,.tp-done){
-  appearance:none;
-  display:inline-flex;align-items:center;justify-content:center;
-  min-height:44px;max-width:100%;padding:9px 16px;
-  font-family:var(--serif);font-size:clamp(15px,1.6vw,18px);line-height:1.3;
+  appearance:none;display:inline-flex;align-items:center;justify-content:center;
+  min-height:40px;max-width:100%;padding:7px 14px;
+  font-family:var(--serif);font-size:clamp(14px,1.5vw,17px);line-height:1.3;
   color:#70251f;background:var(--paper);border:0;border-radius:0;
-  text-decoration:none;cursor:pointer;
-  position:relative;isolation:isolate;
+  text-decoration:none;cursor:pointer;position:relative;isolation:isolate;
 }
 .task-page .back{position:fixed}
 .task-page :is(.back,.tp-links a,.tp-done)::before{
   content:"";position:absolute;inset:0;pointer-events:none;
-  border:2px solid var(--green);
-  border-radius:2% 1% 2% 1% / 6% 4% 6% 4%;
-  transform:rotate(-.55deg);
+  border:2px solid var(--green);border-radius:2% 1% 2% 1% / 6% 4% 6% 4%;transform:rotate(-.55deg);
 }
 .task-page :is(.back,.tp-links a,.tp-done)::after{
   content:"";position:absolute;inset:1px -1px -1px 1px;pointer-events:none;
@@ -125,94 +91,53 @@ body::before{
 .task-page .tp-done.on{background:#f0dfb6}
 .task-page :is(.back,.tp-links a,.tp-done):focus-visible{outline:2px dotted #70251f;outline-offset:4px}
 
-.tp-title-badge{
-  font:400 clamp(28px,4vw,42px)/1.2 var(--heading);
-  color:#70251f;margin:12px 0 0;
-}
-.tp-num{font-family:var(--mono);font-size:clamp(52px,8vw,96px);line-height:.9;color:var(--red);letter-spacing:.02em}
-.tp-title{
-  font:400 clamp(43px,7vw,82px)/1.12 var(--heading);
-  color:#70251f;margin:5px 0 24px;overflow-wrap:break-word;
-}
-.tp-text{font-family:var(--serif);font-size:clamp(22px,2.7vw,30px);line-height:1.6;margin:0 0 28px;max-width:780px}
+.tp-title-badge{font:400 clamp(24px,3.2vw,34px)/1.2 var(--heading);color:#70251f;margin:8px 0 0;}
+.tp-num{font-family:var(--mono);font-size:clamp(40px,5.5vw,68px);line-height:.9;color:var(--red);letter-spacing:.02em}
+.tp-title{font:400 clamp(30px,4.5vw,54px)/1.12 var(--heading);color:#70251f;margin:4px 0 12px;overflow-wrap:break-word;}
+.tp-text{font-family:var(--serif);font-size:clamp(17px,2.2vw,22px);line-height:1.5;margin:0 0 16px;max-width:1000px}
 .tp-text b{color:var(--red);font-weight:400}
 
-.tp-list{margin:0 0 28px;padding:0;list-style:none;max-width:780px}
-.tp-list li{font-family:var(--serif);font-size:clamp(19px,2.2vw,24px);line-height:1.7;color:var(--ink);
-  padding-left:22px;position:relative}
+.tp-list{margin:0 0 16px;padding:0;list-style:none;max-width:1000px}
+.tp-list li{font-family:var(--serif);font-size:clamp(15px,1.8vw,19px);line-height:1.55;color:var(--ink);padding-left:20px;position:relative}
 .tp-list li::before{content:"—";position:absolute;left:0;color:var(--green)}
 
-.tp-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 26px;max-width:780px}
+.tp-shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px;max-width:900px}
 .tp-shots a{display:block;aspect-ratio:4/3;overflow:hidden;border:1px solid rgba(143,5,0,.3);border-radius:4px}
 .tp-shots img{width:100%;height:100%;object-fit:cover;display:block}
 
-.tp-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.tp-links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
 
-.tp-level{font-family:var(--serif);font-size:clamp(19px,2.2vw,24px);line-height:1.6;color:var(--ink);
-  border-left:2px solid var(--green);padding-left:18px;margin:0 0 38px;max-width:780px}
+.tp-level{font-family:var(--serif);font-size:clamp(15px,1.8vw,19px);line-height:1.5;color:var(--ink);border-left:2px solid var(--green);padding-left:16px;margin:0 0 20px;max-width:1000px}
 
-.tp-answer{max-width:780px}
+.tp-answer{max-width:1000px}
 .tp-answer textarea{
-  width:100%;min-height:150px;resize:vertical;font-family:var(--serif);font-size:clamp(18px,2vw,23px);
-  line-height:1.6;color:var(--ink);background:#FDFAF2;border:1.5px dotted rgba(143,5,0,.4);border-radius:4px;padding:16px 18px;outline:none
+  width:100%;min-height:120px;resize:vertical;
+  font-family:var(--serif);font-size:clamp(16px,1.8vw,20px);line-height:1.5;
+  color:var(--ink);background:#FDFAF2;border:1.5px dotted rgba(143,5,0,.4);border-radius:4px;padding:14px 16px;outline:none
 }
 .tp-answer textarea:focus{border-style:solid;border-color:var(--red)}
-.tp-actions{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap}
+.tp-actions{display:flex;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
 .tp-hint{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
 
 @media(max-width:700px){
-  .tp-inner{padding:110px 18px 110px}
   .tp-shots{grid-template-columns:1fr 1fr}
   .bank{height:32px}
 }
 
-/* ---------- WINDOWS ---------- */
-.win{
-  position:absolute;padding:0;border:0;background:transparent;cursor:pointer;
-  perspective:480px;perspective-origin:left center;-webkit-tap-highlight-color:transparent;
-}
+/* WINDOWS */
+.win{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;perspective:480px;perspective-origin:left center;-webkit-tap-highlight-color:transparent;}
 .win:focus-visible{outline:2px dotted var(--red);outline-offset:3px}
-
-.flap{
-  position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;
-  background:transparent;
-  box-shadow:none;
-  display:flex;align-items:center;justify-content:center;
-  transition:transform .65s cubic-bezier(.32,.88,.24,1), box-shadow .35s;
-  backface-visibility:visible;
-}
-.flap::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  border:1.4px dotted rgba(143,5,0,.35);border-radius:1px;
-  transition:opacity .18s, border-color .18s;
-}
+.flap{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;background:transparent;box-shadow:none;display:flex;align-items:center;justify-content:center;transition:transform .65s cubic-bezier(.32,.88,.24,1), box-shadow .35s;backface-visibility:visible;}
+.flap::after{content:"";position:absolute;inset:0;pointer-events:none;border:1.4px dotted rgba(143,5,0,.35);border-radius:1px;transition:opacity .18s, border-color .18s;}
 .win:hover .flap::after{border-color:rgba(143,5,0,.7);box-shadow:0 0 0 2px rgba(252,232,194,.5)}
-.win.open .flap{
-  transform:rotateY(118deg);
-  box-shadow:-3px 1px 12px -4px rgba(86,36,0,.45), inset 0 0 0 1px rgba(255,255,255,.35);
-}
+.win.open .flap{transform:rotateY(118deg);box-shadow:-3px 1px 12px -4px rgba(86,36,0,.45), inset 0 0 0 1px rgba(255,255,255,.35);}
 .win.open .flap::after{opacity:.45;transform:rotateY(0deg)}
 .win.done .flap::after{border-color:rgba(4,69,41,.45)}
-
-.flap .num{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
-  font-family:var(--mono);font-size:22px;line-height:1;color:var(--red);
-  letter-spacing:.02em;text-shadow:0 1px 0 rgba(252,232,194,.95), 0 0 7px rgba(252,232,194,.95);
-}
+.flap .num{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--mono);font-size:22px;line-height:1;color:var(--red);letter-spacing:.02em;text-shadow:0 1px 0 rgba(252,232,194,.95), 0 0 7px rgba(252,232,194,.95);}
 .win.open .flap .num{opacity:0;transition:opacity .15s}
-
-.win .glow{
-  position:absolute;inset:0;pointer-events:none;opacity:0;border-radius:1px;
-  background:radial-gradient(circle at 50% 58%, rgba(255,236,197,.45), rgba(255,236,197,0) 72%);
-  transition:opacity .6s ease;
-}
+.win .glow{position:absolute;inset:0;pointer-events:none;opacity:0;border-radius:1px;background:radial-gradient(circle at 50% 58%, rgba(255,236,197,.45), rgba(255,236,197,0) 72%);transition:opacity .6s ease;}
 .win.open .glow{opacity:1}
-
-.win .mark{
-  position:absolute;right:-4px;bottom:-4px;width:12px;height:12px;border-radius:50%;
-  background:var(--green);opacity:0;transition:opacity .3s .2s;pointer-events:none;
-  box-shadow:0 0 0 2px var(--paper);
-}
+.win .mark{position:absolute;right:-4px;bottom:-4px;width:12px;height:12px;border-radius:50%;background:var(--green);opacity:0;transition:opacity .3s .2s;pointer-events:none;box-shadow:0 0 0 2px var(--paper);}
 .win.done .mark{opacity:1}
 </style>
 <link rel="stylesheet" href="student-tree.css?v=shared-tree-frames">
@@ -253,110 +178,189 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 .name-prompt input { width:100%; padding:10px 12px; font:inherit; font-size:18px; border:1.5px solid var(--green); border-radius:3px; background:#fffdf3; color:var(--ink); outline:none; }
 .name-prompt input:focus { border-color:var(--red); }
 .name-prompt button { margin-top:6px; padding:10px 16px; font:inherit; font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:var(--paper); background:var(--green); border:0; border-radius:3px; cursor:pointer; }
-.ornament-name-tip {
-  position:fixed; z-index:60; transform:translate(-50%,-100%);
-  padding:6px 12px; background:var(--ink); color:var(--paper);
-  font-family:var(--mono); font-size:12px; letter-spacing:.08em;
-  border-radius:4px; pointer-events:none; opacity:0; transition:opacity .2s; white-space:nowrap;
-}
+.ornament-name-tip { position:fixed; z-index:60; transform:translate(-50%,-100%); padding:6px 12px; background:var(--ink); color:var(--paper); font-family:var(--mono); font-size:12px; letter-spacing:.08em; border-radius:4px; pointer-events:none; opacity:0; transition:opacity .2s; white-space:nowrap; }
 .ornament-name-tip.on { opacity:1; }
-.ornament-name-tip::after {
-  content:""; position:absolute; top:100%; left:50%;
-  transform:translateX(-50%); border:6px solid transparent; border-top-color:var(--ink);
-}
+.ornament-name-tip::after { content:""; position:absolute; top:100%; left:50%; transform:translateX(-50%); border:6px solid transparent; border-top-color:var(--ink); }
 
-/* Task frame fix — content stays clear of decorative frames */
-.task-page .task-frame { pointer-events: none; }
-.task-page .tp-inner {
-  padding-top: clamp(120px, 15vw, 160px);
-  padding-bottom: clamp(120px, 15vw, 160px);
-  padding-left: clamp(28px, 9vw, 110px);
-  padding-right: clamp(28px, 9vw, 110px);
+/* ====== TASK 2 — STEP UI ====== */
+.tp-steps {
+  display: flex; gap: 6px; margin: 0 0 14px; flex-wrap: wrap;
 }
-
-/* Matching + prompts for task 2 */
-.tp-matching {
-  margin: 0 0 24px;
-  padding: 18px 20px;
-  border: 1.5px dashed rgba(4,69,41,.35);
-  border-radius: 6px;
-  background: rgba(4,69,41,.045);
-  max-width: 780px;
-}
-.tp-fc-intro {
-  margin: 0 0 14px;
-  font-family: var(--serif);
-  font-size: clamp(16px, 1.9vw, 19px);
-  line-height: 1.5;
-}
-.tp-match-meanings {
-  list-style: none; padding: 0; margin: 0 0 20px;
-  display: grid; gap: 6px;
-}
-.tp-match-meanings li {
-  font-family: var(--serif);
-  font-size: clamp(15px, 1.8vw, 18px);
-  line-height: 1.5;
-  padding: 6px 10px;
-  background: rgba(4,69,41,.06);
-  border-radius: 3px;
-}
-.tp-match-rows { display: grid; gap: 6px; margin-bottom: 16px; }
-.tp-match-row {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  gap: 12px;
-  align-items: center;
-  padding: 8px 10px;
-  border-bottom: 1px dotted rgba(86,36,0,.15);
-}
-.tp-match-phrase {
-  font-family: var(--serif);
-  font-size: clamp(16px, 1.9vw, 19px);
-  color: var(--red);
-  font-weight: 500;
-}
-.tp-match-select {
-  padding: 6px 10px;
+.tp-step-btn {
+  appearance: none;
+  padding: 8px 16px;
   font-family: var(--mono);
-  font-size: 16px;
-  border: 1.5px solid var(--green);
-  border-radius: 3px;
-  background: #fffdf3;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--ink-soft);
+  border: 1.5px dashed rgba(4,69,41,.35);
+  border-radius: 999px;
   cursor: pointer;
 }
-.tp-match-result {
-  width: 24px;
-  text-align: center;
-  font-size: 20px;
-  font-weight: 700;
+.tp-step-btn.on {
+  background: var(--green);
+  color: var(--paper);
+  border-style: solid;
+  border-color: var(--green);
 }
-.tp-match-result.correct { color: var(--green); }
-.tp-match-result.wrong { color: var(--red); }
+.tp-step { display: none; }
+.tp-step.on { display: block; }
 
-.tp-prompts { margin: 0 0 28px; max-width: 780px; }
-.tp-prompt-item { margin-bottom: 18px; }
-.tp-prompt-label {
-  display: block;
-  margin-bottom: 6px;
+/* Quizlet flashcards */
+.tp-flashcards {
+  display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 8px;
+  justify-content: center;
+}
+.fc-card {
+  width: clamp(160px, 18vw, 220px);
+  height: clamp(110px, 13vw, 150px);
+  perspective: 900px;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.fc-inner {
+  position: relative; width: 100%; height: 100%;
+  transition: transform .55s cubic-bezier(.2,.7,.3,1);
+  transform-style: preserve-3d;
+}
+.fc-card.flipped .fc-inner { transform: rotateY(180deg); }
+.fc-face {
+  position: absolute; inset: 0;
+  backface-visibility: hidden;
+  display: flex; align-items: center; justify-content: center;
+  padding: 12px;
+  border: 2.5px solid var(--red);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--green);
   font-family: var(--serif);
-  font-size: clamp(16px, 1.9vw, 19px);
-  line-height: 1.45;
+  font-size: clamp(14px, 1.4vw, 17px);
+  line-height: 1.35;
+  text-align: center;
+  font-weight: 500;
+  box-shadow: 0 4px 12px -6px rgba(143,5,0,.3);
+}
+.fc-back {
+  transform: rotateY(180deg);
+  font-size: clamp(12px, 1.2vw, 15px);
+  font-weight: 400;
+}
+.fc-hint {
+  margin: 0 0 14px; text-align: center;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Drag-and-drop matching — two columns */
+.tp-match-wrap {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  margin: 0 auto 12px; max-width: 1100px;
+}
+.tp-match-col h3 {
+  margin: 0 0 8px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--ink-soft); font-weight: 400;
+}
+.tp-match-list { display: flex; flex-direction: column; gap: 8px; min-height: 60px; }
+
+.match-chip, .match-drop {
+  position: relative;
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-family: var(--serif);
+  font-size: clamp(14px, 1.4vw, 17px);
+  line-height: 1.35;
+  user-select: none;
+  touch-action: none;
+}
+.match-chip {
+  background: var(--paper);
+  color: var(--green);
+  border: 2.5px solid var(--red);
+  cursor: grab;
+  box-shadow: 0 3px 8px -4px rgba(143,5,0,.25);
+  transition: transform .15s, box-shadow .15s;
+}
+.match-chip:hover { transform: translateY(-1px); box-shadow: 0 5px 12px -6px rgba(143,5,0,.35); }
+.match-chip.dragging { opacity: .35; }
+.match-chip.attached {
+  cursor: pointer;
+  background: var(--green-soft);
+  border-style: dashed;
+}
+.match-drop {
+  background: rgba(252,232,194,.6);
+  color: var(--ink);
+  border: 1.5px dashed rgba(86,36,0,.3);
+  min-height: 44px;
+  display: flex; align-items: center;
+}
+.match-drop.hover {
+  border-style: solid;
+  border-color: var(--green);
+  background: var(--green-soft);
+}
+.match-drop.has-chip {
+  border-style: solid;
+  border-color: var(--red);
+}
+.match-drop.has-chip::after { content: none; }
+.match-drop .match-chip {
+  margin: 4px 0 0;
+  font-size: clamp(13px, 1.3vw, 16px);
+  padding: 6px 10px;
+  width: 100%;
+}
+.match-chip-ghost {
+  position: fixed;
+  z-index: 999;
+  pointer-events: none;
+  opacity: .85;
+  box-shadow: 0 12px 24px -8px rgba(86,36,0,.5);
+  transform: rotate(-1.5deg) scale(1.02);
+}
+.tp-match-actions {
+  display: flex; gap: 12px; align-items: center; justify-content: center;
+  flex-wrap: wrap; margin: 0 0 12px;
+}
+.tp-match-score {
+  font-family: var(--mono); font-size: 14px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--green);
+}
+
+/* Prompts — compact, two-column grid on wide screens */
+.tp-prompts { margin: 0 auto; max-width: 1100px; }
+.tp-prompt-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px;
+}
+.tp-prompt-item { margin: 0; }
+.tp-prompt-label {
+  display: block; margin-bottom: 4px;
+  font-family: var(--serif);
+  font-size: clamp(14px, 1.4vw, 17px);
+  line-height: 1.35;
+  color: var(--ink);
 }
 .tp-prompt-input {
-  width: 100%;
-  padding: 10px 12px;
-  font-family: var(--serif);
-  font-size: clamp(16px, 1.8vw, 19px);
-  line-height: 1.5;
+  width: 100%; padding: 8px 10px;
+  font-family: var(--serif); font-size: clamp(14px, 1.4vw, 17px); line-height: 1.4;
   color: var(--ink);
   background: #FDFAF2;
   border: 1.5px dotted rgba(143,5,0,.4);
   border-radius: 4px;
   resize: vertical;
+  min-height: 48px;
   outline: none;
 }
 .tp-prompt-input:focus { border-style: solid; border-color: var(--red); }
+
+@media (max-width: 860px) {
+  .tp-match-wrap { grid-template-columns: 1fr; gap: 14px; }
+  .tp-prompt-grid { grid-template-columns: 1fr; }
+  .fc-card { width: calc(50% - 6px); height: 110px; }
+}
 </style>
 </head>
 <body>
@@ -384,14 +388,11 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </dialog>
 <div id="calendarShell" inert>
 
-
 <canvas id="snow"></canvas>
-
 <div class="countdown"><span class="label">days before the new year</span><span class="num" id="countdown"></span></div>
-
 <div class="stage" id="stage">
   <div class="village" id="houseWrapper">
-    <img class="village-art" fetchpriority="high" src="assets/motion/street.webp" width="1672" height="941" alt="Snowy Advent village with a fir tree and numbered windows">
+    <img class="village-art" fetchpriority="high" src="assets/motion/street.webp" width="1672" height="941" alt="Snowy Advent village">
     <svg class="village-motion" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true">
       <g class="raccoon-tail"><image href="assets/motion/tail-clean.png" x="1258" y="737" width="108" height="43"/></g>
       <g class="turtle-crossing"><g class="turtle-step" style="transform-origin:1118px 797px;--motion-delay:-1.98s"><image href="assets/motion/turtle.png" x="1062" y="676" width="121" height="149"/></g></g>
@@ -463,84 +464,32 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </dialog>
 
 </div>
-<script src="account.js?v=matching-20261201"></script>
-<script src="student-tree.js?v=matching-20261201"></script>
-<script src="data.js?v=matching-20261201"></script>
+<script src="account.js?v=quizlet-20261201"></script>
+<script src="student-tree.js?v=quizlet-20261201"></script>
+<script src="data.js?v=quizlet-20261201"></script>
 <script>
 (function(){
   "use strict";
   const DATA = window.ADVENT, DOORS = DATA.doors;
-  const WD = { "пн":"mon","вт":"tue","ср":"wed","чт":"thu","пт":"fri","сб":"sat","вс":"sun" };
   const el = (s) => document.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-  const W = 1122, H = 1402;
   const CELLS = [
-    [523, 525, 70, 59],
-    [565, 455, 117, 64],
-    [935, 418, 35, 62],
-    [1230, 239, 62, 70],
-    [827, 596, 135, 132],
-    [699, 367, 88, 52],
-    [1237, 475, 88, 42],
-    [526, 362, 77, 76],
-    [1109, 412, 118, 100],
-    [972, 552, 89, 53],
-    [562, 277, 122, 53],
-    [611, 528, 77, 63],
-    [829, 471, 134, 74],
-    [1547, 366, 88, 47],
-    [1544, 414, 87, 43],
-    [1541, 487, 63, 67],
-    [1407, 308, 95, 55],
-    [826, 365, 66, 74],
-    [1367, 553, 93, 76],
-    [1111, 584, 127, 79],
-    [612, 362, 77, 76],
-    [1456, 557, 59, 68],
-    [1427, 385, 108, 71],
-    [969, 343, 97, 60],
-    [702, 299, 87, 44],
-    [1426, 466, 108, 69],
-    [1542, 560, 79, 52],
-    [698, 548, 75, 42],
-    [698, 594, 75, 44],
-    [1426, 643, 92, 52],
-    [698, 638, 75, 44]
+    [523, 525, 70, 59],[565, 455, 117, 64],[935, 418, 35, 62],[1230, 239, 62, 70],[827, 596, 135, 132],
+    [699, 367, 88, 52],[1237, 475, 88, 42],[526, 362, 77, 76],[1109, 412, 118, 100],[972, 552, 89, 53],
+    [562, 277, 122, 53],[611, 528, 77, 63],[829, 471, 134, 74],[1547, 366, 88, 47],[1544, 414, 87, 43],
+    [1541, 487, 63, 67],[1407, 308, 95, 55],[826, 365, 66, 74],[1367, 553, 93, 76],[1111, 584, 127, 79],
+    [612, 362, 77, 76],[1456, 557, 59, 68],[1427, 385, 108, 71],[969, 343, 97, 60],[702, 299, 87, 44],
+    [1426, 466, 108, 69],[1542, 560, 79, 52],[698, 548, 75, 42],[698, 594, 75, 44],[1426, 643, 92, 52],[698, 638, 75, 44]
   ].map(([x, y, w, h], i) => ({ d: i + 1, x, y, w, h }));
 
   const NAMES = {
-    1: "First Snow Whisper",
-    2: "Cocoa & Candlelight",
-    3: "The Gifting Hour",
-    4: "Caption the Cat",
-    5: "Christmas Elsewhere",
-    6: "Would You Rather… Snow",
-    7: "Songs We Grew Up With",
-    8: "Your Wrapped",
-    9: "Over & Under the Tree",
-    10: "Describe the Film",
-    11: "Expectation vs Reality",
-    12: "Grandma's Recipe",
-    13: "A Photo from Childhood",
-    14: "Three Seconds of Joy",
-    15: "What the World Searched",
-    16: "Make, Do, Have, Take",
-    17: "What Would You Say?",
-    18: "Translate the Meme",
-    19: "The Lost Tradition",
-    20: "2026 in Five Words",
-    21: "Song of My Year",
-    22: "In & Out for 2027",
-    23: "Word Chain",
-    24: "No Words Needed",
-    25: "Alphabet of Christmas",
-    26: "Explain It to a 12-Year-Old",
-    27: "New Year Then & Now",
-    28: "Pitch the Perfect Song",
-    29: "Mini Survey",
-    30: "3-2-1 Reflection",
-    31: "Snow Globe Story"
+    1:"First Snow Whisper",2:"Cocoa & Candlelight",3:"The Gifting Hour",4:"Caption the Cat",5:"Christmas Elsewhere",
+    6:"Would You Rather… Snow",7:"Songs We Grew Up With",8:"Your Wrapped",9:"Over & Under the Tree",10:"Describe the Film",
+    11:"Expectation vs Reality",12:"Grandma's Recipe",13:"A Photo from Childhood",14:"Three Seconds of Joy",15:"What the World Searched",
+    16:"Make, Do, Have, Take",17:"What Would You Say?",18:"Translate the Meme",19:"The Lost Tradition",20:"2026 in Five Words",
+    21:"Song of My Year",22:"In & Out for 2027",23:"Word Chain",24:"No Words Needed",25:"Alphabet of Christmas",
+    26:"Explain It to a 12-Year-Old",27:"New Year Then & Now",28:"Pitch the Perfect Song",29:"Mini Survey",30:"3-2-1 Reflection",31:"Snow Globe Story"
   };
 
   const account = window.AdventAccount;
@@ -556,16 +505,11 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     if (ac.state !== "running") ac.resume().catch(() => {});
     return ac;
   }
-  function tear(){
-    paperSound.currentTime = 0;
-    paperSound.play().catch(() => {});
-  }
+  function tear(){ paperSound.currentTime = 0; paperSound.play().catch(() => {}); }
   function pop(){
-    const a = audio();
-    if (!a) return;
+    const a = audio(); if (!a) return;
     const o = a.createOscillator(), g = a.createGain();
-    o.type = "sine";
-    o.frequency.setValueAtTime(720, a.currentTime);
+    o.type = "sine"; o.frequency.setValueAtTime(720, a.currentTime);
     o.frequency.exponentialRampToValueAtTime(430, a.currentTime + .12);
     g.gain.setValueAtTime(.0001, a.currentTime);
     g.gain.exponentialRampToValueAtTime(.11, a.currentTime + .01);
@@ -577,60 +521,49 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const now = new Date();
     const ny = new Date(now.getFullYear(), 11, 31, 23, 59, 59);
     if (now > ny) { el("#countdown").textContent = "0"; return; }
-    const diff = Math.ceil((ny - now) / 86400000);
-    el("#countdown").textContent = diff;
+    el("#countdown").textContent = Math.ceil((ny - now) / 86400000);
   }
 
+  /* ---------- SNOWBALLS ---------- */
   let held = null;
-  const bankEl = el("#bank");
-  const snowman = el("#snowman");
-  const balls = [];
-
+  const bankEl = el("#bank"), snowman = el("#snowman"), balls = [];
   function place(ball, x, y) {
-    const radius = ball.size / 2;
-    ball.x = Math.max(radius, Math.min(innerWidth - radius, x));
-    ball.y = Math.max(radius, Math.min(innerHeight - radius, y));
+    const r = ball.size / 2;
+    ball.x = Math.max(r, Math.min(innerWidth - r, x));
+    ball.y = Math.max(r, Math.min(innerHeight - r, y));
     ball.element.style.left = ball.x + "px";
     ball.element.style.top = ball.y + "px";
     ball.element.style.setProperty("--ball-size", ball.size + "px");
   }
-
   function decorate() {
-    const stacked = (top, bottom) => {
-      const spacing = (top.size + bottom.size) / 2;
-      return Math.abs(top.x - bottom.x) <= spacing * .28 &&
-        bottom.y - top.y >= spacing * .64 && bottom.y - top.y <= spacing * 1.10;
+    const stacked = (t, b) => {
+      const s = (t.size + b.size) / 2;
+      return Math.abs(t.x - b.x) <= s * .28 && b.y - t.y >= s * .64 && b.y - t.y <= s * 1.10;
     };
     for (const head of balls) {
-      const ready = balls.some(middle => middle.size > head.size && stacked(head, middle) &&
-        balls.some(base => base.size > middle.size && stacked(middle, base)));
+      const ready = balls.some(m => m.size > head.size && stacked(head, m) &&
+        balls.some(b => b.size > m.size && stacked(m, b)));
       head.element.classList.toggle("snowman-head", ready);
     }
   }
-
-  function start(event, ball, growing) {
-    const target = event.currentTarget;
-    target.setPointerCapture(event.pointerId);
+  function startDrag(event, ball, growing) {
+    event.currentTarget.setPointerCapture(event.pointerId);
     held = { pointer: event.pointerId, ball, growing, lastX: event.clientX, distance: 0,
       offsetX: ball.x - event.clientX, offsetY: ball.y - event.clientY };
     ball.element.classList.add("snowball-held");
     event.preventDefault();
   }
-
   bankEl.addEventListener("pointerdown", event => {
     if (event.button !== 0 || held || balls.length >= 12) return;
     const element = document.createElement("div");
     element.className = "snowman-ball";
     const ball = { element, x: event.clientX, y: event.clientY, size: 15 };
     element.innerHTML = '<span class="snowman-face"></span><span class="snowman-nose"></span><span class="snowman-scarf"></span>';
-    element.addEventListener("pointerdown", next => {
-      if (next.button === 0 && !held) start(next, ball, false);
-    });
+    element.addEventListener("pointerdown", next => { if (next.button === 0 && !held) startDrag(next, ball, false); });
     snowman.append(element);
     place(ball, ball.x, ball.y);
-    start(event, ball, true);
+    startDrag(event, ball, true);
   });
-
   window.addEventListener("pointermove", event => {
     if (held?.pointer !== event.pointerId) return;
     const { ball } = held;
@@ -641,7 +574,6 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     held.lastX = event.clientX;
     place(ball, event.clientX + held.offsetX, event.clientY + held.offsetY);
   });
-
   function release(event) {
     if (held?.pointer !== event.pointerId) return;
     const { ball, growing, distance } = held;
@@ -653,66 +585,225 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     }
     decorate();
   }
-
   window.addEventListener("pointerup", release);
   window.addEventListener("pointercancel", release);
   window.addEventListener("lostpointercapture", release);
-  window.addEventListener("resize", () => {
-    for (const ball of balls) place(ball, ball.x, ball.y);
-    decorate();
-  });
+  window.addEventListener("resize", () => { for (const b of balls) place(b, b.x, b.y); decorate(); });
 
+  /* =========================================================
+     TASK 2 — Step UI: Learn (flashcards) → Match (drag) → Write
+     ========================================================= */
   const DISPLAY_ORDER = [2, 4, 0, 3, 1];
 
-  function renderMatching(d) {
+  function task2HTML(d) {
     if (!d.phrases) return "";
     const n = d.phrases.length;
     const order = n === 5 ? DISPLAY_ORDER : Array.from({ length: n }, (_, i) => i);
-    const letterFor = {};
-    const displayed = [];
+
+    // flashcards: front = phrase, back = meaning
+    let cards = '<div class="tp-flashcards" id="tpFlashcards">';
+    d.phrases.forEach((card, i) => {
+      cards += '<div class="fc-card" data-i="' + i + '" tabindex="0" role="button" aria-label="Flip card">' +
+        '<div class="fc-inner">' +
+          '<div class="fc-face fc-front">' + esc(card.phrase) + '</div>' +
+          '<div class="fc-face fc-back">' + esc(card.meaning) + '</div>' +
+        '</div></div>';
+    });
+    cards += '</div>';
+
+    // matching: left = phrases (chips), right = meanings (drop zones)
+    let left = '<div class="tp-match-col"><h3>Phrases</h3><div class="tp-match-list" id="tpMatchLeft">';
+    d.phrases.forEach((card, i) => {
+      left += '<div class="match-chip" data-phrase="' + i + '">' + esc(card.phrase) + '</div>';
+    });
+    left += '</div></div>';
+
+    let right = '<div class="tp-match-col"><h3>Meanings</h3><div class="tp-match-list" id="tpMatchRight">';
     order.forEach((origIdx, dispIdx) => {
       const letter = String.fromCharCode(65 + dispIdx);
-      letterFor[origIdx] = letter;
-      displayed.push({ letter, text: d.phrases[origIdx].meaning });
+      right += '<div class="match-drop" data-meaning="' + origIdx + '"><span class="match-letter">' + letter + ')</span> ' + esc(d.phrases[origIdx].meaning) + '</div>';
     });
-    const correctLetters = d.phrases.map((_, i) => letterFor[i]);
+    right += '</div></div>';
 
-    let html = '<div class="tp-matching" id="tpMatching" data-correct="' + correctLetters.join(",") + '">';
-    html += '<p class="tp-fc-intro">Match each phrase with its meaning. Then press <em>Check answers</em>.</p>';
-    html += '<ul class="tp-match-meanings">';
-    displayed.forEach(({ letter, text }) => {
-      html += '<li><strong>' + letter + ')</strong> ' + esc(text) + '</li>';
+    let prompts = '<div class="tp-prompt-grid">';
+    (d.prompts || []).forEach((q, i) => {
+      prompts += '<div class="tp-prompt-item"><label class="tp-prompt-label" for="tpPrompt' + i + '">' + (i + 1) + '. ' + esc(q) + '</label>' +
+        '<textarea class="tp-prompt-input" id="tpPrompt' + i + '" rows="2" placeholder="…"></textarea></div>';
     });
-    html += '</ul>';
-    html += '<div class="tp-match-rows">';
-    d.phrases.forEach((card, i) => {
-      html += '<div class="tp-match-row">';
-      html += '<strong class="tp-match-phrase">' + esc(card.phrase) + '</strong>';
-      html += '<select class="tp-match-select" data-phrase="' + i + '">';
-      html += '<option value="">—</option>';
-      displayed.forEach(({ letter }) => {
-        html += '<option value="' + letter + '">' + letter + '</option>';
-      });
-      html += '</select>';
-      html += '<span class="tp-match-result" data-phrase="' + i + '"></span>';
-      html += '</div>';
-    });
-    html += '</div>';
-    html += '<button type="button" class="tp-done" id="tpMatchCheck">Check answers</button>';
-    html += '</div>';
+    prompts += '</div>';
 
-    if (d.prompts && d.prompts.length) {
-      html += '<div class="tp-prompts"><p class="tp-fc-intro">Finish each sentence, using the expression that fits.</p>';
-      d.prompts.forEach((q, i) => {
-        html += '<div class="tp-prompt-item"><label class="tp-prompt-label" for="tpPrompt' + i + '">' + (i + 1) + '. ' + esc(q) + '</label>';
-        html += '<textarea class="tp-prompt-input" id="tpPrompt' + i + '" rows="2" placeholder="…"></textarea></div>';
-      });
-      html += '</div>';
-    }
-
-    return html;
+    return '' +
+      '<div class="tp-steps" role="tablist">' +
+        '<button class="tp-step-btn on" data-step="learn" type="button">1 · Learn</button>' +
+        '<button class="tp-step-btn" data-step="match" type="button">2 · Match</button>' +
+        '<button class="tp-step-btn" data-step="write" type="button">3 · Write</button>' +
+      '</div>' +
+      '<div class="tp-step on" data-step="learn">' +
+        '<p class="fc-hint">Tap a card to flip it</p>' +
+        cards +
+      '</div>' +
+      '<div class="tp-step" data-step="match">' +
+        '<p class="fc-hint">Drag a phrase onto its meaning</p>' +
+        '<div class="tp-match-wrap">' + left + right + '</div>' +
+        '<div class="tp-match-actions">' +
+          '<button class="tp-done" id="tpMatchCheck" type="button">Check answers</button>' +
+          '<span class="tp-match-score" id="tpMatchScore"></span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="tp-step" data-step="write">' +
+        prompts +
+      '</div>';
   }
 
+  function setupTask2(d) {
+    if (!d.phrases) return;
+
+    // Tabs
+    const steps = document.querySelectorAll(".tp-step");
+    const btns = document.querySelectorAll(".tp-step-btn");
+    btns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        btns.forEach(b => b.classList.toggle("on", b === btn));
+        steps.forEach(s => s.classList.toggle("on", s.dataset.step === btn.dataset.step));
+      });
+    });
+
+    // Flashcards flip
+    document.querySelectorAll(".fc-card").forEach(card => {
+      card.addEventListener("click", () => card.classList.toggle("flipped"));
+      card.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); card.classList.toggle("flipped"); }
+      });
+    });
+
+    // Matching — drag and drop
+    const left = el("#tpMatchLeft");
+    const right = el("#tpMatchRight");
+    const checkBtn = el("#tpMatchCheck");
+    const scoreEl = el("#tpMatchScore");
+    const correct = d.phrases.map((_, i) => i); // correct match: phrase i ↔ meaning with same original index
+
+    // restore saved matches
+    const savedMatches = {};
+    d.phrases.forEach((_, i) => {
+      const saved = account.read("match.2." + i, "");
+      if (saved !== "" && saved != null) savedMatches[i] = saved;
+    });
+    Object.entries(savedMatches).forEach(([phraseIdx, meaningIdx]) => {
+      const chip = left.querySelector('.match-chip[data-phrase="' + phraseIdx + '"]');
+      const drop = right.querySelector('.match-drop[data-meaning="' + meaningIdx + '"]');
+      if (chip && drop) {
+        drop.appendChild(chip);
+        chip.classList.add("attached");
+        drop.classList.add("has-chip");
+      }
+    });
+
+    let dragState = null;
+    let ghost = null;
+
+    function makeGhost(chip, rect) {
+      const g = chip.cloneNode(true);
+      g.classList.add("match-chip-ghost");
+      g.style.width = rect.width + "px";
+      g.style.height = rect.height + "px";
+      g.style.left = rect.left + "px";
+      g.style.top = rect.top + "px";
+      document.body.appendChild(g);
+      return g;
+    }
+    function hitTest(x, y) {
+      if (ghost) ghost.style.display = "none";
+      const target = document.elementFromPoint(x, y);
+      if (ghost) ghost.style.display = "";
+      return target?.closest(".match-drop") || null;
+    }
+    function saveMatch(phraseIdx, meaningIdx) {
+      account.save("match.2." + phraseIdx, meaningIdx == null ? "" : String(meaningIdx));
+    }
+    function returnChipToPool(chip) {
+      chip.classList.remove("attached");
+      left.appendChild(chip);
+      saveMatch(chip.dataset.phrase, null);
+    }
+    function attachChipToDrop(chip, drop) {
+      // if drop already has a chip, send it back
+      const existing = drop.querySelector(".match-chip");
+      if (existing && existing !== chip) returnChipToPool(existing);
+      // if chip is in another drop, remove from there
+      const oldParent = chip.closest(".match-drop");
+      if (oldParent) oldParent.classList.remove("has-chip");
+      drop.appendChild(chip);
+      chip.classList.add("attached");
+      drop.classList.add("has-chip");
+      saveMatch(chip.dataset.phrase, drop.dataset.meaning);
+    }
+
+    // click on attached chip → return to pool
+    right.addEventListener("click", e => {
+      const chip = e.target.closest(".match-chip.attached");
+      if (chip) returnChipToPool(chip);
+    });
+
+    // pointer events for dragging
+    left.addEventListener("pointerdown", e => {
+      if (e.button !== 0) return;
+      const chip = e.target.closest(".match-chip");
+      if (!chip) return;
+      e.preventDefault();
+      const rect = chip.getBoundingClientRect();
+      ghost = makeGhost(chip, rect);
+      dragState = { chip, offsetX: e.clientX - rect.left, offsetY: e.clientY - rect.top };
+      chip.classList.add("dragging");
+      chip.setPointerCapture(e.pointerId);
+    });
+
+    document.addEventListener("pointermove", e => {
+      if (!dragState) return;
+      ghost.style.left = (e.clientX - dragState.offsetX) + "px";
+      ghost.style.top = (e.clientY - dragState.offsetY) + "px";
+      const drop = hitTest(e.clientX, e.clientY);
+      right.querySelectorAll(".match-drop").forEach(d2 => d2.classList.toggle("hover", d2 === drop));
+    });
+
+    function endDrag(e) {
+      if (!dragState) return;
+      const drop = hitTest(e.clientX, e.clientY);
+      if (drop) attachChipToDrop(dragState.chip, drop);
+      else if (dragState.chip.classList.contains("attached")) {
+        // it was attached, dragged out → return
+        returnChipToPool(dragState.chip);
+      }
+      dragState.chip.classList.remove("dragging");
+      if (ghost) { ghost.remove(); ghost = null; }
+      right.querySelectorAll(".match-drop").forEach(d2 => d2.classList.remove("hover"));
+      dragState = null;
+    }
+    document.addEventListener("pointerup", endDrag);
+    document.addEventListener("pointercancel", endDrag);
+
+    // Check
+    checkBtn.addEventListener("click", () => {
+      let rightCount = 0;
+      d.phrases.forEach((_, i) => {
+        const drop = right.querySelector('.match-drop[data-meaning="' + i + '"]');
+        const chip = drop?.querySelector(".match-chip");
+        if (chip && Number(chip.dataset.phrase) === i) rightCount++;
+      });
+      scoreEl.textContent = rightCount + " / " + d.phrases.length + " correct";
+    });
+
+    // Prompts autosave
+    (d.prompts || []).forEach((_, i) => {
+      const field = el("#tpPrompt" + i);
+      if (!field) return;
+      field.value = account.read("prompt.2." + i, "");
+      field.maxLength = 2000;
+      field.addEventListener("input", () => account.save("prompt.2." + i, field.value));
+    });
+  }
+
+  /* ---------- BUILD ---------- */
   function build(){
     const houseWrapper = el("#houseWrapper");
     CELLS.forEach(c => {
@@ -735,24 +826,23 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     });
     updateCount();
   }
-
   function updateCount(){
-    const n = Object.keys(done).filter(k => done[k]).length;
-    el("#count").textContent = n + " / 31";
+    el("#count").textContent = Object.keys(done).filter(k => done[k]).length + " / 31";
   }
 
+  /* ---------- TASK PAGE ---------- */
   function openTask(day){
     const d = DOORS[day - 1];
     const name = NAMES[day] || "Window " + day;
+
     const letters = d.letterList
       ? '<div id="tpSecret"><label class="tp-letter-label" for="tpSecretWord">Enter the Word of the Year</label>' +
         '<input class="tp-letter-input" id="tpSecretWord" type="text" autocomplete="off" spellcheck="false" aria-describedby="tpSecretError">' +
         '<p class="tp-secret-error" id="tpSecretError" role="status"></p></div>' +
-        '<div id="tpLetters" hidden><p class="tp-letter-instructions">Write one word per letter. Link each word to the article’s theme.</p></div>' : "";
+        '<div id="tpLetters" hidden><p class="tp-letter-instructions">Write one word per letter.</p></div>' : "";
     const guidance = '<p class="tp-level" id="tpLevel">' + esc(d.b1) + '</p>';
     const animation = d.animation
-      ? '<img class="tp-animation" src="' + esc(d.animation.src) + '" alt="' + esc(d.animation.alt) +
-        '" width="300" height="225" decoding="async">' : "";
+      ? '<img class="tp-animation" src="' + esc(d.animation.src) + '" alt="' + esc(d.animation.alt) + '" width="300" height="225" decoding="async">' : "";
     const items = d.items && d.items.a
       ? '<ul class="tp-list">' + d.items.a.map(x => "<li>" + esc(x) + "</li>").join("") + "</ul>" : "";
     const shots = d.images && d.images.length
@@ -762,15 +852,16 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
         (d.media || []).map(m => '<a href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.label) + "</a>").join("") +
         (d.links || []).map(l => '<a href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>").join("") +
         "</div>" : "";
-    const phrasesBlock = d.phrases ? renderMatching(d) : "";
+    const task2 = d.phrases ? task2HTML(d) : "";
 
     el("#tpInner").innerHTML =
       '<div class="tp-reading"><header class="tp-heading"><div class="tp-num">' + String(day).padStart(2, "0") + '</div>' +
       (d.letterList ? '' : '<div class="tp-title-badge">' + esc(name) + '</div>') +
       '<h2 class="tp-title">' + esc(d.title) + '</h2></header>' +
       '<p class="tp-text">' + esc(d.task) + '</p>' +
-      items + phrasesBlock + shots + media + letters + (d.letterList ? "" : guidance) + '</div>' +
-      '<div class="tp-answer">' + animation + (d.letterList ? guidance : "") + '<textarea id="tpAns" aria-label="Your answer" placeholder="' + esc(d.prompt || "Write your answer…") + '"></textarea>' +
+      items + task2 + shots + media + letters + (d.letterList ? "" : (d.phrases ? "" : guidance)) + '</div>' +
+      '<div class="tp-answer">' + animation + (d.letterList ? guidance : "") + (d.phrases ? "" :
+        '<textarea id="tpAns" aria-label="Your answer" placeholder="' + esc(d.prompt || "Write your answer…") + '"></textarea>') +
       '<div class="tp-actions"><button class="tp-done' + (done[day] ? " on" : "") + '" id="tpDone" type="button">' +
       (done[day] ? "✓ done" : "mark as done") + '</button>' +
       '<span class="tp-hint" data-save-status role="status"></span></div></div>';
@@ -778,101 +869,48 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const page = el("#taskPage");
     window.AdventTree?.frame(page, day);
     page.hidden = false;
-    page.scrollTop = 0;
     el(".task-sheet").scrollTop = 0;
-    document.body.style.overflow = "hidden";
 
     page.classList.toggle("tp-letter-task", Boolean(d.letterList));
+
+    // letterList handler (Day 1)
     if (d.letterList) {
-      const secret = el("#tpSecret");
-      const input = el("#tpSecretWord");
-      const error = el("#tpSecretError");
-      const list = el("#tpLetters");
+      const secret = el("#tpSecret"), input = el("#tpSecretWord"), error = el("#tpSecretError"), list = el("#tpLetters");
       const key = "letters." + day;
       const previous = account.read(key, null);
-
       function showLetters(word, words, focus = false) {
         for (const [i, letter] of Array.from(word.toUpperCase()).entries()) {
           const row = document.createElement("div");
           row.className = "tp-letter-row";
           row.innerHTML = '<label for="tpLetter' + i + '">' + esc(letter) + '</label>' +
-            '<input class="tp-letter-input" id="tpLetter' + i + '" type="text" autocomplete="off" aria-label="Word starting with ' + esc(letter) + '">';
+            '<input class="tp-letter-input" id="tpLetter' + i + '" type="text" autocomplete="off">';
           const field = row.lastElementChild;
-          field.value = words[i] || "";
-          field.maxLength = 100;
-          field.addEventListener("input", () => {
-            const value = field.value.trim();
-            const valid = !value || /^[a-z]+(?:[-’'][a-z]+)*$/i.test(value) && value[0].toUpperCase() === letter;
-            field.setAttribute("aria-invalid", String(!valid));
-            words[i] = field.value;
-            account.save(key, [...words]);
-          });
+          field.value = words[i] || ""; field.maxLength = 100;
+          field.addEventListener("input", () => { words[i] = field.value; account.save(key, [...words]); });
           list.append(row);
         }
         account.save(key, [...words]);
-        secret.hidden = true;
-        list.hidden = false;
-        if (focus) list.querySelector("input").focus();
+        secret.hidden = true; list.hidden = false;
+        if (focus) list.querySelector("input")?.focus();
       }
-
       if (Array.isArray(previous)) showLetters(d.letterList, previous);
       input.addEventListener("input", () => {
         const word = input.value.trim().toLowerCase();
-        if (word === d.letterList) {
-          showLetters(word, [], true);
-        } else {
-          error.textContent = word.length >= d.letterList.length ? "Look at the headline." : "";
-        }
-      });
-      el("#tpAns").setAttribute("aria-describedby", "tpLevel");
-    }
-
-    if (d.phrases) {
-      const matching = el("#tpMatching");
-      if (matching) {
-        const correct = matching.dataset.correct.split(",");
-        const selects = matching.querySelectorAll(".tp-match-select");
-        selects.forEach(sel => {
-          const i = sel.dataset.phrase;
-          const saved = account.read("match.2." + i, "");
-          if (saved) sel.value = saved;
-          sel.addEventListener("change", () => account.save("match.2." + i, sel.value));
-        });
-        const checkBtn = el("#tpMatchCheck");
-        checkBtn.addEventListener("click", () => {
-          let right = 0;
-          selects.forEach(sel => {
-            const i = Number(sel.dataset.phrase);
-            const result = matching.querySelector('.tp-match-result[data-phrase="' + i + '"]');
-            if (!sel.value) {
-              result.textContent = "—";
-              result.className = "tp-match-result";
-            } else if (sel.value === correct[i]) {
-              result.textContent = "✓";
-              result.className = "tp-match-result correct";
-              right++;
-            } else {
-              result.textContent = "✗";
-              result.className = "tp-match-result wrong";
-            }
-          });
-          checkBtn.textContent = right + " / " + selects.length + " correct";
-        });
-      }
-      (d.prompts || []).forEach((_, i) => {
-        const field = el("#tpPrompt" + i);
-        if (!field) return;
-        const key = "prompt.2." + i;
-        field.value = account.read(key, "");
-        field.maxLength = 2000;
-        field.addEventListener("input", () => account.save(key, field.value));
+        if (word === d.letterList) showLetters(word, [], true);
+        else error.textContent = word.length >= d.letterList.length ? "Look at the headline." : "";
       });
     }
 
+    // Task 2 — steps
+    if (d.phrases) setupTask2(d);
+
+    // Generic answer textarea (non-task-2)
     const ta = el("#tpAns");
-    ta.value = account.read("answer." + day, "");
-    ta.maxLength = 12000;
-    ta.addEventListener("input", () => account.save("answer." + day, ta.value));
+    if (ta) {
+      ta.value = account.read("answer." + day, "");
+      ta.maxLength = 12000;
+      ta.addEventListener("input", () => account.save("answer." + day, ta.value));
+    }
 
     el("#tpDone").addEventListener("click", () => {
       done[day] = !done[day];
@@ -886,12 +924,9 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
       if (done[day]) window.AdventTree?.open(day, true);
     });
   }
+  function closeTask(){ el("#taskPage").hidden = true; }
 
-  function closeTask(){
-    el("#taskPage").hidden = true;
-    document.body.style.overflow = "";
-  }
-
+  /* ---------- SNOW LOOP ---------- */
   const cv = el("#snow"), ctx = cv.getContext("2d");
   const taskPage = el("#taskPage");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -906,49 +941,36 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const N = Math.min(110, Math.round(SW / 12));
     flakes = Array.from({length: N}, () => {
       const layer = Math.random() < .5 ? 0 : (Math.random() < .75 ? 1 : 2);
-      return {
-        layer,
-        x: Math.random() * SW,
-        y: Math.random() * SH,
+      return { layer, x: Math.random() * SW, y: Math.random() * SH,
         r: layer === 0 ? 1.4 + Math.random() * 1.6 : layer === 1 ? 2.8 + Math.random() * 2 : 4.8 + Math.random() * 3.5,
         vy: layer === 0 ? .2 + Math.random() * .25 : layer === 1 ? .5 + Math.random() * .45 : 1.0 + Math.random() * .8,
-        vx: (Math.random() - .5) * (.14 + layer * .16),
-        ph: Math.random() * Math.PI * 2
-      };
+        vx: (Math.random() - .5) * (.14 + layer * .16), ph: Math.random() * Math.PI * 2 };
     });
   }
-
   function drawFlake(f, t, onTask){
     if (f.layer === 2){
       ctx.strokeStyle = onTask ? "rgba(116,155,184,.38)" : "rgba(255,255,255,.95)";
       ctx.lineWidth = 1.4;
       const a = t / 2200 + f.ph;
       ctx.beginPath();
-      for (let i = 0; i < 3; i++){
-        const a3 = a + i * Math.PI / 3;
+      for (let i = 0; i < 3; i++){ const a3 = a + i * Math.PI / 3;
         ctx.moveTo(f.x - Math.cos(a3) * f.r, f.y - Math.sin(a3) * f.r);
-        ctx.lineTo(f.x + Math.cos(a3) * f.r, f.y + Math.sin(a3) * f.r);
-      }
+        ctx.lineTo(f.x + Math.cos(a3) * f.r, f.y + Math.sin(a3) * f.r); }
       ctx.stroke();
-      ctx.beginPath(); ctx.arc(f.x, f.y, f.r * .18, 0, 7);
-      ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.fill();
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r * .18, 0, 7); ctx.fillStyle = "rgba(255,255,255,.95)"; ctx.fill();
     } else if (f.layer === 1){
       ctx.strokeStyle = onTask ? "rgba(116,155,184,.3)" : "rgba(255,255,255,.8)";
       ctx.lineWidth = 1.1;
-      const a = f.ph;
       ctx.beginPath();
-      for (let i = 0; i < 3; i++){
-        const a3 = a + i * Math.PI / 3;
+      for (let i = 0; i < 3; i++){ const a3 = f.ph + i * Math.PI / 3;
         ctx.moveTo(f.x - Math.cos(a3) * f.r, f.y - Math.sin(a3) * f.r);
-        ctx.lineTo(f.x + Math.cos(a3) * f.r, f.y + Math.sin(a3) * f.r);
-      }
+        ctx.lineTo(f.x + Math.cos(a3) * f.r, f.y + Math.sin(a3) * f.r); }
       ctx.stroke();
     } else {
       ctx.fillStyle = onTask ? "rgba(116,155,184,.2)" : "rgba(255,255,255,.65)";
       ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 7); ctx.fill();
     }
   }
-
   function snowLoop(t){
     requestAnimationFrame(snowLoop);
     if (t - lastFrame < 32) return;
@@ -986,7 +1008,6 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     }
     el("#back").addEventListener("click", closeTask);
     document.addEventListener("keydown", e => { if (e.key === "Escape" && el("#treePage").hidden) closeTask(); });
-
     const q = new URLSearchParams(location.search).get("d");
     if (q && +q >= 1 && +q <= 31) setTimeout(() => openTask(+q), 300);
   });
