@@ -26,7 +26,7 @@ window.ADVENT = {
     },
     {
       d: 2, wd: "ср", type: "word", min: 9, title: "Winter word bank",
-      task: "Five winter expressions. First, match each phrase with its meaning. Then complete five sentence beginnings — each one uses one expression.",
+      task: "Review the cards, match each phrase to its meaning, then finish the sentences.",
       b1: "Match the phrases first. Then finish each sentence, using the expression in it.",
       b2: "Try to use each expression in a past-tense sentence. Add one sentence of your own with a different expression.",
       out: "5 пар + 5 законченных предложений.",
@@ -50,7 +50,7 @@ window.ADVENT = {
     },
     {
       d: 3, wd: "чт", type: "screen", min: 10, title: "The three-minute advert",
-      task: "Watch the advert once with the sound off. What’s the story? Then watch it with sound and answer three questions: Who is it for? What’s the message? Would you buy it?",
+      task: "Watch without sound. What happens? Watch again with sound. Who is the ad for? What’s its message? Would you buy it?",
       b1: "Put the five events in order: a girl walks into a shop / she follows a door / she meets her grandmother / they hug / the music changes. Then answer the first question in two sentences.",
       b2: "Is it emotional manipulation? Give two arguments — then say whether that changes your answer to “Would you buy it?”",
       out: "Три коротких ответа + одно слово, которое услышали.",
@@ -64,7 +64,7 @@ window.ADVENT = {
     },
     {
       d: 4, wd: "пт", type: "fun", min: 7, title: "Caption this",
-      task: "Three photos. Write the worst possible caption for each — then the best one for your favourite.",
+      task: "Write a deliberately bad caption for each photo. Write a better caption for your favourite.",
       b1: "Start with “When you…” or “Me at 3 a.m. …” and keep it under ten words.",
       b2: "At least one caption has to be a pun or a cultural reference only a human would get.",
       out: "2–3 подписи.",
@@ -79,7 +79,7 @@ window.ADVENT = {
     },
     {
       d: 5, wd: "сб", type: "culture", min: 9, title: "Christmas, but not yours",
-      task: "Six Christmas traditions, six countries. Match them — then choose the one you would steal for your own family and explain why.",
+      task: "Match each Christmas tradition to its country. Choose one you’d adopt and explain why.",
       b1: "Match first. Then: “I’d steal ___ because ___.”",
       b2: "Which tradition tells us the most about that country’s values? Explain in three sentences.",
       out: "Соответствия + три предложения.",
@@ -101,7 +101,7 @@ window.ADVENT = {
     },
     {
       d: 6, wd: "вс", type: "talk", min: 8, title: "Would you rather",
-      task: "Eight questions, no wrong answers. Answer three of them — but the word “better” is banned. Give a reason and an example instead.",
+      task: "Answer three questions. Give a reason and an example for each. Avoid the word “better”.",
       b1: "Answer two. Use “I’d rather … because …”.",
       b2: "Answer four. Add “It depends on whether …” to one of them.",
       out: "Три ответа, 60 секунд.",
@@ -123,7 +123,7 @@ window.ADVENT = {
     },
     {
       d: 7, wd: "пн", type: "music", min: 8, title: "Songs you grew up with",
-      task: "Remember three songs that played in your childhood — at home, in the car, at your grandmother’s. For each one, write where you heard it.",
+      task: "Name three songs from your childhood. Say where you used to hear each one.",
       b1: "Three lines: “I used to hear it in …”. Past simple is enough.",
       b2: "Then: which of the three explains your family best — and what does it say about them?",
       out: "Три строки: песня + где звучала.",
@@ -134,7 +134,7 @@ window.ADVENT = {
     },
     {
       d: 8, wd: "вт", type: "trend", min: 8, title: "Your Wrapped",
-      task: "Open your Wrapped (or your most-played playlist). Find your top artist, your top song and your total minutes. Then write: “I spent ___ minutes listening to ___ — that’s ___ than last year.”",
+      task: "Find your top artist, top song and total minutes in Wrapped or your playlist. Compare your listening time with last year.",
       b1: "Three facts with comparatives: more, less, -er.",
       b2: "Turn your Wrapped into a one-line newspaper headline: “Local woman…”",
       out: "Три предложения.",
@@ -145,7 +145,7 @@ window.ADVENT = {
     },
     {
       d: 9, wd: "ср", type: "word", min: 8, title: "Over- and under-",
-      task: "Add over- or under- to these eight words. Then confess: what did you overspend on in 2026?",
+      task: "Add over- or under- to each word. What did you overspend on in 2026?",
       b1: "Use the definitions. Then one sentence about yourself.",
       b2: "Three sentences: one about you, two about other people — at least one with “underrated”.",
       out: "Восемь ответов + одно предложение.",
@@ -169,7 +169,7 @@ window.ADVENT = {
     },
     {
       d: 10, wd: "чт", type: "screen", min: 8, title: "Describe the film",
-      task: "Describe a Christmas film in three sentences — no title, no actors, no character names. I’ll guess.",
+      task: "Describe a Christmas film in three sentences. Leave out its title, actors and character names.",
       b1: "Genre + hero + problem. “It’s a comedy about a boy who …”",
       b2: "Not one cliché from the trailer. And the description must work for someone who has never seen it.",
       out: "Три предложения.",
@@ -180,7 +180,7 @@ window.ADVENT = {
     },
     {
       d: 11, wd: "пт", type: "fun", min: 7, title: "Expectation vs reality",
-      task: "One photo is Pinterest-perfect, one is real life. Describe both in two sentences each — then add one line starting “In reality…”.",
+      task: "Describe each picture in two sentences. Add one sentence starting “In reality…”.",
       b1: "Use “In the first photo… In the second…”.",
       b2: "Turn it into a meme caption plus a 20-second rant about Christmas photos.",
       out: "Четыре предложения или один мем.",
@@ -194,7 +194,7 @@ window.ADVENT = {
     },
     {
       d: 12, wd: "сб", type: "culture", min: 10, title: "The recipe",
-      task: "Here is a recipe with the steps mixed up. Put them in order — then explain your own festive dish so that I can guess the country.",
+      task: "Put the recipe steps in order. Describe a festive dish without naming its country.",
       b1: "Use first, then, after that, finally.",
       b2: "Explain it to someone who has never cooked it, and add one warning.",
       out: "Порядок шагов + объяснение 40 секунд.",
@@ -218,7 +218,7 @@ window.ADVENT = {
     },
     {
       d: 13, wd: "вс", type: "talk", min: 9, title: "A photo from childhood",
-      task: "Find a photo of yourself as a child — any winter photo will do. Describe what is happening: who is next to you, what you are wearing, what you think you felt.",
+      task: "Choose a childhood winter photo. Describe who’s there, what you’re wearing and how you felt.",
       b1: "“I can see… I was wearing… I think I felt…”",
       b2: "What is NOT in the photo — what stayed outside the frame?",
       out: "5 предложений или 60 секунд.",
@@ -229,7 +229,7 @@ window.ADVENT = {
     },
     {
       d: 14, wd: "пн", type: "music", min: 8, title: "Three seconds",
-      task: "Three songs, three seconds each. Guess what they are — then say what mood each one switches on.",
+      task: "Guess the three songs from their clips. Describe the mood each one creates.",
       b1: "“It sounds like… It makes me want to…”",
       b2: "Which of the three is the most overrated, and what would you play instead?",
       out: "Три ответа.",
@@ -244,7 +244,7 @@ window.ADVENT = {
     },
     {
       d: 15, wd: "вт", type: "trend", min: 9, title: "What did the world google?",
-      task: "Open the year in search. Pick three searches you do not understand, and explain one of them to me as if I had been offline all year.",
+      task: "Pick three unfamiliar searches from Year in Search. Explain one to someone who missed the news.",
       b1: "One sentence about each: “People searched for ___ because ___.”",
       b2: "Which single search says the most about 2026? Defend it in three sentences.",
       out: "Три предложения.",
@@ -255,7 +255,7 @@ window.ADVENT = {
     },
     {
       d: 16, wd: "ср", type: "word", min: 8, title: "Make, do, have, take",
-      task: "Match the words to the right verb. Then describe your ideal 25 December using four of the phrases.",
+      task: "Match each word to its verb. Use four phrases to describe your ideal 25 December.",
       b1: "Match first, then four sentences.",
       b2: "Add three collocations of your own and test me with them.",
       out: "Соответствия + 4 предложения.",
@@ -270,7 +270,7 @@ window.ADVENT = {
     },
     {
       d: 17, wd: "чт", type: "screen", min: 10, title: "What would you say?",
-      task: "Watch the scene with subtitles off. Pause before the last line: what would your character say? Then finish it and compare with the film.",
+      task: "Watch with subtitles off. Pause before the last line and write what the character might say. Compare with the film.",
       b1: "Write two lines of dialogue.",
       b2: "Rewrite the scene so that it ends badly — five lines.",
       out: "Ваша реплика.",
@@ -284,7 +284,7 @@ window.ADVENT = {
     },
     {
       d: 18, wd: "пт", type: "fun", min: 8, title: "Meme translation",
-      task: "Take a Russian New Year meme. Translate it so that an English speaker laughs — then explain in two sentences why it is funny.",
+      task: "Translate a Russian New Year meme for an English-speaking reader. Explain the joke in two sentences.",
       b1: "Translate, then add “It’s funny because…”.",
       b2: "Adapt it: change the reference so that a British person gets it instantly.",
       out: "Мем + перевод.",
@@ -294,7 +294,7 @@ window.ADVENT = {
     },
     {
       d: 19, wd: "сб", type: "culture", min: 9, title: "A tradition that died out",
-      task: "Remember a tradition from your childhood that nobody repeats any more. Describe it in detail — then explain why it disappeared.",
+      task: "Describe a childhood tradition you no longer follow. Explain why it disappeared.",
       b1: "“Every year we… Now nobody…”",
       b2: "Would you bring it back? What would it cost, and who would object?",
       out: "60–90 секунд или 6–8 предложений.",
@@ -305,7 +305,7 @@ window.ADVENT = {
     },
     {
       d: 20, wd: "вс", type: "talk", min: 9, title: "2026 in five words",
-      task: "Choose five words for your 2026 — not “good” and not “bad”. Then tell me the story behind two of them.",
+      task: "Summarise your 2026 in five words. Avoid “good” and “bad”. Tell the story behind two of them.",
       b1: "Five words plus one sentence for each.",
       b2: "Then write your year as a 30-word news headline and explain the choice.",
       out: "Пять слов + история двух.",
@@ -316,7 +316,7 @@ window.ADVENT = {
     },
     {
       d: 21, wd: "пн", type: "music", min: 8, title: "The song of your year",
-      task: "Pick one song that sums up your 2026. Send two lines of lyrics and one sentence explaining why — without using “it’s good”.",
+      task: "Choose a song that sums up your 2026. Quote two lines and explain your choice in one sentence.",
       b1: "“This song is about… It reminds me of…”",
       b2: "Convince me to add it to my playlist in three sentences, as if I hated your genre.",
       out: "Песня + две строки + причина.",
@@ -326,7 +326,7 @@ window.ADVENT = {
     },
     {
       d: 22, wd: "вт", type: "trend", min: 8, title: "In and out for 2027",
-      task: "Make an in / out list for 2027: three things in, three things out. Then defend the most controversial one.",
+      task: "List three things in and three out for 2027. Defend your most controversial choice.",
       b1: "Two and two, using “I think ___ will be in.”",
       b2: "Four and four, plus “the most overhyped thing of 2026 was…”.",
       out: "Список.",
@@ -337,7 +337,7 @@ window.ADVENT = {
     },
     {
       d: 23, wd: "ср", type: "word", min: 7, title: "Word chain",
-      task: "Start with SNOW. Each next word must begin with the last letter of the previous one. Ten words, no repeats.",
+      task: "Start with SNOW. Each new word starts with the previous word’s last letter. Write ten words without repeats.",
       b1: "Any words are fine — the point is speed.",
       b2: "Winter words only, and at least one compound (snowman, ice-skating).",
       out: "10 слов.",
@@ -348,7 +348,7 @@ window.ADVENT = {
     },
     {
       d: 24, wd: "чт", type: "screen", min: 9, title: "No words needed",
-      task: "Watch a short animation with no dialogue. Retell it in five sentences — and the words “and then” are banned.",
+      task: "Retell the silent animation in five sentences. Avoid “and then”.",
       b1: "Five sentences in the past simple.",
       b2: "Add one line of dialogue for each of the two main characters.",
       out: "5 предложений или голосовое.",
@@ -362,7 +362,7 @@ window.ADVENT = {
     },
     {
       d: 25, wd: "пт", type: "fun", min: 6, title: "Alphabet in two minutes",
-      task: "Christmas from A to Z: one word for each letter, two minutes, no repeats.",
+      task: "Write one Christmas word for each letter of the alphabet. You have two minutes.",
       b1: "Ten letters is already a win.",
       b2: "All 26 — plus one word with a story behind it.",
       out: "Список букв и слов.",
@@ -373,7 +373,7 @@ window.ADVENT = {
     },
     {
       d: 26, wd: "сб", type: "culture", min: 8, title: "Explain it to a twelve-year-old",
-      task: "Take an object from your childhood that a twelve-year-old today has never seen (a pager, a floppy disk, a cassette). Explain it in four sentences — without naming it.",
+      task: "Describe a childhood object a twelve-year-old might not recognise. Use four sentences and leave out its name.",
       b1: "“It was for… You used it when…”",
       b2: "What did we lose when it disappeared?",
       out: "4 предложения, я угадываю.",
@@ -384,7 +384,7 @@ window.ADVENT = {
     },
     {
       d: 27, wd: "вс", type: "talk", min: 9, title: "New Year then and now",
-      task: "New Year’s Eve at ten versus now. Two columns: food, people, the time you went to bed, one thing you miss.",
+      task: "Compare New Year’s Eve at age ten and now. Include food, people, bedtime and one thing you miss.",
       b1: "Past simple and present simple, side by side.",
       b2: "Which version is actually better — and why is that an uncomfortable question?",
       out: "Таблица + 45 секунд.",
@@ -395,7 +395,7 @@ window.ADVENT = {
     },
     {
       d: 28, wd: "пн", type: "music", min: 8, title: "Pitch a song",
-      task: "Choose the best song of 2026 and sell it in three sentences to someone who hates your genre. “It’s good” is banned.",
+      task: "Recommend your best song of 2026 to someone who hates the genre. Use three sentences and avoid “It’s good”.",
       b1: "“It’s perfect for… You’ll like it if…”",
       b2: "Sell it to a sixty-year-old classical music fan.",
       out: "Три предложения или 45 секунд.",
@@ -406,7 +406,7 @@ window.ADVENT = {
     },
     {
       d: 29, wd: "вт", type: "trend", min: 9, title: "Mini survey",
-      task: "Ask five people one question: “What is your resolution for 2027?” Then report the results.",
+      task: "Ask five people about their resolutions for 2027. Report their answers.",
       b1: "“Three out of five people said…”",
       b2: "Add one surprising finding and one conclusion: “This suggests that…”",
       out: "Мини-отчёт, 60 секунд.",
@@ -417,7 +417,7 @@ window.ADVENT = {
     },
     {
       d: 30, wd: "ср", type: "word", min: 8, title: "3–2–1",
-      task: "Three things you learned in English this year, two you will keep doing, one you will drop. Then: which three words from this calendar do you still remember?",
+      task: "List three things you learned in English, two habits you’ll keep and one you’ll drop. Recall three calendar words.",
       b1: "A short list is fine.",
       b2: "Add: what would you tell yourself in January 2026?",
       out: "Список + 30 секунд.",
@@ -428,7 +428,7 @@ window.ADVENT = {
     },
     {
       d: 31, wd: "чт", type: "final", min: 10, title: "Snow globe story",
-      task: "Use ten words from this calendar in one story. Last frame: your one-sentence wish for 2027.",
+      task: "Write a story using ten calendar words. End with a one-sentence wish for 2027.",
       b1: "Six words, sixty seconds.",
       b2: "Ten words, ninety seconds, and one plot twist.",
       out: "История + одно желание.",

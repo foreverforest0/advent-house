@@ -13,3 +13,16 @@
 #issuedCodes { padding: 0; list-style: none }
 #issuedCodes li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 }
 #accountLogout { padding: 4px 7px; font: inherit }
+
+.account-card, .name-prompt { background: #FFFFEF; color: #8B0000; border-color: #8B0000; }
+.account-card h1, .account-card a { color: #174D1A; }
+.account-card button, #accountLogout { background: #174D1A; color: #FFFFEF; border-color: #174D1A; border-radius: 0; }
+.account-card input:not([type="radio"]) { width: 100%; background: #FFFFEF; color: #8B0000; }
+.account-role { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; border: 0; padding: 0; }
+.account-role legend { margin-bottom: 4px; }
+.account-role label { display: flex; gap: 5px; align-items: center; }
+.account-role input { accent-color: #174D1A; }
+#teacherFields { display: grid; gap: 7px; }
+#issuedStudentCode { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; overflow-wrap: anywhere; }
+#studentCodeValue { font-family: var(--mono); color: #174D1A; }
+#accountMessage:empty { display: none; }

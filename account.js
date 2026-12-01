@@ -104,7 +104,58 @@
     const input = document.getElementById("accountCode");
     const nameInput = document.getElementById("accountName");
     const message = document.getElementById("accountMessage");
-    const submit = form.querySelector("button");
+    const submit = document.getElementById("openCalendar");
+    const role = () => form.elements.role.value;
+    const teacherFields = document.getElementById("teacherFields");
+    const teacherCode = document.getElementById("teacherAccessCode");
+    const issue = document.getElementById("issueStudentCode");
+    const issued = document.getElementById("issuedStudentCode");
+    const issuedValue = document.getElementById("studentCodeValue");
+    const copy = document.getElementById("copyStudentCode");
+
+    function updateRole() {
+      const teacher = role() === "teacher";
+      teacherFields.hidden = !teacher;
+      input.required = !teacher;
+      document.getElementById("accountCodeLabel").textContent = teacher
+        ? "Teacher’s personal calendar code (leave blank to create one)" : "Your personal code";
+      issued.hidden = true;
+      message.textContent = "";
+    }
+
+    form.querySelectorAll('[name="role"]').forEach(button =>
+      button.addEventListener("change", updateRole));
+    if (new URLSearchParams(location.search).get("role") === "teacher") {
+      form.querySelector('[value="teacher"]').checked = true;
+    }
+    updateRole();
+
+    async function createCode() {
+      if (!teacherCode.value.trim()) {
+        teacherCode.focus();
+        throw new Error("Enter your teacher code.");
+      }
+      return (await request("/api/teacher/codes", "POST", { code: teacherCode.value.trim() })).code;
+    }
+
+    issue.addEventListener("click", async () => {
+      if (!nameInput.reportValidity() || !nameInput.value.trim()) { nameInput.focus(); return; }
+      issue.disabled = true;
+      issued.hidden = true;
+      message.textContent = "";
+      try {
+        issuedValue.textContent = await createCode();
+        issued.hidden = false;
+      } catch (error) {
+        message.textContent = error.message || "Could not create a student code.";
+      } finally { issue.disabled = false; }
+    });
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(issuedValue.textContent);
+        message.textContent = "Copied.";
+      } catch { message.textContent = "Select the code to copy it."; }
+    });
     const shell = document.getElementById("calendarShell");
     const logout = document.getElementById("accountLogout");
     const namePrompt = document.getElementById("namePrompt");
@@ -115,6 +166,9 @@
 
     function open(resolve, progress) {
       input.value = "";
+      teacherCode.value = "";
+      issuedValue.textContent = "";
+      issued.hidden = true;
       nameInput.value = "";
       gate.hidden = true;
       shell.inert = false;
@@ -162,6 +216,13 @@
         submit.disabled = true;
         message.textContent = "Opening your calendar…";
         try {
+          if (role() === "teacher" && !input.value.trim()) {
+            input.value = await createCode();
+            message.textContent = "Save your personal calendar code above. Then press Open my calendar again.";
+            input.focus();
+            input.select();
+            return;
+          }
           const result = await request("/api/login", "POST", { code: input.value });
           if (onPages) remember(result.token);
           const progress = await restore();
@@ -175,6 +236,11 @@
         }
       });
 
+      if (new URLSearchParams(location.search).get("role") === "teacher") {
+        submit.disabled = false;
+        nameInput.focus();
+        return;
+      }
       restore().then(async progress => {
         if (!read("profile.name", "")) {
           await askName();

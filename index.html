@@ -13,9 +13,9 @@
 [hidden]{display:none!important}
 
 :root{
-  --paper:#FCE8C2; --paper-2:#F8DFB4; --red:#8f0500; --red-soft:rgba(143,5,0,.12);
-  --green:#044529; --green-soft:rgba(4,69,41,.08); --gold:#562400; --cream:#ffecc5;
-  --ink:#562400; --ink-soft:rgba(86,36,0,.55); --white:#fffbe9;
+  --paper:#FFFFEF; --paper-2:#FFFFEF; --red:#8B0000; --red-soft:rgba(139,0,0,.12);
+  --green:#174D1A; --green-soft:rgba(23,77,26,.08); --gold:#562400; --cream:#FFFFEF;
+  --ink:#8B0000; --ink-soft:rgba(86,36,0,.55); --white:#FFFFEF;
   --mono:'Cutive Mono','Courier New',monospace;
   --serif:'Lora',Georgia,serif;
   --heading:'Abbassy Script','Sacramento','Snell Roundhand','Segoe Script',cursive;
@@ -167,7 +167,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 .tp-secret-error { margin: 6px 0 0; color: var(--red); font-family: var(--serif) }
 .tp-animation { display: block; width: min(300px, 92%); height: auto; margin: 0 auto 12px; border-radius: 4px }
 </style>
-<link rel="stylesheet" href="account.css">
+<link rel="stylesheet" href="account.css?v=roles-20261201">
 <style>
 .name-prompt { border:0; padding:0; max-width:440px; width:calc(100vw - 32px); background:transparent; }
 .name-prompt::backdrop { background:rgba(252,232,194,.9); backdrop-filter:blur(4px); }
@@ -362,17 +362,32 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
+<link rel="stylesheet" href="task-layout.css?v=roles-20261201">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
   <section class="account-card" aria-labelledby="accountTitle">
     <h1 id="accountTitle">Advent House</h1>
     <form id="accountForm">
-      <label for="accountCode">Your personal code</label>
-      <input id="accountCode" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="32" required>
+      <fieldset class="account-role">
+        <legend>Role</legend>
+        <label><input type="radio" name="role" value="student" checked> Student</label>
+        <label><input type="radio" name="role" value="teacher"> Teacher</label>
+      </fieldset>
       <label for="accountName">Your name</label>
-      <input id="accountName" type="text" autocomplete="name" spellcheck="false" maxlength="40" placeholder="e.g. Anna" required>
-      <button type="submit" disabled>Open my calendar</button>
+      <input id="accountName" type="text" autocomplete="name" maxlength="40" required>
+      <div id="teacherFields" hidden>
+        <label for="teacherAccessCode">Teacher code</label>
+        <input id="teacherAccessCode" type="password" autocomplete="off" maxlength="100">
+        <button id="issueStudentCode" type="button">Create student code</button>
+        <div id="issuedStudentCode" hidden>
+          <output id="studentCodeValue"></output>
+          <button id="copyStudentCode" type="button">Copy</button>
+        </div>
+      </div>
+      <label for="accountCode" id="accountCodeLabel">Your personal code</label>
+      <input id="accountCode" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="32" required>
+      <button id="openCalendar" type="submit" disabled>Open my calendar</button>
     </form>
     <p id="accountMessage" role="status"></p>
   </section>
@@ -419,9 +434,14 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 
 <section class="task-page" id="taskPage" hidden>
-  <img class="task-frame" id="taskFrame" alt="" aria-hidden="true">
+  <div class="task-border" aria-hidden="true"><img class="task-frame" id="taskFrame" alt=""></div>
   <button class="back" id="back" type="button">← the house</button>
+  <nav class="task-panels" aria-label="Task sections">
+    <button type="button" data-panel="task" aria-pressed="true">Task</button>
+    <button type="button" data-panel="answer" aria-pressed="false">Answer</button>
+  </nav>
   <div class="task-sheet"><div class="tp-inner" id="tpInner"></div></div>
+  <div id="taskActions" class="task-actions"></div>
 </section>
 
 <section class="tree-page" id="treePage" aria-labelledby="treeTitle" hidden>
@@ -464,9 +484,9 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </dialog>
 
 </div>
-<script src="account.js?v=quizlet-20261201"></script>
+<script src="account.js?v=roles-20261201"></script>
 <script src="student-tree.js?v=quizlet-20261201"></script>
-<script src="data.js?v=quizlet-20261201"></script>
+<script src="data.js?v=roles-20261201"></script>
 <script>
 (function(){
   "use strict";
@@ -483,14 +503,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     [1426, 466, 108, 69],[1542, 560, 79, 52],[698, 548, 75, 42],[698, 594, 75, 44],[1426, 643, 92, 52],[698, 638, 75, 44]
   ].map(([x, y, w, h], i) => ({ d: i + 1, x, y, w, h }));
 
-  const NAMES = {
-    1:"First Snow Whisper",2:"Cocoa & Candlelight",3:"The Gifting Hour",4:"Caption the Cat",5:"Christmas Elsewhere",
-    6:"Would You Rather… Snow",7:"Songs We Grew Up With",8:"Your Wrapped",9:"Over & Under the Tree",10:"Describe the Film",
-    11:"Expectation vs Reality",12:"Grandma's Recipe",13:"A Photo from Childhood",14:"Three Seconds of Joy",15:"What the World Searched",
-    16:"Make, Do, Have, Take",17:"What Would You Say?",18:"Translate the Meme",19:"The Lost Tradition",20:"2026 in Five Words",
-    21:"Song of My Year",22:"In & Out for 2027",23:"Word Chain",24:"No Words Needed",25:"Alphabet of Christmas",
-    26:"Explain It to a 12-Year-Old",27:"New Year Then & Now",28:"Pitch the Perfect Song",29:"Mini Survey",30:"3-2-1 Reflection",31:"Snow Globe Story"
-  };
+
 
   const account = window.AdventAccount;
   const done = {};
@@ -831,9 +844,29 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   }
 
   /* ---------- TASK PAGE ---------- */
+  let taskFitFrame;
+  function queueTaskFit() {
+    cancelAnimationFrame(taskFitFrame);
+    taskFitFrame = requestAnimationFrame(() => {
+      if (el("#taskPage").hidden) return;
+      const sheet = el(".task-sheet"), inner = el("#tpInner");
+      inner.style.zoom = "1";
+      const available = sheet.clientHeight;
+      const needed = inner.getBoundingClientRect().height;
+      if (available && needed > available) inner.style.zoom = Math.max(.25, (available - 2) / needed);
+    });
+  }
+
+  function setTaskPanel(panel) {
+    el("#taskPage").dataset.panel = panel;
+    document.querySelectorAll(".task-panels button").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.panel === panel));
+    });
+    queueTaskFit();
+  }
+
   function openTask(day){
     const d = DOORS[day - 1];
-    const name = NAMES[day] || "Window " + day;
 
     const letters = d.letterList
       ? '<div id="tpSecret"><label class="tp-letter-label" for="tpSecretWord">Enter the Word of the Year</label>' +
@@ -856,20 +889,22 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 
     el("#tpInner").innerHTML =
       '<div class="tp-reading"><header class="tp-heading"><div class="tp-num">' + String(day).padStart(2, "0") + '</div>' +
-      (d.letterList ? '' : '<div class="tp-title-badge">' + esc(name) + '</div>') +
       '<h2 class="tp-title">' + esc(d.title) + '</h2></header>' +
       '<p class="tp-text">' + esc(d.task) + '</p>' +
-      items + task2 + shots + media + letters + (d.letterList ? "" : (d.phrases ? "" : guidance)) + '</div>' +
+      items + task2 + shots + media + letters + '</div>' +
       '<div class="tp-answer">' + animation + (d.letterList ? guidance : "") + (d.phrases ? "" :
-        '<textarea id="tpAns" aria-label="Your answer" placeholder="' + esc(d.prompt || "Write your answer…") + '"></textarea>') +
-      '<div class="tp-actions"><button class="tp-done' + (done[day] ? " on" : "") + '" id="tpDone" type="button">' +
+        '<textarea id="tpAns" aria-label="Your answer" placeholder="' + esc(d.prompt || "Write your answer…") + '"></textarea>') + '</div>';
+
+    el("#taskActions").innerHTML = '<div class="tp-actions"><button class="tp-done' + (done[day] ? " on" : "") + '" id="tpDone" type="button">' +
       (done[day] ? "✓ done" : "mark as done") + '</button>' +
-      '<span class="tp-hint" data-save-status role="status"></span></div></div>';
+      '<span class="tp-hint" data-save-status role="status"></span></div>';
 
     const page = el("#taskPage");
     window.AdventTree?.frame(page, day);
     page.hidden = false;
-    el(".task-sheet").scrollTop = 0;
+    page.classList.toggle("tp-interactive-task", Boolean(d.phrases));
+    setTaskPanel("task");
+    queueTaskFit();
 
     page.classList.toggle("tp-letter-task", Boolean(d.letterList));
 
@@ -1009,6 +1044,13 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     el("#back").addEventListener("click", closeTask);
     document.addEventListener("keydown", e => { if (e.key === "Escape" && el("#treePage").hidden) closeTask(); });
     const q = new URLSearchParams(location.search).get("d");
+    document.querySelectorAll(".task-panels button").forEach(button =>
+      button.addEventListener("click", () => setTaskPanel(button.dataset.panel)));
+    new MutationObserver(queueTaskFit).observe(el("#tpInner"), {
+      subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "class"]
+    });
+    window.addEventListener("resize", queueTaskFit);
+    document.fonts?.ready.then(queueTaskFit);
     if (q && +q >= 1 && +q <= 31) setTimeout(() => openTask(+q), 300);
   });
 })();
