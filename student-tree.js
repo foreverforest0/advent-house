@@ -372,7 +372,7 @@
     },
     frame(page, dayNumber) {
       const filename = frames[(dayNumber - 1) % frames.length];
-      byId("taskFrame").src = "assets/" + filename + ".webp";
+      page.style.setProperty("--task-frame-image", 'url("assets/' + filename + '.webp")');
       page.classList.add("framed");
     },
     open(dayNumber, draw = false) {

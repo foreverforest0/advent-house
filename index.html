@@ -4,11 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Advent · the house</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Lora:ital,wght@0,400;0,500;1,400&family=Sacramento&display=swap" rel="stylesheet">
 <style>
-@font-face { font-family: "Abbassy Script"; src: local("Abbassy Script"), local("AbbassyScript-Regular"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face {
+  font-family: "Courier Prime";
+  src: url("assets/courier-prime-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Courier Prime";
+  src: url("assets/courier-prime-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none!important}
 
@@ -16,9 +25,9 @@
   --paper:#FFFFEF; --paper-2:#FFFFEF; --red:#8B0000; --red-soft:rgba(139,0,0,.12);
   --green:#174D1A; --green-soft:rgba(23,77,26,.08); --gold:#562400; --cream:#FFFFEF;
   --ink:#8B0000; --ink-soft:rgba(86,36,0,.55); --white:#FFFFEF;
-  --mono:'Cutive Mono','Courier New',monospace;
-  --serif:'Lora',Georgia,serif;
-  --heading:'Abbassy Script','Sacramento','Snell Roundhand','Segoe Script',cursive;
+  --mono:'Courier Prime','Courier New',monospace;
+  --serif:var(--mono);
+  --heading:var(--mono);
 }
 
 html,body{height:100%;margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--mono)}
@@ -362,7 +371,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=roles-20261201">
+<link rel="stylesheet" href="task-layout.css?v=restored-frames">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -434,7 +443,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 
 <section class="task-page" id="taskPage" hidden>
-  <div class="task-border" aria-hidden="true"><img class="task-frame" id="taskFrame" alt=""></div>
+  <div class="task-border" aria-hidden="true"></div>
   <button class="back" id="back" type="button">← the house</button>
   <nav class="task-panels" aria-label="Task sections">
     <button type="button" data-panel="task" aria-pressed="true">Task</button>
@@ -485,7 +494,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 
 </div>
 <script src="account.js?v=roles-20261201"></script>
-<script src="student-tree.js?v=quizlet-20261201"></script>
+<script src="student-tree.js?v=restored-frames"></script>
 <script src="data.js?v=roles-20261201"></script>
 <script>
 (function(){

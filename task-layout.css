@@ -1,5 +1,5 @@
 .task-page.framed {
-  --frame-edge: clamp(13px, 3.2vmin, 32px);
+  --frame-edge: clamp(26px, 6vmin, 56px);
   --frame-x: calc(var(--frame-edge) + env(safe-area-inset-left, 0px) + 4px);
   --frame-top: calc(var(--frame-edge) + env(safe-area-inset-top, 0px));
   --frame-bottom: calc(var(--frame-edge) + env(safe-area-inset-bottom, 0px));
@@ -11,14 +11,8 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  overflow: hidden;
-  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
-    var(--frame-edge) var(--frame-edge),
-    var(--frame-edge) calc(100% - var(--frame-edge)),
-    calc(100% - var(--frame-edge)) calc(100% - var(--frame-edge)),
-    calc(100% - var(--frame-edge)) var(--frame-edge),
-    var(--frame-edge) var(--frame-edge), 0 0);
-  border: 2px solid var(--red);
+  border: var(--frame-edge) solid transparent;
+  border-image: var(--task-frame-image) 29% 26% stretch;
 }
 .task-page.framed .task-sheet {
   inset: calc(var(--frame-top) + 40px) var(--frame-right)
@@ -75,3 +69,6 @@
   .framed .tp-answer textarea { height: clamp(85px, 33dvh, 220px); }
   .framed .fc-card { height: 83px; }
 }
+
+.account-card, .account-card h1, .account-card input:not([type="radio"]) { font-family: var(--mono); }
+.framed .tp-title { font-weight: 700; }
