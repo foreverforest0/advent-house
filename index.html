@@ -7,6 +7,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
 @font-face {
+  font-family: "Kindaten";
+  src: local("Kindaten"), local("Kindaten Regular");
+  font-display: swap;
+}
+@font-face {
   font-family: "Courier Prime";
   src: url("assets/courier-prime-400.woff2") format("woff2");
   font-weight: 400;
@@ -27,7 +32,7 @@
   --ink:#8B0000; --ink-soft:rgba(86,36,0,.55); --white:#FFFFEF;
   --mono:'Courier Prime','Courier New',monospace;
   --serif:var(--mono);
-  --heading:var(--mono);
+  --heading:"Kindaten",var(--mono);
 }
 
 html,body{height:100%;margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--mono)}
@@ -371,7 +376,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=restored-frames">
+<link rel="stylesheet" href="task-layout.css?v=original-proportions">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -443,7 +448,10 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 
 <section class="task-page" id="taskPage" hidden>
-  <div class="task-border" aria-hidden="true"></div>
+  <div class="task-border" aria-hidden="true">
+    <i class="task-frame-corner"></i><i class="task-frame-corner"></i>
+    <i class="task-frame-corner"></i><i class="task-frame-corner"></i>
+  </div>
   <button class="back" id="back" type="button">← the house</button>
   <nav class="task-panels" aria-label="Task sections">
     <button type="button" data-panel="task" aria-pressed="true">Task</button>

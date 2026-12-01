@@ -11,9 +11,25 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  border: var(--frame-edge) solid transparent;
-  border-image: var(--task-frame-image) 29% 26% stretch;
+  overflow: hidden;
 }
+.task-frame-corner {
+  position: absolute;
+  width: min(25vw, 26dvh, 180px);
+  aspect-ratio: 1;
+  background-image: var(--task-frame-image);
+  background-repeat: no-repeat;
+  background-size: 290% auto;
+  mix-blend-mode: multiply;
+  mask-image: radial-gradient(ellipse at var(--corner-x) var(--corner-y), #000 45%, transparent 76%);
+}
+.task-frame-corner:nth-child(odd) { left: 0; --corner-x: left; }
+.task-frame-corner:nth-child(even) { right: 0; --corner-x: right; }
+.task-frame-corner:nth-child(-n+2) { top: 0; --corner-y: top; }
+.task-frame-corner:nth-child(n+3) { bottom: 0; --corner-y: bottom; }
+.task-frame-corner { background-position: var(--corner-x) var(--corner-y); }
+.task-page.framed :is(.back, .task-panels, .task-actions, .task-sheet) { z-index: 1; }
+.task-page.framed :is(.back, .task-panels) { z-index: 2; }
 .task-page.framed .task-sheet {
   inset: calc(var(--frame-top) + 40px) var(--frame-right)
     calc(var(--frame-bottom) + 40px) var(--frame-x);
@@ -72,3 +88,5 @@
 
 .account-card, .account-card h1, .account-card input:not([type="radio"]) { font-family: var(--mono); }
 .framed .tp-title { font-weight: 700; }
+
+.framed :is(.tp-reading, .tp-answer) { background: var(--paper); }
