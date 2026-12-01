@@ -264,6 +264,99 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   content:""; position:absolute; top:100%; left:50%;
   transform:translateX(-50%); border:6px solid transparent; border-top-color:var(--ink);
 }
+
+/* Task frame fix — content stays clear of decorative frames */
+.task-page .task-frame { pointer-events: none; }
+.task-page .tp-inner {
+  padding-top: clamp(120px, 15vw, 160px);
+  padding-bottom: clamp(120px, 15vw, 160px);
+  padding-left: clamp(28px, 9vw, 110px);
+  padding-right: clamp(28px, 9vw, 110px);
+}
+
+/* Matching + prompts for task 2 */
+.tp-matching {
+  margin: 0 0 24px;
+  padding: 18px 20px;
+  border: 1.5px dashed rgba(4,69,41,.35);
+  border-radius: 6px;
+  background: rgba(4,69,41,.045);
+  max-width: 780px;
+}
+.tp-fc-intro {
+  margin: 0 0 14px;
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.9vw, 19px);
+  line-height: 1.5;
+}
+.tp-match-meanings {
+  list-style: none; padding: 0; margin: 0 0 20px;
+  display: grid; gap: 6px;
+}
+.tp-match-meanings li {
+  font-family: var(--serif);
+  font-size: clamp(15px, 1.8vw, 18px);
+  line-height: 1.5;
+  padding: 6px 10px;
+  background: rgba(4,69,41,.06);
+  border-radius: 3px;
+}
+.tp-match-rows { display: grid; gap: 6px; margin-bottom: 16px; }
+.tp-match-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px dotted rgba(86,36,0,.15);
+}
+.tp-match-phrase {
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.9vw, 19px);
+  color: var(--red);
+  font-weight: 500;
+}
+.tp-match-select {
+  padding: 6px 10px;
+  font-family: var(--mono);
+  font-size: 16px;
+  border: 1.5px solid var(--green);
+  border-radius: 3px;
+  background: #fffdf3;
+  cursor: pointer;
+}
+.tp-match-result {
+  width: 24px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+}
+.tp-match-result.correct { color: var(--green); }
+.tp-match-result.wrong { color: var(--red); }
+
+.tp-prompts { margin: 0 0 28px; max-width: 780px; }
+.tp-prompt-item { margin-bottom: 18px; }
+.tp-prompt-label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.9vw, 19px);
+  line-height: 1.45;
+}
+.tp-prompt-input {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: var(--serif);
+  font-size: clamp(16px, 1.8vw, 19px);
+  line-height: 1.5;
+  color: var(--ink);
+  background: #FDFAF2;
+  border: 1.5px dotted rgba(143,5,0,.4);
+  border-radius: 4px;
+  resize: vertical;
+  outline: none;
+}
+.tp-prompt-input:focus { border-style: solid; border-color: var(--red); }
 </style>
 </head>
 <body>
@@ -370,9 +463,9 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </dialog>
 
 </div>
-<script src="account.js?v=name-20261201"></script>
-<script src="student-tree.js?v=name-20261201"></script>
-<script src="data.js?v=cambridge-letters"></script>
+<script src="account.js?v=matching-20261201"></script>
+<script src="student-tree.js?v=matching-20261201"></script>
+<script src="data.js?v=matching-20261201"></script>
 <script>
 (function(){
   "use strict";
@@ -381,7 +474,6 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   const el = (s) => document.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-  /* coordinates from illustration (1122 x 1402) */
   const W = 1122, H = 1402;
   const CELLS = [
     [523, 525, 70, 59],
@@ -570,6 +662,57 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     decorate();
   });
 
+  const DISPLAY_ORDER = [2, 4, 0, 3, 1];
+
+  function renderMatching(d) {
+    if (!d.phrases) return "";
+    const n = d.phrases.length;
+    const order = n === 5 ? DISPLAY_ORDER : Array.from({ length: n }, (_, i) => i);
+    const letterFor = {};
+    const displayed = [];
+    order.forEach((origIdx, dispIdx) => {
+      const letter = String.fromCharCode(65 + dispIdx);
+      letterFor[origIdx] = letter;
+      displayed.push({ letter, text: d.phrases[origIdx].meaning });
+    });
+    const correctLetters = d.phrases.map((_, i) => letterFor[i]);
+
+    let html = '<div class="tp-matching" id="tpMatching" data-correct="' + correctLetters.join(",") + '">';
+    html += '<p class="tp-fc-intro">Match each phrase with its meaning. Then press <em>Check answers</em>.</p>';
+    html += '<ul class="tp-match-meanings">';
+    displayed.forEach(({ letter, text }) => {
+      html += '<li><strong>' + letter + ')</strong> ' + esc(text) + '</li>';
+    });
+    html += '</ul>';
+    html += '<div class="tp-match-rows">';
+    d.phrases.forEach((card, i) => {
+      html += '<div class="tp-match-row">';
+      html += '<strong class="tp-match-phrase">' + esc(card.phrase) + '</strong>';
+      html += '<select class="tp-match-select" data-phrase="' + i + '">';
+      html += '<option value="">—</option>';
+      displayed.forEach(({ letter }) => {
+        html += '<option value="' + letter + '">' + letter + '</option>';
+      });
+      html += '</select>';
+      html += '<span class="tp-match-result" data-phrase="' + i + '"></span>';
+      html += '</div>';
+    });
+    html += '</div>';
+    html += '<button type="button" class="tp-done" id="tpMatchCheck">Check answers</button>';
+    html += '</div>';
+
+    if (d.prompts && d.prompts.length) {
+      html += '<div class="tp-prompts"><p class="tp-fc-intro">Finish each sentence, using the expression that fits.</p>';
+      d.prompts.forEach((q, i) => {
+        html += '<div class="tp-prompt-item"><label class="tp-prompt-label" for="tpPrompt' + i + '">' + (i + 1) + '. ' + esc(q) + '</label>';
+        html += '<textarea class="tp-prompt-input" id="tpPrompt' + i + '" rows="2" placeholder="…"></textarea></div>';
+      });
+      html += '</div>';
+    }
+
+    return html;
+  }
+
   function build(){
     const houseWrapper = el("#houseWrapper");
     CELLS.forEach(c => {
@@ -619,13 +762,14 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
         (d.media || []).map(m => '<a href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.label) + "</a>").join("") +
         (d.links || []).map(l => '<a href="' + esc(l.href) + '" target="_blank" rel="noopener">' + esc(l.label) + "</a>").join("") +
         "</div>" : "";
+    const phrasesBlock = d.phrases ? renderMatching(d) : "";
 
     el("#tpInner").innerHTML =
       '<div class="tp-reading"><header class="tp-heading"><div class="tp-num">' + String(day).padStart(2, "0") + '</div>' +
       (d.letterList ? '' : '<div class="tp-title-badge">' + esc(name) + '</div>') +
       '<h2 class="tp-title">' + esc(d.title) + '</h2></header>' +
       '<p class="tp-text">' + esc(d.task) + '</p>' +
-      items + shots + media + letters + (d.letterList ? "" : guidance) + '</div>' +
+      items + phrasesBlock + shots + media + letters + (d.letterList ? "" : guidance) + '</div>' +
       '<div class="tp-answer">' + animation + (d.letterList ? guidance : "") + '<textarea id="tpAns" aria-label="Your answer" placeholder="' + esc(d.prompt || "Write your answer…") + '"></textarea>' +
       '<div class="tp-actions"><button class="tp-done' + (done[day] ? " on" : "") + '" id="tpDone" type="button">' +
       (done[day] ? "✓ done" : "mark as done") + '</button>' +
@@ -682,6 +826,49 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
       });
       el("#tpAns").setAttribute("aria-describedby", "tpLevel");
     }
+
+    if (d.phrases) {
+      const matching = el("#tpMatching");
+      if (matching) {
+        const correct = matching.dataset.correct.split(",");
+        const selects = matching.querySelectorAll(".tp-match-select");
+        selects.forEach(sel => {
+          const i = sel.dataset.phrase;
+          const saved = account.read("match.2." + i, "");
+          if (saved) sel.value = saved;
+          sel.addEventListener("change", () => account.save("match.2." + i, sel.value));
+        });
+        const checkBtn = el("#tpMatchCheck");
+        checkBtn.addEventListener("click", () => {
+          let right = 0;
+          selects.forEach(sel => {
+            const i = Number(sel.dataset.phrase);
+            const result = matching.querySelector('.tp-match-result[data-phrase="' + i + '"]');
+            if (!sel.value) {
+              result.textContent = "—";
+              result.className = "tp-match-result";
+            } else if (sel.value === correct[i]) {
+              result.textContent = "✓";
+              result.className = "tp-match-result correct";
+              right++;
+            } else {
+              result.textContent = "✗";
+              result.className = "tp-match-result wrong";
+            }
+          });
+          checkBtn.textContent = right + " / " + selects.length + " correct";
+        });
+      }
+      (d.prompts || []).forEach((_, i) => {
+        const field = el("#tpPrompt" + i);
+        if (!field) return;
+        const key = "prompt.2." + i;
+        field.value = account.read(key, "");
+        field.maxLength = 2000;
+        field.addEventListener("input", () => account.save(key, field.value));
+      });
+    }
+
     const ta = el("#tpAns");
     ta.value = account.read("answer." + day, "");
     ta.maxLength = 12000;
