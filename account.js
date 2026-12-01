@@ -102,16 +102,39 @@
     const gate = document.getElementById("accountGate");
     const form = document.getElementById("accountForm");
     const input = document.getElementById("accountCode");
+    const nameInput = document.getElementById("accountName");
     const message = document.getElementById("accountMessage");
     const submit = form.querySelector("button");
     const shell = document.getElementById("calendarShell");
     const logout = document.getElementById("accountLogout");
+    const namePrompt = document.getElementById("namePrompt");
+    const namePromptForm = document.getElementById("namePromptForm");
+    const namePromptInput = document.getElementById("namePromptInput");
+
+    namePrompt.addEventListener("cancel", event => event.preventDefault());
 
     function open(resolve, progress) {
       input.value = "";
+      nameInput.value = "";
       gate.hidden = true;
       shell.inert = false;
       resolve(progress);
+    }
+
+    function askName() {
+      return new Promise(resolve => {
+        namePromptInput.value = "";
+        namePrompt.showModal();
+        namePromptInput.focus();
+        namePromptForm.onsubmit = async event => {
+          event.preventDefault();
+          const name = namePromptInput.value.trim();
+          if (!name) { namePromptInput.focus(); return; }
+          await saveNow("profile.name", name);
+          namePrompt.close();
+          resolve();
+        };
+      });
     }
 
     logout.addEventListener("click", async () => {
@@ -130,12 +153,20 @@
     return new Promise(resolve => {
       form.addEventListener("submit", async event => {
         event.preventDefault();
+        const name = nameInput.value.trim();
+        if (!name) {
+          message.textContent = "Please enter your name.";
+          nameInput.focus();
+          return;
+        }
         submit.disabled = true;
         message.textContent = "Opening your calendar…";
         try {
           const result = await request("/api/login", "POST", { code: input.value });
           if (onPages) remember(result.token);
-          open(resolve, await restore());
+          const progress = await restore();
+          await saveNow("profile.name", name);
+          open(resolve, progress);
         } catch (error) {
           message.textContent = error.message || "Could not sign in. Try again.";
           input.focus();
@@ -143,7 +174,13 @@
           submit.disabled = false;
         }
       });
-      restore().then(progress => open(resolve, progress)).catch(error => {
+
+      restore().then(async progress => {
+        if (!read("profile.name", "")) {
+          await askName();
+        }
+        open(resolve, progress);
+      }).catch(error => {
         if (error.status !== 401) message.textContent = "Could not load your calendar. Try your code again.";
         submit.disabled = false;
         input.focus();
@@ -167,5 +204,8 @@
     } while (cursor);
     return ornaments;
   }
-  window.AdventAccount = { attach, read, save, saveNow, sharedOrnaments };
+  window.AdventAccount = {
+    attach, read, save, saveNow, sharedOrnaments,
+    getName: () => read("profile.name", "")
+  };
 })();
