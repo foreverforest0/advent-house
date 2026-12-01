@@ -26,27 +26,27 @@ window.ADVENT = {
     },
     {
       d: 2, wd: "ср", type: "word", min: 9, title: "Winter word bank",
-      task: "Eight winter expressions, eight meanings. Match them — then write a short text about your week using three of them.",
-      b1: "Match with the definitions on the right. Then use three expressions in your answer.",
-      b2: "Cover the definitions and guess from the words. Then check, and add one winter idiom of your own.",
-      out: "Ответы + 3–5 предложений о своей неделе.",
+      task: "Five winter expressions. First, match each phrase with its meaning. Then complete five sentence beginnings — each one uses one expression.",
+      b1: "Match the phrases first. Then finish each sentence, using the expression in it.",
+      b2: "Try to use each expression in a past-tense sentence. Add one sentence of your own with a different expression.",
+      out: "5 пар + 5 законченных предложений.",
       word: "to be snowed under",
-      note: "Не «список слов», а список ситуаций. Студент сразу переносит их на свою неделю.",
-      key: "1-E, 2-C, 3-G, 4-A, 5-H, 6-B, 7-D, 8-F",
-      prompt: "My week was …",
-      items: {
-        a: ["to be snowed under", "to get cold feet", "festive spirit", "winter blues", "to wrap up warm", "a white Christmas", "to break the ice", "to ring in the New Year"],
-        b: [
-          "A — a low mood caused by short, dark days",
-          "B — a Christmas with snow on the ground",
-          "C — to suddenly become too nervous to do something you planned",
-          "D — to say something that makes strangers feel comfortable",
-          "E — to have so much work that you can’t do anything else",
-          "F — to celebrate the start of a new year",
-          "G — the generous, happy mood people have in December",
-          "H — to put on enough clothes for cold weather"
-        ]
-      }
+      note: "Сначала сопоставление. Потом ученик заканчивает предложение — фраза встаёт туда естественно.",
+      prompt: "…",
+      phrases: [
+        { phrase: "to be snowed under", meaning: "to have so much work that you can’t do anything else" },
+        { phrase: "to get cold feet", meaning: "to suddenly become too nervous to do something you planned" },
+        { phrase: "festive spirit", meaning: "the generous, happy mood people have in December" },
+        { phrase: "winter blues", meaning: "a low mood caused by short, dark days" },
+        { phrase: "to wrap up warm", meaning: "to put on enough clothes for cold weather" }
+      ],
+      prompts: [
+        "Last week I couldn't do anything else because I was…",
+        "I had planned to do it, but at the last moment I…",
+        "As soon as I see the first decorations, I feel the…",
+        "When the days get short and dark, I get…",
+        "When it's freezing outside, I always…"
+      ]
     },
     {
       d: 3, wd: "чт", type: "screen", min: 10, title: "The three-minute advert",
