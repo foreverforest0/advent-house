@@ -39,6 +39,24 @@
   let pencilScale = 1;
   let classmates = [], loadingClassmates = false;
   let day, color = palette[0][1], erase = false, pointer, last, outline, dirty = false, busy = false;
+  let nameTip = null;
+
+  function showOrnamentName(anchor, name) {
+    if (!name) return;
+    if (!nameTip) {
+      nameTip = document.createElement("div");
+      nameTip.className = "ornament-name-tip";
+      nameTip.setAttribute("role", "status");
+      document.body.append(nameTip);
+    }
+    const rect = anchor.getBoundingClientRect();
+    nameTip.textContent = name;
+    nameTip.style.left = (rect.left + rect.width / 2) + "px";
+    nameTip.style.top = Math.max(8, rect.top - 8) + "px";
+    nameTip.classList.add("on");
+    clearTimeout(nameTip._t);
+    nameTip._t = setTimeout(() => nameTip.classList.remove("on"), 3000);
+  }
 
   function read(dayNumber) {
     return account.read(cacheKey + dayNumber, null);
@@ -53,14 +71,17 @@
   function renderClassmates() {
     for (const branch of [byId("treeBranches"), byId("homeBranches")]) {
       branch.querySelectorAll(".tree-classmate").forEach(item => item.remove());
-      for (const { png, number, seed, position } of classmates) {
+      for (const classmate of classmates) {
+        const { png, number, seed, position, name } = classmate;
         const image = new Image();
         image.src = png;
-        image.alt = "Classmate’s ornament";
+        image.alt = (name ? name + "’s" : "Classmate’s") + " ornament";
         image.className = "tree-ornament tree-classmate";
         image.draggable = false;
+        image.dataset.ornamentName = name || "";
         const slot = slots[(seed % slots.length + number - 1) % slots.length];
         place(image, position || slot);
+        image.addEventListener("click", () => showOrnamentName(image, image.dataset.ornamentName));
         branch.append(image);
       }
     }
@@ -91,10 +112,12 @@
         image.alt = "Day " + n + " ornament";
         image.className = "tree-ornament";
         image.draggable = false;
+        image.dataset.ornamentName = artwork.name || "";
         const position = account.read("position." + n, slots[n - 1]);
         place(image, position);
         image.dataset.ornamentDay = n;
         if (branch.id === "treeBranches") enableMove(image, branch, n, position);
+        else image.addEventListener("click", () => showOrnamentName(image, image.dataset.ornamentName));
         branch.append(image);
       }
     }
@@ -145,6 +168,7 @@
     image.addEventListener("pointerup", event => {
       if (event.pointerId !== drag?.id) return;
       if (drag.moved) savePosition();
+      else showOrnamentName(image, image.dataset.ornamentName);
       drag = null;
     });
     for (const type of ["pointercancel", "lostpointercapture"]) {
@@ -319,7 +343,8 @@
     try {
       saved = await account.saveNow(cacheKey + day, {
         template: template.value,
-        png: canvas.toDataURL("image/png")
+        png: canvas.toDataURL("image/png"),
+        name: account.getName()
       });
     } finally {
       busy = false;
