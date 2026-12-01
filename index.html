@@ -166,27 +166,6 @@ body::before{
   .bank{height:32px}
 }
 
-/* ---------- CHIP PROGRESS ---------- */
-.chip{position:fixed;left:12px;bottom:12px;z-index:22;
-  display:flex;align-items:center;gap:10px;
-  font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--ink-soft);background:rgba(252,232,194,.88);
-  border:1px dotted rgba(143,5,0,.3);border-radius:999px;padding:6px 12px;
-  backdrop-filter:blur(3px)}
-.chip b{color:var(--red);font-weight:400}
-.chip .rst{margin-left:6px;color:rgba(86,36,0,.4);cursor:pointer;border:0;background:none;font:inherit;letter-spacing:.14em}
-.chip .rst:hover{color:var(--red)}
-
-/* ---------- SNOWBALL DRAG ---------- */
-.snowball{
-  position:fixed;z-index:41;width:28px;height:28px;border-radius:50%;background:#fff;
-  border:1px solid rgba(86,36,0,.22);pointer-events:none;opacity:0;
-  box-shadow:0 2px 6px rgba(86,36,0,.18);
-  transition:transform .12s, opacity .12s;
-}
-.snowball.active{opacity:1}
-.snowball.thrown{transition:transform .45s cubic-bezier(.2,.7,.3,1), opacity .3s}
-
 /* ---------- WINDOWS ---------- */
 .win{
   position:absolute;padding:0;border:0;background:transparent;cursor:pointer;
@@ -194,7 +173,6 @@ body::before{
 }
 .win:focus-visible{outline:2px dotted var(--red);outline-offset:3px}
 
-/* FLAP — opens LEFT, digit visible on back of flap */
 .flap{
   position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;
   background:transparent;
@@ -236,51 +214,6 @@ body::before{
   box-shadow:0 0 0 2px var(--paper);
 }
 .win.done .mark{opacity:1}
-
-/* ---------- CHIP PROGRESS ---------- */
-.chip{position:fixed;left:12px;bottom:12px;z-index:22;
-  display:flex;align-items:center;gap:10px;
-  font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--ink-soft);background:rgba(252,232,194,.88);
-  border:1px dotted rgba(143,5,0,.3);border-radius:999px;padding:6px 12px;
-  backdrop-filter:blur(3px)}
-.chip b{color:var(--red);font-weight:400}
-.chip .rst{margin-left:6px;color:rgba(86,36,0,.4);cursor:pointer;border:0;background:none;font:inherit;letter-spacing:.14em}
-.chip .rst:hover{color:var(--red)}
-
-/* ---------- GARLAND ---------- */
-.bulb{animation:blink 3s infinite}
-.bulb:nth-child(2n){animation-delay:.6s}
-.bulb:nth-child(3n){animation-delay:1.2s}
-@keyframes blink{0%,68%,100%{opacity:1}76%,84%{opacity:.18}}
-@media(prefers-reduced-motion:reduce){.bulb{animation:none}}
-
-@media(max-width:700px){
-  .tp-inner{padding:110px 18px 110px}
-  .tp-shots{grid-template-columns:1fr 1fr}
-  .bank{height:32px}
-}
-
-/* ---------- CHIP PROGRESS ---------- */
-.chip{position:fixed;left:12px;bottom:12px;z-index:22;
-  display:flex;align-items:center;gap:10px;
-  font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--ink-soft);background:rgba(252,232,194,.88);
-  border:1px dotted rgba(143,5,0,.3);border-radius:999px;padding:6px 12px;
-  backdrop-filter:blur(3px)}
-.chip b{color:var(--red);font-weight:400}
-.chip .rst{margin-left:6px;color:rgba(86,36,0,.4);cursor:pointer;border:0;background:none;font:inherit;letter-spacing:.14em}
-.chip .rst:hover{color:var(--red)}
-
-/* ---------- SNOWBALL DRAG ---------- */
-.snowball{
-  position:fixed;z-index:41;width:28px;height:28px;border-radius:50%;background:#fff;
-  border:1px solid rgba(86,36,0,.22);pointer-events:none;opacity:0;
-  box-shadow:0 2px 6px rgba(86,36,0,.18);
-  transition:transform .12s, opacity .12s;
-}
-.snowball.active{opacity:1}
-.snowball.thrown{transition:transform .45s cubic-bezier(.2,.7,.3,1), opacity .3s}
 </style>
 <link rel="stylesheet" href="student-tree.css?v=shared-tree-frames">
 <style>
@@ -310,6 +243,28 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 .tp-animation { display: block; width: min(300px, 92%); height: auto; margin: 0 auto 12px; border-radius: 4px }
 </style>
 <link rel="stylesheet" href="account.css">
+<style>
+.name-prompt { border:0; padding:0; max-width:440px; width:calc(100vw - 32px); background:transparent; }
+.name-prompt::backdrop { background:rgba(252,232,194,.9); backdrop-filter:blur(4px); }
+.name-prompt form { background:var(--paper); border:2px dotted var(--green); border-radius:6px; padding:28px 24px; display:grid; gap:10px; font-family:var(--mono); color:var(--ink); }
+.name-prompt h2 { margin:0 0 4px; font:400 30px/1.15 var(--heading); color:var(--red); }
+.name-prompt p { margin:0 0 8px; font-family:var(--serif); font-size:17px; line-height:1.45; }
+.name-prompt label { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--green); }
+.name-prompt input { width:100%; padding:10px 12px; font:inherit; font-size:18px; border:1.5px solid var(--green); border-radius:3px; background:#fffdf3; color:var(--ink); outline:none; }
+.name-prompt input:focus { border-color:var(--red); }
+.name-prompt button { margin-top:6px; padding:10px 16px; font:inherit; font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:var(--paper); background:var(--green); border:0; border-radius:3px; cursor:pointer; }
+.ornament-name-tip {
+  position:fixed; z-index:60; transform:translate(-50%,-100%);
+  padding:6px 12px; background:var(--ink); color:var(--paper);
+  font-family:var(--mono); font-size:12px; letter-spacing:.08em;
+  border-radius:4px; pointer-events:none; opacity:0; transition:opacity .2s; white-space:nowrap;
+}
+.ornament-name-tip.on { opacity:1; }
+.ornament-name-tip::after {
+  content:""; position:absolute; top:100%; left:50%;
+  transform:translateX(-50%); border:6px solid transparent; border-top-color:var(--ink);
+}
+</style>
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -318,11 +273,22 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     <form id="accountForm">
       <label for="accountCode">Your personal code</label>
       <input id="accountCode" type="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="32" required>
+      <label for="accountName">Your name</label>
+      <input id="accountName" type="text" autocomplete="name" spellcheck="false" maxlength="40" placeholder="e.g. Anna" required>
       <button type="submit" disabled>Open my calendar</button>
     </form>
     <p id="accountMessage" role="status"></p>
   </section>
 </div>
+<dialog class="name-prompt" id="namePrompt" aria-labelledby="namePromptTitle">
+  <form id="namePromptForm">
+    <h2 id="namePromptTitle">What's your name?</h2>
+    <p>We'd like to show your name on the ornaments you make.</p>
+    <label for="namePromptInput">Your name</label>
+    <input id="namePromptInput" type="text" autocomplete="name" spellcheck="false" maxlength="40" placeholder="e.g. Anna" required>
+    <button type="submit">Save</button>
+  </form>
+</dialog>
 <div id="calendarShell" inert>
 
 
@@ -345,7 +311,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 
 <div class="bank" id="bank" title="Roll snow along the bank">
   <svg viewBox="0 0 1000 48" preserveAspectRatio="none">
-    <path d="M0 48 L0 22 q36 -12 74 -3 q44 -14 90 -2 q44 -12 90 -2 q44 -10 90 -2 q44 -10 90 -2 q44 -10 90 -2 q44 -10 90 -2 q44 -10 90 -2 q44 -10 90 -2 q44 -10 90 -2 q44 -10 90 -1 q36 -7 74 3 L1000 48 Z"
+    <path d="M0 48 L0 22 q36 -12 74 -3 q44 -14 90 -2 q44 -12 90 -2 q44 -10 90 -2 q44 -10 90 -2 q44 -10 90 -2 q44 -10 90 -2 q44 -10 90 -2 q44 -10 90 -2 q44 -10 90 -1 q36 -7 74 3 L1000 48 Z"
           fill="#FDFBF6" stroke="#562400" stroke-width="1.2" stroke-opacity=".25"/>
   </svg>
 </div>
@@ -404,8 +370,8 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </dialog>
 
 </div>
-<script src="account.js?v=firebase-20261130"></script>
-<script src="student-tree.js?v=shared-tree-frames"></script>
+<script src="account.js?v=name-20261201"></script>
+<script src="student-tree.js?v=name-20261201"></script>
 <script src="data.js?v=cambridge-letters"></script>
 <script>
 (function(){
@@ -413,7 +379,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   const DATA = window.ADVENT, DOORS = DATA.doors;
   const WD = { "пн":"mon","вт":"tue","ср":"wed","чт":"thu","пт":"fri","сб":"sat","вс":"sun" };
   const el = (s) => document.querySelector(s);
-  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({'&':'&','<':'<','>':'>','"':'"'}[c]));
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
   /* coordinates from illustration (1122 x 1402) */
   const W = 1122, H = 1402;
@@ -451,7 +417,6 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     [698, 638, 75, 44]
   ].map(([x, y, w, h], i) => ({ d: i + 1, x, y, w, h }));
 
-  /* creative holiday names for each window */
   const NAMES = {
     1: "First Snow Whisper",
     2: "Cocoa & Candlelight",
@@ -489,7 +454,6 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   const account = window.AdventAccount;
   const done = {};
 
-  /* ---------- SOUND ---------- */
   let ac = null;
   const paperSound = new Audio("assets/window-tear.mp3");
   paperSound.preload = "none";
@@ -517,7 +481,6 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + .16);
   }
 
-  /* ---------- COUNTDOWN TO NEW YEAR ---------- */
   function updateCountdown(){
     const now = new Date();
     const ny = new Date(now.getFullYear(), 11, 31, 23, 59, 59);
@@ -526,7 +489,6 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     el("#countdown").textContent = diff;
   }
 
-  /* ---------- SNOWBALL DRAG ---------- */
   let held = null;
   const bankEl = el("#bank");
   const snowman = el("#snowman");
@@ -608,8 +570,6 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     decorate();
   });
 
-  /* ---------- HOUSE SHADOW ---------- */
-  /* ---------- BUILD ---------- */
   function build(){
     const houseWrapper = el("#houseWrapper");
     CELLS.forEach(c => {
@@ -638,7 +598,6 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     el("#count").textContent = n + " / 31";
   }
 
-  /* ---------- TASK PAGE ---------- */
   function openTask(day){
     const d = DOORS[day - 1];
     const name = NAMES[day] || "Window " + day;
@@ -746,7 +705,6 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     document.body.style.overflow = "";
   }
 
-  /* ---------- SNOW LOOP ---------- */
   const cv = el("#snow"), ctx = cv.getContext("2d");
   const taskPage = el("#taskPage");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -822,7 +780,6 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     }
   }
 
-  /* ---------- INIT ---------- */
   document.addEventListener("DOMContentLoaded", async () => {
     await account.attach();
     for (const {d} of CELLS) done[d] = account.read("done." + d, false);
