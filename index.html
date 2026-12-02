@@ -377,7 +377,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=day-three-layout">
+<link rel="stylesheet" href="task-layout.css?v=task-spacing">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -449,7 +449,6 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 
 <section class="task-page" id="taskPage" hidden>
-  <div class="task-border" aria-hidden="true"></div>
   <button class="back" id="back" type="button">← the house</button>
   <nav class="task-panels" aria-label="Task sections">
     <button type="button" data-panel="task" aria-pressed="true">Task</button>
@@ -893,10 +892,10 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const choices = ["How thoughtful!", "A bit cheesy", "A real tearjerker"];
     const translations = ["", "слишком сентиментальный", "душещипательная история"];
     return heading +
-      '<section class="gift-watch">' + animation +
-      '<h3>1. Watch the short film</h3>' +
+      '<section class="gift-watch"><h3>1. Watch the short film</h3>' +
       '<div class="gift-player"><button class="tp-done" type="button" id="giftPlay">▶ ' + esc(d.media[0].label) + '</button></div>' +
       '<a class="gift-source" href="' + esc(d.media[0].url) + '" target="_blank" rel="noopener">Open on YouTube</a></section>' +
+      '<div class="gift-illustration">' + animation + '</div>' +
       '<section class="gift-exercise"><h3>2. Put the sentences in order</h3><p>Tap the sentences in story order. Tap again to remove.</p>' +
       '<div class="gift-order">' +
       [2, 0, 3, 1].map(i => '<button type="button" class="gift-sentence" data-event="' + i + '" aria-pressed="false"><span class="gift-number"></span>' + esc(d.sequence[i]) + '</button>').join("") +
