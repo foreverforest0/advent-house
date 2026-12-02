@@ -50,16 +50,16 @@ window.ADVENT = {
       ]
     },
     {
-      d: 3, wd: "чт", type: "screen", min: 10, title: "The three-minute advert",
-      task: "Watch the advert, put the events in order, and describe the gift.",
-      videoId: "55ghIHTaRzM",
+      d: 3, wd: "чт", type: "screen", min: 10, title: "Best Christmas Ever",
+      task: "Watch the short film, put the events in order, and describe the gift.",
+      videoId: "9GlTylX4S7Y",
       animation: { src: "assets/day-03.gif", alt: "" },
-      media: [{ label: "The Gifting Hour", url: "https://www.youtube.com/watch?v=55ghIHTaRzM" }],
+      media: [{ label: "Best Christmas Ever", url: "https://www.youtube.com/watch?v=9GlTylX4S7Y&t=5s" }],
       sequence: [
-        "Sally rushes into the shop before it closes.",
-        "She steps through a rail of dresses and finds herself in an attic.",
-        "She goes ice-skating with her sister.",
-        "She leaves the shop with a wrapped gift."
+        "Molly draws a character on her Christmas list.",
+        "She finds her drawing alive under the Christmas tree.",
+        "Doodle tries to use a toy’s mouth as his own.",
+        "Molly gives Doodle a mouth so he can speak."
       ]
     },
     {

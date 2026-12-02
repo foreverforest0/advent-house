@@ -504,7 +504,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 <script src="account.js?v=roles-20261201"></script>
 <script src="student-tree.js?v=complete-frames"></script>
-<script src="data.js?v=gift-day3"></script>
+<script src="data.js?v=gift-disney"></script>
 <script>
 (function(){
   "use strict";
@@ -896,22 +896,22 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const choices = ["How thoughtful!", "A bit cheesy", "A real tearjerker"];
     const translations = ["", "слишком сентиментальный", "душещипательная история"];
     return heading +
-      '<section class="gift-watch"><h3>1. Watch the advert</h3>' +
+      '<section class="gift-watch"><h3>1. Watch the short film</h3>' +
       '<div class="gift-media">' + animation +
-      '<div class="gift-player"><button class="tp-done" type="button" id="giftPlay">▶ The Gifting Hour · 2 min</button></div></div>' +
+      '<div class="gift-player"><button class="tp-done" type="button" id="giftPlay">▶ ' + esc(d.media[0].label) + '</button></div></div>' +
       '<a class="gift-source" href="' + esc(d.media[0].url) + '" target="_blank" rel="noopener">Open on YouTube</a></section>' +
       '<section><h3>2. Put the sentences in order</h3><p>Tap the sentences in story order. Tap again to remove.</p>' +
       '<div class="gift-order">' +
       [2, 0, 3, 1].map(i => '<button type="button" class="gift-sentence" data-event="' + i + '" aria-pressed="false"><span class="gift-number"></span>' + esc(d.sequence[i]) + '</button>').join("") +
       '</div><button class="tp-done" id="giftCheck" type="button">Check order</button><span id="giftResult" role="status"></span></section>' +
-      '<section><h3>3. Reaction &amp; gift</h3><p>Imagine you’re Lauren. How would you react?</p>' +
+      '<section><h3>3. Reaction &amp; gift</h3><p>Imagine you’re Molly. How would you react to finding Doodle?</p>' +
       '<div class="gift-reactions">' + choices.map((choice, i) =>
         '<button class="gift-reaction" type="button" data-reaction="' + i + '" aria-pressed="false"' +
         (translations[i] ? ' aria-describedby="giftTranslation' + i + '"' : '') + '>' + esc(choice) +
         (translations[i] ? '<span class="gift-translation" role="tooltip" id="giftTranslation' + i + '" lang="ru">' + esc(translations[i]) + '</span>' : '') +
         '</button>').join("") + '</div>' +
-      '<label for="giftDescription">What’s in the box? Describe the gift and say why Sally chose it.</label>' +
-      '<textarea id="giftDescription" maxlength="2000" rows="2" placeholder="I think it’s … Sally chose it because …"></textarea></section>';
+      '<label for="giftDescription">Describe the gift Molly gives Doodle. Why does it matter to him?</label>' +
+      '<textarea id="giftDescription" maxlength="2000" rows="2" placeholder="Molly gives Doodle … It matters because …"></textarea></section>';
   }
 
   function setupTask3(d, day) {
@@ -923,15 +923,15 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     if (previous.startsWith("gift-task:")) {
       try {
         const saved = JSON.parse(previous.slice("gift-task:".length));
-        if (Array.isArray(saved.order)) order = [...new Set(saved.order.filter(i => Number.isInteger(i) && i >= 0 && i < d.sequence.length))];
-        if ([0, 1, 2].includes(saved.reaction)) reaction = saved.reaction;
-        description.value = typeof saved.description === "string" ? saved.description : "";
+        if (saved.videoId === d.videoId && Array.isArray(saved.order)) order = [...new Set(saved.order.filter(i => Number.isInteger(i) && i >= 0 && i < d.sequence.length))];
+        if (saved.videoId === d.videoId && [0, 1, 2].includes(saved.reaction)) reaction = saved.reaction;
+        description.value = saved.videoId === d.videoId && typeof saved.description === "string" ? saved.description : "";
       } catch {}
     }
     const sentences = [...document.querySelectorAll(".gift-sentence")];
     const reactions = [...document.querySelectorAll(".gift-reaction")];
     const result = el("#giftResult");
-    const save = () => account.save(key, "gift-task:" + JSON.stringify({ order, reaction, description: description.value }));
+    const save = () => account.save(key, "gift-task:" + JSON.stringify({ videoId: d.videoId, order, reaction, description: description.value }));
     function render() {
       for (const button of sentences) {
         const event = Number(button.dataset.event);
@@ -968,8 +968,8 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     description.addEventListener("input", save);
     el("#giftPlay").addEventListener("click", event => {
       const video = document.createElement("iframe");
-      video.title = "The Gifting Hour · John Lewis";
-      video.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(d.videoId) + "?autoplay=1";
+      video.title = d.media[0].label;
+      video.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(d.videoId) + "?autoplay=1&start=5";
       video.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       video.allowFullscreen = true;
       event.currentTarget.replaceWith(video);
