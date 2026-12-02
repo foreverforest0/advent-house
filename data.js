@@ -26,7 +26,8 @@ window.ADVENT = {
     },
     {
       d: 2, wd: "ср", type: "word", min: 9, title: "Winter word bank",
-      task: "Review the cards, match each phrase to its meaning, then finish the sentences.",
+      task: "Match each phrase to its meaning. Then finish the sentences.",
+    animation: { src: "assets/day-02.gif", alt: "Moomin among snow-covered branches" },
       b1: "Match the phrases first. Then finish each sentence, using the expression in it.",
       b2: "Try to use each expression in a past-tense sentence. Add one sentence of your own with a different expression.",
       out: "5 пар + 5 законченных предложений.",
@@ -34,11 +35,11 @@ window.ADVENT = {
       note: "Сначала сопоставление. Потом ученик заканчивает предложение — фраза встаёт туда естественно.",
       prompt: "…",
       phrases: [
-        { phrase: "to be snowed under", meaning: "to have so much work that you can’t do anything else" },
-        { phrase: "to get cold feet", meaning: "to suddenly become too nervous to do something you planned" },
+        { phrase: "to be snowed under", clip: "https://clip.cafe/total-recall-1990/would-you-like-to-ski/", meaning: "to have so much work that you can’t do anything else" },
+        { phrase: "to get cold feet", clip: "https://clip.cafe/muppet-treasure-island-1996/you-left-standing-at-the-altar/", meaning: "to suddenly become too nervous to do something you planned" },
         { phrase: "festive spirit", meaning: "the generous, happy mood people have in December" },
         { phrase: "winter blues", meaning: "a low mood caused by short, dark days" },
-        { phrase: "to wrap up warm", meaning: "to put on enough clothes for cold weather" }
+        { phrase: "to wrap up warm", clip: "https://clip.cafe/three-pines-2022/emilie-s4/", meaning: "to put on enough clothes for cold weather" }
       ],
       prompts: [
         "Last week I couldn't do anything else because I was…",

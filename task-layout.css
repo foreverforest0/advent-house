@@ -21,7 +21,6 @@
   background-repeat: no-repeat;
   background-size: 290% auto;
   mix-blend-mode: multiply;
-  mask-image: radial-gradient(ellipse at var(--corner-x) var(--corner-y), #000 45%, transparent 76%);
 }
 .task-frame-corner:nth-child(odd) { left: 0; --corner-x: left; }
 .task-frame-corner:nth-child(even) { right: 0; --corner-x: right; }
@@ -90,3 +89,38 @@
 .framed .tp-title { font-weight: 700; }
 
 .framed :is(.tp-reading, .tp-answer) { background: var(--paper); }
+
+.tp-interactive-illustration .tp-inner {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 30%);
+  width: min(1120px, 100%);
+}
+.tp-interactive-illustration .tp-animation {
+  width: 100%;
+  max-width: 100%;
+  max-height: 45dvh;
+  margin: 0;
+}
+.fc-item { width: clamp(160px, 18vw, 220px); text-align: center; }
+.fc-item .fc-card { width: 100%; }
+.fc-clip { display: inline-block; margin-top: 4px; color: var(--green); }
+.match-drop.match-correct {
+  border-color: #174d1a;
+  background: #e4f2e4;
+}
+.match-drop.match-incorrect {
+  border-color: #8b0000;
+  background: #fbe4e4;
+}
+.match-correct .match-chip { background: #174d1a; color: #ffffef; }
+.match-incorrect .match-chip { background: #8b0000; color: #ffffef; }
+.match-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 580px) {
+  .tp-interactive-illustration .tp-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 23%); }
+  .fc-item { width: calc(50% - 6px); }
+}

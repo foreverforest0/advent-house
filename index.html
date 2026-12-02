@@ -378,7 +378,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=original-proportions">
+<link rel="stylesheet" href="task-layout.css?v=day-two-match">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -505,7 +505,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 <script src="account.js?v=roles-20261201"></script>
 <script src="student-tree.js?v=restored-frames"></script>
-<script src="data.js?v=roles-20261201"></script>
+<script src="data.js?v=day-two-match"></script>
 <script>
 (function(){
   "use strict";
@@ -635,11 +635,14 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     // flashcards: front = phrase, back = meaning
     let cards = '<div class="tp-flashcards" id="tpFlashcards">';
     d.phrases.forEach((card, i) => {
-      cards += '<div class="fc-card" data-i="' + i + '" tabindex="0" role="button" aria-label="Flip card">' +
+      const clip = card.clip
+        ? '<a class="fc-clip" href="' + esc(card.clip) + '" target="_blank" rel="noopener" aria-label="Watch clip for ' + esc(card.phrase) + '">Watch clip</a>'
+        : "";
+      cards += '<div class="fc-item"><div class="fc-card" data-i="' + i + '" tabindex="0" role="button" aria-label="Flip card">' +
         '<div class="fc-inner">' +
           '<div class="fc-face fc-front">' + esc(card.phrase) + '</div>' +
           '<div class="fc-face fc-back">' + esc(card.meaning) + '</div>' +
-        '</div></div>';
+        '</div></div>' + clip + '</div>';
     });
     cards += '</div>';
 
@@ -651,9 +654,8 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     left += '</div></div>';
 
     let right = '<div class="tp-match-col"><h3>Meanings</h3><div class="tp-match-list" id="tpMatchRight">';
-    order.forEach((origIdx, dispIdx) => {
-      const letter = String.fromCharCode(65 + dispIdx);
-      right += '<div class="match-drop" data-meaning="' + origIdx + '"><span class="match-letter">' + letter + ')</span> ' + esc(d.phrases[origIdx].meaning) + '</div>';
+    order.forEach(origIdx => {
+      right += '<div class="match-drop" data-meaning="' + origIdx + '">' + esc(d.phrases[origIdx].meaning) + '</div>';
     });
     right += '</div></div>';
 
@@ -679,7 +681,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
         '<div class="tp-match-wrap">' + left + right + '</div>' +
         '<div class="tp-match-actions">' +
           '<button class="tp-done" id="tpMatchCheck" type="button">Check answers</button>' +
-          '<span class="tp-match-score" id="tpMatchScore"></span>' +
+          '<span class="match-status" id="tpMatchScore" role="status"></span>' +
         '</div>' +
       '</div>' +
       '<div class="tp-step" data-step="write">' +
@@ -713,7 +715,6 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const right = el("#tpMatchRight");
     const checkBtn = el("#tpMatchCheck");
     const scoreEl = el("#tpMatchScore");
-    const correct = d.phrases.map((_, i) => i); // correct match: phrase i ↔ meaning with same original index
 
     // restore saved matches
     const savedMatches = {};
@@ -754,6 +755,9 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
       account.save("match.2." + phraseIdx, meaningIdx == null ? "" : String(meaningIdx));
     }
     function returnChipToPool(chip) {
+      const drop = chip.closest(".match-drop");
+      drop.classList.remove("has-chip", "match-correct", "match-incorrect");
+      scoreEl.textContent = "";
       chip.classList.remove("attached");
       left.appendChild(chip);
       saveMatch(chip.dataset.phrase, null);
@@ -764,7 +768,9 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
       if (existing && existing !== chip) returnChipToPool(existing);
       // if chip is in another drop, remove from there
       const oldParent = chip.closest(".match-drop");
-      if (oldParent) oldParent.classList.remove("has-chip");
+      if (oldParent) oldParent.classList.remove("has-chip", "match-correct", "match-incorrect");
+      drop.classList.remove("match-correct", "match-incorrect");
+      scoreEl.textContent = "";
       drop.appendChild(chip);
       chip.classList.add("attached");
       drop.classList.add("has-chip");
@@ -820,7 +826,10 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
       d.phrases.forEach((_, i) => {
         const drop = right.querySelector('.match-drop[data-meaning="' + i + '"]');
         const chip = drop?.querySelector(".match-chip");
-        if (chip && Number(chip.dataset.phrase) === i) rightCount++;
+        const correct = Boolean(chip && Number(chip.dataset.phrase) === i);
+        drop.classList.toggle("match-correct", correct);
+        drop.classList.toggle("match-incorrect", Boolean(chip && !correct));
+        if (correct) rightCount++;
       });
       scoreEl.textContent = rightCount + " / " + d.phrases.length + " correct";
     });
@@ -922,6 +931,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     window.AdventTree?.frame(page, day);
     page.hidden = false;
     page.classList.toggle("tp-interactive-task", Boolean(d.phrases));
+    page.classList.toggle("tp-interactive-illustration", Boolean(d.phrases && d.animation));
     setTaskPanel("task");
     queueTaskFit();
 
