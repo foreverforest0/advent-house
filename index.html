@@ -195,6 +195,8 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 .name-prompt button { margin-top:6px; padding:10px 16px; font:inherit; font-size:14px; letter-spacing:.1em; text-transform:uppercase; color:var(--paper); background:var(--green); border:0; border-radius:3px; cursor:pointer; }
 .ornament-name-tip { position:fixed; z-index:60; transform:translate(-50%,-100%); padding:6px 12px; background:var(--ink); color:var(--paper); font-family:var(--mono); font-size:12px; letter-spacing:.08em; border-radius:4px; pointer-events:none; opacity:0; transition:opacity .2s; white-space:nowrap; }
 .ornament-name-tip.on { opacity:1; }
+.tree-ornament.ornament-nameable { pointer-events:auto; }
+.tree-classmate.ornament-nameable { cursor:pointer; }
 .ornament-name-tip::after { content:""; position:absolute; top:100%; left:50%; transform:translateX(-50%); border:6px solid transparent; border-top-color:var(--ink); }
 
 /* ====== TASK 2 — STEP UI ====== */
@@ -499,7 +501,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 
 </div>
 <script src="account.js?v=roles-20261201"></script>
-<script src="student-tree.js?v=december-print"></script>
+<script src="student-tree.js?v=ornament-names"></script>
 <script src="data.js?v=day-three-layout"></script>
 <script>
 (function(){

@@ -64,6 +64,21 @@
     template.disabled = busy || dirty;
   }
 
+  function enableOrnamentName(image, branch, name) {
+    if (!name) return;
+    image.dataset.ornamentName = name;
+    image.classList.add("ornament-nameable");
+    const show = () => showOrnamentName(image, name);
+    image.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") show();
+    });
+    if (branch.id === "treeBranches") {
+      image.tabIndex = 0;
+      image.addEventListener("focus", show);
+      if (!image.classList.contains("tree-ornament-movable")) image.addEventListener("click", show);
+    }
+  }
+
   function renderClassmates() {
     for (const branch of [byId("treeBranches"), byId("homeBranches")]) {
       branch.querySelectorAll(".tree-classmate").forEach(item => item.remove());
@@ -74,10 +89,9 @@
         image.alt = (name ? name + "’s" : "Classmate’s") + " ornament";
         image.className = "tree-ornament tree-classmate";
         image.draggable = false;
-        image.dataset.ornamentName = name || "";
         const slot = slots[(seed % slots.length + number - 1) % slots.length];
         place(image, position || slot);
-        image.addEventListener("click", () => showOrnamentName(image, image.dataset.ornamentName));
+        enableOrnamentName(image, branch, name);
         branch.append(image);
       }
     }
@@ -108,12 +122,11 @@
         image.alt = "Day " + n + " ornament";
         image.className = "tree-ornament";
         image.draggable = false;
-        image.dataset.ornamentName = artwork.name || "";
         const position = account.read("position." + n, slots[n - 1]);
         place(image, position);
         image.dataset.ornamentDay = n;
         if (branch.id === "treeBranches") enableMove(image, branch, n, position);
-        else image.addEventListener("click", () => showOrnamentName(image, image.dataset.ornamentName));
+        enableOrnamentName(image, branch, account.getName() || artwork.name);
         branch.append(image);
       }
     }
