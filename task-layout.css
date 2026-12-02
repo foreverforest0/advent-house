@@ -11,22 +11,38 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  overflow: hidden;
+  border: clamp(18px, 5vmin, 46px) solid transparent;
+  border-image: var(--task-frame-image) 12% round;
+  mix-blend-mode: multiply;
 }
-.task-frame-corner {
+.task-frame-corner { display: none; }
+.task-page[data-frame="red-corners"] .task-border,
+.task-page[data-frame="green-loops"] .task-border { border: 0; }
+.task-page[data-frame="red-corners"] .task-frame-corner {
+  display: block;
   position: absolute;
   width: min(25vw, 26dvh, 180px);
-  aspect-ratio: 1;
-  background-image: var(--task-frame-image);
-  background-repeat: no-repeat;
-  background-size: 290% auto;
-  mix-blend-mode: multiply;
+  aspect-ratio: 450 / 446;
+  background: var(--task-frame-image) var(--corner-x) var(--corner-y) / 200% auto no-repeat;
 }
 .task-frame-corner:nth-child(odd) { left: 0; --corner-x: left; }
 .task-frame-corner:nth-child(even) { right: 0; --corner-x: right; }
 .task-frame-corner:nth-child(-n+2) { top: 0; --corner-y: top; }
 .task-frame-corner:nth-child(n+3) { bottom: 0; --corner-y: bottom; }
-.task-frame-corner { background-position: var(--corner-x) var(--corner-y); }
+/* These two motifs run along adjacent sides. Keep each whole at its original proportions. */
+.task-page[data-frame="green-loops"] .task-frame-corner:is(:first-child, :last-child) {
+  display: block;
+  position: absolute;
+  width: min(100%, 79.4dvh, calc(var(--frame-edge) * 7.5));
+  aspect-ratio: 900 / 1133;
+  background: var(--task-frame-image) center / contain no-repeat;
+}
+.task-page[data-frame="green-loops"] .task-frame-corner:first-child {
+  clip-path: polygon(0 0, 68% 0, 68% 12%, 17% 12%, 17% 84%, 0 84%);
+}
+.task-page[data-frame="green-loops"] .task-frame-corner:last-child {
+  clip-path: polygon(84% 20%, 100% 20%, 100% 100%, 28% 100%, 28% 86%, 84% 86%);
+}
 .task-page.framed :is(.back, .task-panels, .task-actions, .task-sheet) { z-index: 1; }
 .task-page.framed :is(.back, .task-panels) { z-index: 2; }
 .task-page.framed .task-sheet {

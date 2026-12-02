@@ -373,6 +373,7 @@
     frame(page, dayNumber) {
       const filename = frames[(dayNumber - 1) % frames.length];
       page.style.setProperty("--task-frame-image", 'url("assets/' + filename + '.webp")');
+      page.dataset.frame = filename;
       page.classList.add("framed");
     },
     open(dayNumber, draw = false) {

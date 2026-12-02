@@ -37,8 +37,8 @@ window.ADVENT = {
       phrases: [
         { phrase: "to be snowed under", clip: "https://clip.cafe/total-recall-1990/would-you-like-to-ski/", meaning: "to have so much work that you can’t do anything else" },
         { phrase: "to get cold feet", clip: "https://clip.cafe/muppet-treasure-island-1996/you-left-standing-at-the-altar/", meaning: "to suddenly become too nervous to do something you planned" },
-        { phrase: "festive spirit", meaning: "the generous, happy mood people have in December" },
-        { phrase: "winter blues", meaning: "a low mood caused by short, dark days" },
+        { phrase: "festive spirit", clip: "https://tellyads.com/tv-ad/aldi-kevin-the-carrot/kevin-the-carrots-christmas-mission", meaning: "the generous, happy mood people have in December" },
+        { phrase: "winter blues", clip: "https://clip.cafe/a-dance-in-the-snow-2024/so-the-christmas-dance-has-always-been-a-great-way/", meaning: "a low mood caused by short, dark days" },
         { phrase: "to wrap up warm", clip: "https://clip.cafe/three-pines-2022/emilie-s4/", meaning: "to put on enough clothes for cold weather" }
       ],
       prompts: [
