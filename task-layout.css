@@ -7,6 +7,7 @@
   --green-soft: #efd0ce;
   --print-line: #be6264;
   --print-script: var(--mono);
+  --task-heading-size: clamp(32px, min(6.5dvh, 7vw), 68px);
   --frame-edge: clamp(12px, 3.3vmin, 32px);
   --frame-x: calc(var(--frame-edge) + env(safe-area-inset-left, 0px) + 4px);
   --frame-top: calc(var(--frame-edge) + env(safe-area-inset-top, 0px));
@@ -59,7 +60,7 @@
     radial-gradient(ellipse at 78% 70%, var(--paper) 0 9%, transparent 10%) 0 0 / 23px 17px,
     repeating-radial-gradient(ellipse at 48% 45%, #b64649 0 2px, var(--paper) 2.5px 3px, #b64649 3.5px 7px) 2px -3px / 63px 48px;
 }
-.framed .tp-num { font-size: clamp(16px, 3.6dvh, 30px); color: var(--red); }
+.framed .tp-num { font-size: var(--task-heading-size); color: var(--red); }
 .framed .tp-title { font-size: clamp(23px, 5dvh, 43px); color: var(--green); margin: 0; }
 .framed :is(.tp-text, .tp-level, .tp-list li, .tp-answer textarea) {
   font-size: clamp(15px, 2.5dvh, 19px);
@@ -98,13 +99,12 @@
   .task-panels button { padding: 5px 7px; min-height: 32px; border: 1px solid; font: inherit; }
   .task-page[data-panel="task"]:not(.tp-interactive-task) .tp-answer,
   .task-page[data-panel="answer"]:not(.tp-interactive-task) .tp-reading { display: none; }
-  .framed .tp-title { font-size: clamp(22px, 6vw, 31px); }
   .framed .tp-answer textarea { height: clamp(85px, 33dvh, 220px); }
   .framed .fc-card { height: 83px; }
 }
 
 .account-card, .account-card h1, .account-card input:not([type="radio"]) { font-family: var(--mono); }
-.framed .tp-title { flex: 1; min-width: 0; font: bold clamp(25px, 5dvh, 49px)/1.04 var(--print-script); }
+.framed .tp-title { flex: 1; min-width: 0; font: bold var(--task-heading-size)/1.04 var(--print-script); }
 
 .framed :is(.tp-reading, .tp-answer) { background: var(--paper); }
 
@@ -147,7 +147,6 @@
 .tp-gift-task .tp-inner { width: min(670px, 100%); align-items: stretch; gap: 6px; }
 .tp-gift-task .tp-inner > section { min-width: 0; }
 .tp-gift-task .tp-heading { margin: 0; }
-.tp-gift-task .tp-title { font-size: clamp(22px, 4dvh, 34px); }
 .tp-gift-task h3 { color: var(--green); margin: 0 0 3px; font-size: 1rem; }
 .tp-gift-task p, .tp-gift-task label { margin: 0 0 4px; font-size: .875rem; }
 .gift-media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); align-items: center; gap: 8px; }
@@ -206,7 +205,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(8px, 1.5dvh, 16px);
 }
-.tp-gift-task .tp-title { font-size: clamp(28px, 5.6dvh, 58px); }
 .tp-gift-task h3 { font-size: clamp(20px, 3dvh, 32px); }
 .tp-gift-task :is(p, label, .gift-sentence, .gift-reaction, #giftDescription, #giftResult, .tp-inner .tp-done) {
   font-size: clamp(15px, 2.3dvh, 23px);
