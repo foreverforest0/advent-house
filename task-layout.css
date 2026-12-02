@@ -111,7 +111,7 @@
   border-color: #8b0000;
   background: #fbe4e4;
 }
-.match-correct .match-chip { background: #174d1a; color: #ffffef; }
+.match-correct .match-chip { border-color: #174d1a; background: #174d1a; color: #ffffef; }
 .match-incorrect .match-chip { background: #8b0000; color: #ffffef; }
 .match-status {
   position: absolute;
