@@ -8,7 +8,9 @@
 <style>
 @font-face {
   font-family: "Kindaten";
-  src: local("Kindaten"), local("Kindaten Regular");
+  src: url("assets/Kindaten.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
   font-display: swap;
 }
 @font-face {
@@ -30,9 +32,9 @@
   --paper:#FFFFEF; --paper-2:#FFFFEF; --red:#8B0000; --red-soft:rgba(139,0,0,.12);
   --green:#174D1A; --green-soft:rgba(23,77,26,.08); --gold:#562400; --cream:#FFFFEF;
   --ink:#8B0000; --ink-soft:rgba(86,36,0,.55); --white:#FFFFEF;
-  --mono:'Courier Prime','Courier New',monospace;
+  --mono:"Kindaten","Courier Prime","Courier New",monospace;
   --serif:var(--mono);
-  --heading:"Kindaten",var(--mono);
+  --heading:var(--mono);
 }
 
 html,body{height:100%;margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--mono)}
