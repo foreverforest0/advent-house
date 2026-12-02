@@ -500,9 +500,9 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </dialog>
 
 </div>
-<script src="account.js?v=roles-20261201"></script>
+<script src="account.js?v=day-three-video"></script>
 <script src="student-tree.js?v=ornament-names"></script>
-<script src="data.js?v=day-three-layout"></script>
+<script src="data.js?v=day-three-video"></script>
 <script>
 (function(){
   "use strict";
@@ -895,8 +895,8 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const translations = ["", "слишком сентиментальный", "душещипательная история"];
     return heading +
       '<section class="gift-watch"><h3>1. Watch the short film</h3>' +
-      '<div class="gift-player"><button class="tp-done" type="button" id="giftPlay">▶ ' + esc(d.media[0].label) + '</button></div>' +
-      '<a class="gift-source" href="' + esc(d.media[0].url) + '" target="_blank" rel="noopener">Open on YouTube</a></section>' +
+      '<div class="gift-player"><button class="tp-done" type="button" id="giftPlay">▶ ' + esc(d.title) + '</button></div>' +
+      '</section>' +
       '<div class="gift-illustration">' + animation + '</div>' +
       '<section class="gift-exercise"><h3>2. Put the sentences in order</h3><p>Tap the sentences in story order. Tap again to remove.</p>' +
       '<div class="gift-order">' +
@@ -964,13 +964,35 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
       save();
     });
     description.addEventListener("input", save);
-    el("#giftPlay").addEventListener("click", event => {
-      const video = document.createElement("iframe");
-      video.title = d.media[0].label;
-      video.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(d.videoId) + "?autoplay=1&start=5";
-      video.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-      video.allowFullscreen = true;
-      event.currentTarget.replaceWith(video);
+    el("#giftPlay").addEventListener("click", async event => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      button.textContent = "Loading video…";
+      try {
+        const film = await account.dayThreeVideo();
+        if (!button.isConnected || el("#taskPage").hidden) {
+          button.disabled = false;
+          button.textContent = "Play video";
+          return;
+        }
+        const video = document.createElement("video");
+        video.controls = true;
+        video.playsInline = true;
+        video.setAttribute("aria-label", d.title);
+        video.style.cssText = "display:block;width:100%;height:100%;object-fit:contain";
+        video.addEventListener("error", () => {
+          URL.revokeObjectURL(video.src);
+          video.replaceWith(button);
+          button.disabled = false;
+          button.textContent = "Retry video";
+        }, { once: true });
+        video.src = URL.createObjectURL(film);
+        button.replaceWith(video);
+        video.play().catch(() => {});
+      } catch {
+        button.disabled = false;
+        button.textContent = "Retry video";
+      }
     });
     render();
   }
@@ -1073,7 +1095,16 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
       if (done[day]) window.AdventTree?.open(day, true);
     });
   }
-  function closeTask(){ el("#taskPage").hidden = true; }
+  function closeTask(){
+    const video = el(".gift-player video");
+    if (video) {
+      video.pause();
+      URL.revokeObjectURL(video.src);
+      video.removeAttribute("src");
+      video.load();
+    }
+    el("#taskPage").hidden = true;
+  }
 
   /* ---------- SNOW LOOP ---------- */
   const cv = el("#snow"), ctx = cv.getContext("2d");

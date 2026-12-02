@@ -22,15 +22,18 @@
       else localStorage.removeItem(cacheKey());
     } catch {}
   };
-  async function request(path, method = "GET", body, keepalive = false) {
+  function send(path, method = "GET", body, keepalive = false) {
     const headers = {};
     if (body !== undefined) headers["Content-Type"] = "application/json";
     if (onPages && token) headers.Authorization = "Bearer " + token;
-    const reply = await fetch(apiOrigin + path, {
+    return fetch(apiOrigin + path, {
       method, keepalive, cache: "no-store", headers,
       credentials: onPages ? "omit" : "same-origin",
       ...(body === undefined ? {} : { body: JSON.stringify(body) })
     });
+  }
+  async function request(path, method, body, keepalive) {
+    const reply = await send(path, method, body, keepalive);
     const result = await reply.json();
     if (!reply.ok) {
       const error = new Error(result.error);
@@ -270,8 +273,23 @@
     } while (cursor);
     return ornaments;
   }
+  async function dayThreeVideo() {
+    async function readPart(offset) {
+      const response = await send("/api/day-three-video?offset=" + offset);
+      const range = response.headers.get("Content-Range")?.match(/^bytes (\d+)-(\d+)\/(\d+)$/);
+      if (response.status !== 206 || !range || Number(range[1]) !== offset) throw Error("Video unavailable.");
+      return { blob: await response.blob(), end: Number(range[2]), size: Number(range[3]) };
+    }
+    const first = await readPart(0);
+    const partSize = first.end + 1;
+    const offsets = [];
+    for (let offset = partSize; offset < first.size; offset += partSize) offsets.push(offset);
+    const rest = await Promise.all(offsets.map(readPart));
+    return new Blob([first.blob, ...rest.map(part => part.blob)], { type: "video/mp4" });
+  }
   window.AdventAccount = {
     attach, read, save, saveNow, sharedOrnaments,
+    dayThreeVideo,
     getName: () => read("profile.name", "")
   };
 })();
