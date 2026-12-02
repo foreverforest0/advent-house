@@ -377,7 +377,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=complete-frames">
+<link rel="stylesheet" href="task-layout.css?v=gift-day3">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -504,7 +504,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 <script src="account.js?v=roles-20261201"></script>
 <script src="student-tree.js?v=complete-frames"></script>
-<script src="data.js?v=complete-frames"></script>
+<script src="data.js?v=gift-day3"></script>
 <script>
 (function(){
   "use strict";
@@ -892,6 +892,91 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     queueTaskFit();
   }
 
+  function task3HTML(d, animation, heading) {
+    const choices = ["How thoughtful!", "A bit cheesy", "A real tearjerker"];
+    const translations = ["", "слишком сентиментальный", "душещипательная история"];
+    return heading +
+      '<section class="gift-watch"><h3>1. Watch the advert</h3>' +
+      '<div class="gift-media">' + animation +
+      '<div class="gift-player"><button class="tp-done" type="button" id="giftPlay">▶ The Gifting Hour · 2 min</button></div></div>' +
+      '<a class="gift-source" href="' + esc(d.media[0].url) + '" target="_blank" rel="noopener">Open on YouTube</a></section>' +
+      '<section><h3>2. Put the sentences in order</h3><p>Tap the sentences in story order. Tap again to remove.</p>' +
+      '<div class="gift-order">' +
+      [2, 0, 3, 1].map(i => '<button type="button" class="gift-sentence" data-event="' + i + '" aria-pressed="false"><span class="gift-number"></span>' + esc(d.sequence[i]) + '</button>').join("") +
+      '</div><button class="tp-done" id="giftCheck" type="button">Check order</button><span id="giftResult" role="status"></span></section>' +
+      '<section><h3>3. Reaction &amp; gift</h3><p>Imagine you’re Lauren. How would you react?</p>' +
+      '<div class="gift-reactions">' + choices.map((choice, i) =>
+        '<button class="gift-reaction" type="button" data-reaction="' + i + '" aria-pressed="false"' +
+        (translations[i] ? ' aria-describedby="giftTranslation' + i + '"' : '') + '>' + esc(choice) +
+        (translations[i] ? '<span class="gift-translation" role="tooltip" id="giftTranslation' + i + '" lang="ru">' + esc(translations[i]) + '</span>' : '') +
+        '</button>').join("") + '</div>' +
+      '<label for="giftDescription">What’s in the box? Describe the gift and say why Sally chose it.</label>' +
+      '<textarea id="giftDescription" maxlength="2000" rows="2" placeholder="I think it’s … Sally chose it because …"></textarea></section>';
+  }
+
+  function setupTask3(d, day) {
+    const key = "answer." + day;
+    const previous = account.read(key, "");
+    let order = [], reaction = -1, checked = false;
+    const description = el("#giftDescription");
+    description.value = previous;
+    if (previous.startsWith("gift-task:")) {
+      try {
+        const saved = JSON.parse(previous.slice("gift-task:".length));
+        if (Array.isArray(saved.order)) order = [...new Set(saved.order.filter(i => Number.isInteger(i) && i >= 0 && i < d.sequence.length))];
+        if ([0, 1, 2].includes(saved.reaction)) reaction = saved.reaction;
+        description.value = typeof saved.description === "string" ? saved.description : "";
+      } catch {}
+    }
+    const sentences = [...document.querySelectorAll(".gift-sentence")];
+    const reactions = [...document.querySelectorAll(".gift-reaction")];
+    const result = el("#giftResult");
+    const save = () => account.save(key, "gift-task:" + JSON.stringify({ order, reaction, description: description.value }));
+    function render() {
+      for (const button of sentences) {
+        const event = Number(button.dataset.event);
+        const position = order.indexOf(event);
+        button.firstElementChild.textContent = position < 0 ? "" : String(position + 1);
+        button.setAttribute("aria-pressed", String(position >= 0));
+        button.classList.toggle("is-correct", checked && position === event);
+        button.classList.toggle("is-incorrect", checked && position !== event);
+      }
+      for (const button of reactions) button.setAttribute("aria-pressed", String(reaction === Number(button.dataset.reaction)));
+    }
+    for (const button of sentences) button.addEventListener("click", () => {
+      const event = Number(button.dataset.event);
+      order = order.includes(event) ? order.filter(item => item !== event) : [...order, event];
+      checked = false;
+      result.textContent = "";
+      render();
+      save();
+    });
+    el("#giftCheck").addEventListener("click", () => {
+      if (order.length !== d.sequence.length) {
+        result.textContent = "Choose all four sentences first.";
+        return;
+      }
+      checked = true;
+      render();
+      result.textContent = order.every((event, i) => event === i) ? "Correct!" : "Try again.";
+    });
+    for (const button of reactions) button.addEventListener("click", () => {
+      reaction = Number(button.dataset.reaction);
+      render();
+      save();
+    });
+    description.addEventListener("input", save);
+    el("#giftPlay").addEventListener("click", event => {
+      const video = document.createElement("iframe");
+      video.title = "The Gifting Hour · John Lewis";
+      video.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(d.videoId) + "?autoplay=1";
+      video.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      video.allowFullscreen = true;
+      event.currentTarget.replaceWith(video);
+    });
+    render();
+  }
+
   function openTask(day){
     const d = DOORS[day - 1];
 
@@ -914,9 +999,10 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
         "</div>" : "";
     const task2 = d.phrases ? task2HTML(d) : "";
 
-    el("#tpInner").innerHTML =
-      '<div class="tp-reading"><header class="tp-heading"><div class="tp-num">' + String(day).padStart(2, "0") + '</div>' +
-      '<h2 class="tp-title">' + esc(d.title) + '</h2></header>' +
+    const heading = '<header class="tp-heading"><div class="tp-num">' + String(day).padStart(2, "0") + '</div>' +
+      '<h2 class="tp-title">' + esc(d.title) + '</h2></header>';
+    el("#tpInner").innerHTML = d.sequence ? task3HTML(d, animation, heading) :
+      '<div class="tp-reading">' + heading +
       '<p class="tp-text">' + esc(d.task) + '</p>' +
       items + task2 + shots + media + letters + '</div>' +
       '<div class="tp-answer">' + animation + (d.letterList ? guidance : "") + (d.phrases ? "" :
@@ -929,7 +1015,8 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const page = el("#taskPage");
     window.AdventTree?.frame(page, day);
     page.hidden = false;
-    page.classList.toggle("tp-interactive-task", Boolean(d.phrases));
+    page.classList.toggle("tp-interactive-task", Boolean(d.phrases || d.sequence));
+    page.classList.toggle("tp-gift-task", Boolean(d.sequence));
     page.classList.toggle("tp-interactive-illustration", Boolean(d.phrases && d.animation));
     setTaskPanel("task");
     queueTaskFit();
@@ -966,6 +1053,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 
     // Task 2 — steps
     if (d.phrases) setupTask2(d);
+    if (d.sequence) setupTask3(d, day);
 
     // Generic answer textarea (non-task-2)
     const ta = el("#tpAns");

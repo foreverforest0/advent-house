@@ -51,16 +51,15 @@ window.ADVENT = {
     },
     {
       d: 3, wd: "чт", type: "screen", min: 10, title: "The three-minute advert",
-      task: "Watch without sound. What happens? Watch again with sound. Who is the ad for? What’s its message? Would you buy it?",
-      b1: "Put the five events in order: a girl walks into a shop / she follows a door / she meets her grandmother / they hug / the music changes. Then answer the first question in two sentences.",
-      b2: "Is it emotional manipulation? Give two arguments — then say whether that changes your answer to “Would you buy it?”",
-      out: "Три коротких ответа + одно слово, которое услышали.",
-      word: "a tearjerker",
-      note: "2 минуты, история почти без слов, культурный контекст. В паре: один смотрит без звука и пересказывает, второй — со звуком.",
-      prompt: "Who is it for? What’s the message? Would you buy it?",
-      media: [
-        { label: "John Lewis, «The Gifting Hour» — 2:00", url: "https://www.youtube.com/watch?v=55ghIHTaRzM", note: "без слов в первой половине, идеально для «сначала без звука»" },
-        { label: "Coca-Cola, «Holidays Are Coming» — 1:01", url: "https://www.youtube.com/watch?v=Yy6fByUmPuE", note: "если нужно короче и проще" }
+      task: "Watch the advert, put the events in order, and describe the gift.",
+      videoId: "55ghIHTaRzM",
+      animation: { src: "assets/day-03.gif", alt: "" },
+      media: [{ label: "The Gifting Hour", url: "https://www.youtube.com/watch?v=55ghIHTaRzM" }],
+      sequence: [
+        "Sally rushes into the shop before it closes.",
+        "She steps through a rail of dresses and finds herself in an attic.",
+        "She goes ice-skating with her sister.",
+        "She leaves the shop with a wrapped gift."
       ]
     },
     {
