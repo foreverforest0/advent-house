@@ -1,5 +1,13 @@
 .task-page.framed {
-  --frame-edge: clamp(26px, 6vmin, 56px);
+  --paper: #f3e1e0;
+  --ink: #712a2d;
+  --ink-soft: #8d4144;
+  --red: #9b3036;
+  --green: #9b3036;
+  --green-soft: #efd0ce;
+  --print-line: #be6264;
+  --print-script: "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive;
+  --frame-edge: clamp(12px, 3.3vmin, 32px);
   --frame-x: calc(var(--frame-edge) + env(safe-area-inset-left, 0px) + 4px);
   --frame-top: calc(var(--frame-edge) + env(safe-area-inset-top, 0px));
   --frame-bottom: calc(var(--frame-edge) + env(safe-area-inset-bottom, 0px));
@@ -7,41 +15,14 @@
   background: var(--paper);
   animation: none;
 }
+.task-page.framed { box-shadow: none; }
 .task-border {
   position: absolute;
-  inset: 0;
+  inset: calc(var(--frame-top) - 6px) calc(var(--frame-right) - 7px)
+    calc(var(--frame-bottom) - 6px) calc(var(--frame-x) - 7px);
   pointer-events: none;
-  border: clamp(18px, 5vmin, 46px) solid transparent;
-  border-image: var(--task-frame-image) 12% round;
-  mix-blend-mode: multiply;
-}
-.task-frame-corner { display: none; }
-.task-page[data-frame="red-corners"] .task-border,
-.task-page[data-frame="green-loops"] .task-border { border: 0; }
-.task-page[data-frame="red-corners"] .task-frame-corner {
-  display: block;
-  position: absolute;
-  width: min(25vw, 26dvh, 180px);
-  aspect-ratio: 450 / 446;
-  background: var(--task-frame-image) var(--corner-x) var(--corner-y) / 200% auto no-repeat;
-}
-.task-frame-corner:nth-child(odd) { left: 0; --corner-x: left; }
-.task-frame-corner:nth-child(even) { right: 0; --corner-x: right; }
-.task-frame-corner:nth-child(-n+2) { top: 0; --corner-y: top; }
-.task-frame-corner:nth-child(n+3) { bottom: 0; --corner-y: bottom; }
-/* These two motifs run along adjacent sides. Keep each whole at its original proportions. */
-.task-page[data-frame="green-loops"] .task-frame-corner:is(:first-child, :last-child) {
-  display: block;
-  position: absolute;
-  width: min(100%, 79.4dvh, calc(var(--frame-edge) * 7.5));
-  aspect-ratio: 900 / 1133;
-  background: var(--task-frame-image) center / contain no-repeat;
-}
-.task-page[data-frame="green-loops"] .task-frame-corner:first-child {
-  clip-path: polygon(0 0, 68% 0, 68% 12%, 17% 12%, 17% 84%, 0 84%);
-}
-.task-page[data-frame="green-loops"] .task-frame-corner:last-child {
-  clip-path: polygon(84% 20%, 100% 20%, 100% 100%, 28% 100%, 28% 86%, 84% 86%);
+  border: 1.5px solid var(--print-line);
+  border-radius: 1.4% 1% 1.3% 1% / 1% 1.5% 1% 1.5%;
 }
 .task-page.framed :is(.back, .task-panels, .task-actions, .task-sheet) { z-index: 1; }
 .task-page.framed :is(.back, .task-panels) { z-index: 2; }
@@ -56,7 +37,28 @@
   min-height: 0;
   gap: clamp(8px, 2vw, 24px);
 }
-.framed .tp-heading { display: flex; align-items: baseline; gap: .6rem; margin-bottom: 8px; }
+.framed .tp-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .65rem;
+  row-gap: 4px;
+  padding-bottom: 5px;
+  margin-bottom: 8px;
+  border-bottom: 1.5px solid var(--print-line);
+  border-radius: 0 0 46% 2% / 0 0 4% 2%;
+}
+.framed .tp-heading::before {
+  content: "";
+  flex-basis: 100%;
+  height: clamp(22px, 5.8dvh, 52px);
+  margin-inline: max(0px, calc((100% - 460px) / 2));
+  border-radius: 1.5% 1% 1.7% 1% / 8% 4% 6% 5%;
+  background:
+    radial-gradient(ellipse at 28% 38%, var(--paper) 0 7%, transparent 8%) 0 0 / 23px 17px,
+    radial-gradient(ellipse at 78% 70%, var(--paper) 0 9%, transparent 10%) 0 0 / 23px 17px,
+    repeating-radial-gradient(ellipse at 48% 45%, #b64649 0 2px, var(--paper) 2.5px 3px, #b64649 3.5px 7px) 2px -3px / 63px 48px;
+}
 .framed .tp-num { font-size: clamp(16px, 3.6dvh, 30px); color: var(--red); }
 .framed .tp-title { font-size: clamp(23px, 5dvh, 43px); color: var(--green); margin: 0; }
 .framed :is(.tp-text, .tp-level, .tp-list li, .tp-answer textarea) {
@@ -102,7 +104,7 @@
 }
 
 .account-card, .account-card h1, .account-card input:not([type="radio"]) { font-family: var(--mono); }
-.framed .tp-title { font-weight: 700; }
+.framed .tp-title { flex: 1; min-width: 0; font: bold clamp(25px, 5dvh, 49px)/1.04 var(--print-script); }
 
 .framed :is(.tp-reading, .tp-answer) { background: var(--paper); }
 
@@ -168,3 +170,33 @@
 .gift-reaction:last-child .gift-translation { left: auto; right: 0; }
 .gift-reaction:is(:hover, :focus) .gift-translation { opacity: 1; }
 #giftDescription { display: block; width: 100%; min-height: 42px; padding: 4px 7px; font: inherit; font-size: .875rem; color: var(--ink); background: var(--paper); border: 1px solid var(--green); resize: none; }
+
+/* The shared task screen uses the rose paper and red ink of the December print. */
+.task-page.framed :is(.tp-reading, .tp-answer) { background: transparent; }
+.task-page.framed :is(.back, .tp-done, .tp-links a, .task-panels button) {
+  border: 1px solid var(--red);
+  border-radius: 5% 2% 4% 2% / 9% 5% 7% 5%;
+  box-shadow: none;
+}
+.task-page.framed :is(.back, .tp-done, .tp-links a)::after,
+.task-page.framed :is(.back, .tp-done, .tp-links a)::before { content: none; }
+.task-page.framed :is(.back, .tp-done, .tp-links a, .task-panels button):hover,
+.task-page.framed .tp-done.on { background: #81252b; color: #fff4ee; }
+.framed :is(textarea, .tp-letter-input, .tp-secret-input, .gift-sentence, .gift-reaction) {
+  border: 1px solid var(--print-line);
+  border-radius: 2% 1% 3% 1% / 5% 4% 4% 3%;
+  background: #f8ebe8;
+  color: var(--ink);
+}
+.framed .gift-sentence.is-correct { background: #e4f2e4; border-color: #174d1a; }
+.framed .gift-sentence.is-incorrect { background: #fbe4e4; border-color: #8b0000; }
+.framed .gift-reaction[aria-pressed="true"],
+.framed .gift-sentence[aria-pressed="true"]:not(.is-correct, .is-incorrect) { background: #efd0ce; border-color: var(--red); }
+.framed .gift-translation { background: var(--red); }
+.framed .gift-player { background: #efd0ce; border: 1px solid var(--print-line); }
+.framed .gift-watch h3, .tp-gift-task h3 { font-family: var(--print-script); font-size: 1.2rem; }
+.framed .match-drop:not(.match-correct, .match-incorrect) { background: #f8ebe8; }
+.framed .match-drop.hover { background: #efd0ce; }
+.framed .tp-step-btn { color: var(--red); border-color: var(--print-line); }
+.framed .tp-step-btn.on { color: var(--paper); background: var(--red); }
+.framed .fc-face { background: #f8ebe8; border-color: var(--print-line); color: var(--ink); }

@@ -2,10 +2,6 @@
   "use strict";
 
   const byId = id => document.getElementById(id);
-  const frames = [
-    "red-corners", "green-loops", "checker", "candy-stripe", "red-stars", "holly",
-    "wavy-candy", "fine-loops", "green-wave", "blue-loops", "red-corners"
-  ];
   const palette = [
     ["Holly berry", "#AD1010"], ["Pink", "#F4C5C5"], ["Gilded glow", "#D1A33C"],
     ["Pine grove", "#174D1A"], ["Light green", "#A0D6A3"]
@@ -370,10 +366,7 @@
         if (!document.hidden) void refreshClassmates();
       });
     },
-    frame(page, dayNumber) {
-      const filename = frames[(dayNumber - 1) % frames.length];
-      page.style.setProperty("--task-frame-image", 'url("assets/' + filename + '.webp")');
-      page.dataset.frame = filename;
+    frame(page) {
       page.classList.add("framed");
     },
     open(dayNumber, draw = false) {
