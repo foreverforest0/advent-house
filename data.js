@@ -53,7 +53,7 @@ window.ADVENT = {
       d: 3, wd: "чт", type: "screen", min: 10, title: "Best Christmas Ever",
       task: "Watch the short film, put the events in order, and describe the gift.",
       videoId: "9GlTylX4S7Y",
-      animation: { src: "assets/day-03.gif", alt: "" },
+      animation: { src: "assets/day-03-motion.gif", alt: "" },
       media: [{ label: "Best Christmas Ever", url: "https://www.youtube.com/watch?v=9GlTylX4S7Y&t=5s" }],
       sequence: [
         "Molly draws a character on her Christmas list.",

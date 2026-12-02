@@ -149,8 +149,6 @@
 .tp-gift-task .tp-heading { margin: 0; }
 .tp-gift-task h3 { color: var(--green); margin: 0 0 3px; font-size: 1rem; }
 .tp-gift-task p, .tp-gift-task label { margin: 0 0 4px; font-size: .875rem; }
-.gift-media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); align-items: center; gap: 8px; }
-.gift-media .tp-animation { width: 100%; max-width: 100%; max-height: min(25dvh, 180px); margin: 0; }
 .gift-player { aspect-ratio: 16 / 9; max-height: min(25dvh, 180px); width: 100%; display: grid; place-items: center; background: #e9e8dc; }
 .gift-player iframe { border: 0; width: 100%; height: 100%; display: block; }
 .gift-source { color: var(--green); font-size: .75rem; }
@@ -214,13 +212,33 @@
   padding: 5px 10px;
 }
 .tp-gift-task #giftDescription { min-height: 76px; }
-.gift-media .tp-animation { max-height: 28dvh; }
 .gift-player { max-height: none; min-width: 0; }
 .gift-source { font-size: .9rem; }
 @media (min-width: 850px) {
-  .tp-gift-task .tp-inner { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: clamp(20px, 4vw, 62px); }
+  .tp-gift-task .tp-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); column-gap: clamp(18px, 3vw, 46px); }
   .tp-gift-task .tp-heading { grid-column: 1 / -1; }
   .tp-gift-task .gift-watch { grid-column: 1; grid-row: 2 / span 2; }
   .tp-gift-task .tp-inner > section:not(.gift-watch) { grid-column: 2; }
-  .gift-media { grid-template-columns: minmax(0, 1fr) minmax(0, 4fr); }
+}
+
+.tp-gift-task .tp-inner { width: min(1280px, 100%); align-items: start; }
+.gift-watch .tp-animation {
+  width: auto;
+  max-width: min(100%, 280px);
+  max-height: clamp(85px, 20dvh, 180px);
+  object-fit: contain;
+  margin: 0 0 8px;
+}
+.gift-watch .gift-player { width: min(100%, 400px); }
+.gift-watch .gift-player iframe { min-height: 0; }
+.gift-exercise {
+  background: #f8ebe8;
+  padding: clamp(9px, 1.5dvh, 17px);
+  border: 1px solid var(--print-line);
+  border-radius: 5px;
+}
+.tp-gift-task .gift-exercise h3 { margin-bottom: 5px; }
+@media (max-width: 849px) {
+  .gift-watch .tp-animation { max-height: min(14dvh, 115px); }
+  .gift-watch .gift-player { width: min(100%, 275px); }
 }
