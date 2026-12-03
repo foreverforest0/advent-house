@@ -57,7 +57,7 @@ window.ADVENT = {
       sequence: [
         "Molly draws a character on her Christmas list.",
         "She finds her drawing alive under the Christmas tree.",
-        "Doodle tries to use a toy’s mouth as his own.",
+        "Doodle is really sad and wants to talk.",
         "Molly gives Doodle a mouth so he can speak."
       ]
     },
