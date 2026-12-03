@@ -379,7 +379,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=task-spacing">
+<link rel="stylesheet" href="task-layout.css?v=film-preview">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -895,7 +895,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const translations = ["", "слишком сентиментальный", "душещипательная история"];
     return heading +
       '<section class="gift-watch"><h3>1. Watch the short film</h3>' +
-      '<div class="gift-player"><button class="tp-done" type="button" id="giftPlay">▶ ' + esc(d.title) + '</button></div>' +
+      '<div class="gift-player"><button class="gift-preview" type="button" id="giftPlay"><img src="assets/day-03-poster.webp" alt="" width="480" height="270"><span>▶ Play film</span></button></div>' +
       '</section>' +
       '<div class="gift-illustration">' + animation + '</div>' +
       '<section class="gift-exercise"><h3>2. Put the sentences in order</h3><p>Tap the sentences in story order. Tap again to remove.</p>' +
@@ -966,32 +966,34 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     description.addEventListener("input", save);
     el("#giftPlay").addEventListener("click", async event => {
       const button = event.currentTarget;
+      const label = button.querySelector("span");
       button.disabled = true;
-      button.textContent = "Loading video…";
+      label.textContent = "Loading video…";
       try {
         const film = await account.dayThreeVideo();
         if (!button.isConnected || el("#taskPage").hidden) {
           button.disabled = false;
-          button.textContent = "Play video";
+          label.textContent = "▶ Play film";
           return;
         }
         const video = document.createElement("video");
         video.controls = true;
         video.playsInline = true;
+        video.poster = "assets/day-03-poster.webp";
         video.setAttribute("aria-label", d.title);
         video.style.cssText = "display:block;width:100%;height:100%;object-fit:contain";
         video.addEventListener("error", () => {
           URL.revokeObjectURL(video.src);
           video.replaceWith(button);
           button.disabled = false;
-          button.textContent = "Retry video";
+          label.textContent = "Retry video";
         }, { once: true });
         video.src = URL.createObjectURL(film);
         button.replaceWith(video);
         video.play().catch(() => {});
       } catch {
         button.disabled = false;
-        button.textContent = "Retry video";
+        label.textContent = "Retry video";
       }
     });
     render();
