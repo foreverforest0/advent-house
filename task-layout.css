@@ -249,3 +249,28 @@
 }
 .gift-preview:focus-visible { outline: 2px solid var(--red); outline-offset: 4px; }
 .gift-preview:disabled { cursor: wait; }
+
+.tp-meme-task .tp-inner { width: min(1120px, 100%); gap: 8px; }
+.tp-meme-task .tp-heading, .tp-meme-task .tp-text { margin-bottom: 4px; }
+.meme-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 14px; }
+.meme-card { grid-column: span 2; min-width: 0; }
+.meme-card:nth-child(-n+2) { grid-column: span 3; }
+.meme-card figure { position: relative; margin: 0 0 6px; }
+.meme-card img { display: block; width: 100%; height: clamp(72px, 17dvh, 145px); object-fit: cover; }
+.meme-card:nth-child(-n+2) img { height: clamp(95px, 24dvh, 205px); }
+.meme-card figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  background: #211618e8;
+  color: white;
+  padding: 5px 8px;
+  text-align: center;
+  font: bold clamp(12px, 1.8dvh, 18px)/1.2 system-ui;
+  overflow-wrap: anywhere;
+}
+.meme-card label { display: block; margin: 0 0 4px; }
+.meme-card textarea { display: block; width: 100%; padding: 4px 7px; font: inherit; resize: none; }
+@media (max-width: 600px) {
+  .meme-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .meme-card, .meme-card:nth-child(-n+2) { grid-column: span 1; }
+}

@@ -380,7 +380,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=film-preview">
+<link rel="stylesheet" href="task-layout.css?v=make-a-meme">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -503,7 +503,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 <script src="account.js?v=day-three-video"></script>
 <script src="student-tree.js?v=ornament-spacing"></script>
-<script src="data.js?v=doodle-sentence"></script>
+<script src="data.js?v=make-a-meme"></script>
 <script>
 (function(){
   "use strict";
@@ -1000,6 +1000,45 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     render();
   }
 
+  function memeTaskHTML(d, heading) {
+    return heading + '<p class="tp-text">' + esc(d.task) + '</p><div class="meme-grid">' +
+      d.images.map((image, i) => '<div class="meme-card"><figure>' +
+        '<img src="' + esc(image.src) + '" alt="' + esc(image.alt) + '">' +
+        '<figcaption hidden id="memeCaption' + i + '"></figcaption></figure>' +
+        '<label for="memeInput' + i + '">' + esc(image.starter) + '…</label>' +
+        '<textarea id="memeInput' + i + '" maxlength="120" rows="2" placeholder="Finish the caption"></textarea></div>').join("") +
+      '</div>';
+  }
+
+  function setupMemes(d, day) {
+    const key = "answer." + day;
+    const previous = account.read(key, "");
+    let captions = [];
+    let earlierAnswer = previous;
+    if (typeof previous === "string" && previous.startsWith("memes:")) {
+      try {
+        const saved = JSON.parse(previous.slice(6));
+        if (Array.isArray(saved.captions)) captions = saved.captions;
+        earlierAnswer = saved.earlierAnswer || "";
+      } catch {}
+    }
+    d.images.forEach((image, i) => {
+      const field = el("#memeInput" + i), caption = el("#memeCaption" + i);
+      const render = () => {
+        const ending = field.value.trim();
+        caption.textContent = ending ? image.starter + " " + ending : "";
+        caption.hidden = !ending;
+      };
+      field.value = typeof captions[i] === "string" ? captions[i] : "";
+      render();
+      field.addEventListener("input", () => {
+        render();
+        captions[i] = field.value;
+        account.save(key, "memes:" + JSON.stringify({ captions, earlierAnswer }));
+      });
+    });
+  }
+
   function openTask(day){
     const d = DOORS[day - 1];
 
@@ -1024,7 +1063,8 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 
     const heading = '<header class="tp-heading"><div class="tp-num">' + String(day).padStart(2, "0") + '</div>' +
       '<h2 class="tp-title">' + esc(d.title) + '</h2></header>';
-    el("#tpInner").innerHTML = d.sequence ? task3HTML(d, animation, heading) :
+    const memeTask = Boolean(d.images?.[0]?.starter);
+    el("#tpInner").innerHTML = memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
       '<div class="tp-reading">' + heading +
       '<p class="tp-text">' + esc(d.task) + '</p>' +
       items + task2 + shots + media + letters + '</div>' +
@@ -1038,7 +1078,8 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const page = el("#taskPage");
     window.AdventTree?.frame(page, day);
     page.hidden = false;
-    page.classList.toggle("tp-interactive-task", Boolean(d.phrases || d.sequence));
+    page.classList.toggle("tp-interactive-task", Boolean(d.phrases || d.sequence || memeTask));
+    page.classList.toggle("tp-meme-task", memeTask);
     page.classList.toggle("tp-gift-task", Boolean(d.sequence));
     page.classList.toggle("tp-interactive-illustration", Boolean(d.phrases && d.animation));
     setTaskPanel("task");
@@ -1077,6 +1118,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     // Task 2 — steps
     if (d.phrases) setupTask2(d);
     if (d.sequence) setupTask3(d, day);
+    if (memeTask) setupMemes(d, day);
 
     // Generic answer textarea (non-task-2)
     const ta = el("#tpAns");
