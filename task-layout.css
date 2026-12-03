@@ -291,3 +291,31 @@
   .meme-gif { grid-column: 2; grid-row: 1; max-height: 19dvh; }
   .meme-board { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+.meme-station { grid-template-columns: minmax(0, 1.32fr) minmax(0, 1.8fr) minmax(0, .68fr); }
+.meme-board-card { position: relative; min-width: 0; }
+.meme-board-card .meme-photo img { height: clamp(75px, 20dvh, 190px); }
+.meme-grip {
+  position: absolute; top: 4px; right: 4px;
+  border: 0; border-radius: 3px; padding: 4px 7px;
+  background: #174d1a; color: white;
+  cursor: grab; touch-action: none;
+}
+.meme-grip:active { cursor: grabbing; }
+@media (max-width: 600px) {
+  .meme-station { grid-template-columns: minmax(0, 1fr) minmax(0, .7fr); }
+  .meme-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.shape-form { display: grid; justify-items: start; gap: 12px; }
+.shape-form p { margin: 0; }
+.shape-word { width: min(100%, 690px); display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(3px, 1vw, 10px); }
+.shape-tile { display: grid; justify-items: center; gap: 4px; color: #9b3036; min-width: 0; }
+.shape-tile span { font: clamp(19px, 4.5vw, 42px)/1.15 system-ui; }
+.shape-tile input {
+  width: 100%; min-width: 0; aspect-ratio: 1; padding: 0;
+  border: 1px solid #be6264; border-radius: 4px;
+  background: #f8ebe8; color: #712a2d;
+  text-align: center; font: bold clamp(16px, 4vw, 32px)/1 var(--mono);
+}
+.shape-tile input:focus { outline: 2px solid #9b3036; }
+.shape-solved input { background: #e4f2e4; color: #174d1a; border-color: #174d1a; }

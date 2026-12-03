@@ -380,7 +380,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=full-meme-printer">
+<link rel="stylesheet" href="task-layout.css?v=snowstorm-cipher">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -503,7 +503,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 <script src="account.js?v=day-three-video"></script>
 <script src="student-tree.js?v=ornament-spacing"></script>
-<script src="data.js?v=meme-printer"></script>
+<script src="data.js?v=snowstorm-cipher"></script>
 <script>
 (function(){
   "use strict";
@@ -1018,12 +1018,13 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   function setupMemes(d, day) {
     const key = "answer." + day;
     const previous = account.read(key, "");
-    let captions = [], earlierAnswer = previous;
+    let captions = [], boardOrder = [], earlierAnswer = previous;
     if (typeof previous === "string" && previous.startsWith("memes:")) {
       try {
         const saved = JSON.parse(previous.slice(6));
         if (saved.version === 2 && Array.isArray(saved.captions)) {
           captions = saved.captions;
+          if (Array.isArray(saved.boardOrder)) boardOrder = [...new Set(saved.boardOrder.filter(i => Number.isInteger(i) && i >= 0 && i < d.images.length))];
           earlierAnswer = saved.earlierAnswer || "";
         }
       } catch {}
@@ -1059,15 +1060,52 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
       return button;
     }
 
+    function saveBoard() {
+      account.save(key, "memes:" + JSON.stringify({ version: 2, captions, boardOrder, earlierAnswer }));
+    }
+
+    function moveCard(index, target) {
+      const from = boardOrder.indexOf(index), to = boardOrder.indexOf(target);
+      if (from < 0 || to < 0 || from === to) return;
+      boardOrder.splice(from, 1);
+      boardOrder.splice(to, 0, index);
+      saveBoard();
+      renderBoard();
+      board.querySelector('[data-meme-card="' + index + '"] .meme-grip')?.focus();
+    }
+
     function renderBoard() {
       const cards = [];
-      for (let i = 0; i < d.images.length; i++) {
-        if (!captions[i]) continue;
+      boardOrder = boardOrder.filter(i => captions[i]);
+      for (let i = 0; i < d.images.length; i++) if (captions[i] && !boardOrder.includes(i)) boardOrder.push(i);
+      for (const i of boardOrder) {
         const button = photoButton(i);
         const caption = document.createElement("span");
         caption.textContent = d.images[i].starter + " " + captions[i];
         button.append(caption);
-        cards.push(button);
+        const card = document.createElement("div");
+        card.className = "meme-board-card";
+        card.dataset.memeCard = i;
+        const grip = document.createElement("button");
+        grip.type = "button";
+        grip.className = "meme-grip";
+        grip.textContent = "⠿";
+        grip.setAttribute("aria-label", "Move meme with arrow keys or drag");
+        grip.addEventListener("pointerdown", event => {
+          if (event.button === 0) grip.setPointerCapture(event.pointerId);
+        });
+        grip.addEventListener("pointerup", event => {
+          const hit = document.elementFromPoint(event.clientX, event.clientY)?.closest("[data-meme-card]");
+          if (hit && board.contains(hit)) moveCard(i, Number(hit.dataset.memeCard));
+        });
+        grip.addEventListener("keydown", event => {
+          const delta = ["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : ["ArrowRight", "ArrowDown"].includes(event.key) ? 1 : 0;
+          if (!delta) return;
+          event.preventDefault();
+          moveCard(i, boardOrder[boardOrder.indexOf(i) + delta]);
+        });
+        card.append(button, grip);
+        cards.push(card);
       }
       board.replaceChildren(...cards);
       print.disabled = nextPhoto !== undefined || d.images.every((_, i) => Boolean(captions[i]));
@@ -1098,12 +1136,65 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
         output.replaceChildren();
         nextPhoto = undefined;
       }
-      account.save(key, "memes:" + JSON.stringify({ version: 2, captions, earlierAnswer }));
+      if (!boardOrder.includes(editing)) boardOrder.push(editing);
+      saveBoard();
       dialog.close();
       renderBoard();
       (print.disabled ? board.lastElementChild : print)?.focus();
     });
     renderBoard();
+  }
+
+  function shapeTaskHTML(puzzle, heading) {
+    return heading + '<form id="shapeForm" class="shape-form">' +
+      '<p class="tp-text">' + esc(puzzle.clue) + '</p><p>Matching shapes share a letter.</p>' +
+      '<div class="shape-word">' + puzzle.pattern.map((shape, i) => {
+        const symbols = ["▲", "◆", "⬟", "●", "■", "⬢", "✦"];
+        const names = ["triangle", "diamond", "pentagon", "circle", "square", "hexagon", "star"];
+        return '<label class="shape-tile"><span aria-hidden="true">' + symbols[shape] + '</span>' +
+          '<input aria-label="Letter ' + (i + 1) + ', ' + names[shape] +
+          '" type="text" inputmode="text" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>';
+      }).join("") + '</div>' +
+      '<button class="tp-done" type="submit">Check word</button><span id="shapeResult" role="status"></span></form>';
+  }
+
+  function setupShapeTask(puzzle, day) {
+    const form = el("#shapeForm"), result = el("#shapeResult");
+    const cells = [...form.querySelectorAll("input")];
+    const key = "answer." + day;
+    const previous = account.read(key, "");
+    let earlierAnswer = previous;
+    if (typeof previous === "string" && previous.startsWith("shape:")) {
+      try {
+        const saved = JSON.parse(previous.slice(6));
+        cells.forEach((field, i) => { field.value = /^[A-Z]$/.test(saved.letters?.[i]) ? saved.letters[i] : ""; });
+        earlierAnswer = saved.earlierAnswer || "";
+      } catch {}
+    }
+    const save = () => account.save(key, "shape:" + JSON.stringify({ letters: cells.map(field => field.value), earlierAnswer }));
+    cells.forEach((field, i) => {
+      field.addEventListener("input", () => {
+        field.value = field.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 1);
+        cells.forEach((other, j) => {
+          if (puzzle.pattern[j] === puzzle.pattern[i]) other.value = field.value;
+        });
+        result.textContent = "";
+        form.classList.remove("shape-solved");
+        save();
+      });
+    });
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const empty = cells.find(field => !field.value);
+      if (empty) {
+        result.textContent = "Fill every shape.";
+        empty.focus();
+        return;
+      }
+      const solved = cells.map(field => field.value).join("") === puzzle.answer;
+      form.classList.toggle("shape-solved", solved);
+      result.textContent = solved ? "Correct! A blizzard is a severe snowstorm." : "Try another word.";
+    });
   }
 
   function openTask(day){
@@ -1131,7 +1222,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const heading = '<header class="tp-heading"><div class="tp-num">' + String(day).padStart(2, "0") + '</div>' +
       '<h2 class="tp-title">' + esc(d.title) + '</h2></header>';
     const memeTask = Boolean(d.images?.[0]?.starter);
-    el("#tpInner").innerHTML = memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
+    el("#tpInner").innerHTML = d.shapePuzzle ? shapeTaskHTML(d.shapePuzzle, heading) : memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
       '<div class="tp-reading">' + heading +
       '<p class="tp-text">' + esc(d.task) + '</p>' +
       items + task2 + shots + media + letters + '</div>' +
@@ -1145,7 +1236,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const page = el("#taskPage");
     window.AdventTree?.frame(page, day);
     page.hidden = false;
-    page.classList.toggle("tp-interactive-task", Boolean(d.phrases || d.sequence || memeTask));
+    page.classList.toggle("tp-interactive-task", Boolean(d.phrases || d.sequence || memeTask || d.shapePuzzle));
     page.classList.toggle("tp-meme-task", memeTask);
     page.classList.toggle("tp-gift-task", Boolean(d.sequence));
     page.classList.toggle("tp-interactive-illustration", Boolean(d.phrases && d.animation));
@@ -1186,6 +1277,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     if (d.phrases) setupTask2(d);
     if (d.sequence) setupTask3(d, day);
     if (memeTask) setupMemes(d, day);
+    if (d.shapePuzzle) setupShapeTask(d.shapePuzzle, day);
 
     // Generic answer textarea (non-task-2)
     const ta = el("#tpAns");

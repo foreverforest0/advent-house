@@ -73,25 +73,11 @@ window.ADVENT = {
       ]
     },
     {
-      d: 5, wd: "сб", type: "culture", min: 9, title: "Christmas, but not yours",
-      task: "Match each Christmas tradition to its country. Choose one you’d adopt and explain why.",
-      b1: "Match first. Then: “I’d steal ___ because ___.”",
-      b2: "Which tradition tells us the most about that country’s values? Explain in three sentences.",
-      out: "Соответствия + три предложения.",
-      word: "to be rooted in",
-      note: "Культурный перенос: студент сравнивает со своей страной. Хорошо тянет на дискуссию.",
-      key: "KFC — Japan · Donald Duck — Sweden · books — Iceland · brooms — Norway · dawn masses — Philippines · spider web — Ukraine",
-      prompt: "I’d steal … because …",
-      items: {
-        a: [
-          "KFC for Christmas dinner",
-          "Donald Duck on TV at 3 p.m. on 24 December",
-          "Books as presents — then everyone reads all night",
-          "Hiding every broom in the house",
-          "Nine dawn church services before Christmas",
-          "A spider-web decoration on the tree for luck"
-        ],
-        b: ["Japan", "Norway", "Philippines", "Iceland", "Ukraine", "Sweden"]
+      d: 5, wd: "сб", type: "word", min: 5, title: "Snowstorm cipher",
+      shapePuzzle: {
+        clue: "A severe snowstorm with strong winds.",
+        pattern: [0, 1, 2, 3, 3, 4, 5, 6],
+        answer: "BLIZZARD"
       }
     },
     {
