@@ -62,20 +62,14 @@ window.ADVENT = {
       ]
     },
     {
-      d: 4, wd: "пт", type: "fun", min: 7, title: "Caption this",
-      task: "Choose a photo and finish the sentence to make your own meme.",
-      b1: "Start with “When you…” or “Me at 3 a.m. …” and keep it under ten words.",
-      b2: "At least one caption has to be a pun or a cultural reference only a human would get.",
-      out: "2–3 подписи.",
-      word: "cringe",
-      note: "Мем — самый короткий письменный продукт с мгновенной обратной связью. И юмор — самая сложная часть языка.",
-      prompt: "When you …",
+      d: 4, wd: "пт", type: "fun", min: 7, title: "Print a meme",
+      animation: { src: "assets/day-04-motion.gif", alt: "" },
       images: [
-        { src: "assets/day-04-cat.webp", alt: "A cat dragging a tangled string of Christmas lights", starter: "When you said you’d help with the decorations, but" },
-        { src: "assets/day-04-dog.webp", alt: "A tiny dog with a bow beside a towering stack of presents", starter: "Me after promising I’d buy just one present and then" },
-        { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Ugly_Christmas_Sweater_%2831391410050%29.jpg/1280px-Ugly_Christmas_Sweater_%2831391410050%29.jpg", alt: "Office party in ugly Christmas sweaters", starter: "When the invitation says casual, but" },
-        { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Cat_hiding_inside_a_Christmas_tree.jpg/1280px-Cat_hiding_inside_a_Christmas_tree.jpg", alt: "A black cat hiding inside a Christmas tree", starter: "Me hiding in the Christmas tree because" },
-        { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Christmas_Eve_dinner_table_with_Christmas_food_01.jpg/1280px-Christmas_Eve_dinner_table_with_Christmas_food_01.jpg", alt: "A Christmas Eve dinner table", starter: "When everyone says they’re too full, but" }
+        { src: "assets/day-04-photo-1.webp", alt: "A selfie in a Christmas tree costume", starter: "My family said “just wear something green,” so naturally I" },
+        { src: "assets/day-04-photo-2.webp", alt: "A black cat wrapped in Christmas lights", starter: "My last two brain cells at 2 a.m.," },
+        { src: "assets/day-04-photo-3.webp", alt: "An office worker sitting on Santa’s lap", starter: "When Santa asks if I’ve been good and I say," },
+        { src: "assets/day-04-photo-4.webp", alt: "A family gathered around a burning Christmas tree", starter: "Quiet Christmas but" },
+        { src: "assets/day-04-photo-5.webp", alt: "A tired-looking mouse with a game controller", starter: "Me" }
       ]
     },
     {

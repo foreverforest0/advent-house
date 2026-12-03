@@ -380,7 +380,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=make-a-meme">
+<link rel="stylesheet" href="task-layout.css?v=meme-printer">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -503,7 +503,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 <script src="account.js?v=day-three-video"></script>
 <script src="student-tree.js?v=ornament-spacing"></script>
-<script src="data.js?v=make-a-meme"></script>
+<script src="data.js?v=meme-printer"></script>
 <script>
 (function(){
   "use strict";
@@ -1001,42 +1001,109 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   }
 
   function memeTaskHTML(d, heading) {
-    return heading + '<p class="tp-text">' + esc(d.task) + '</p><div class="meme-grid">' +
-      d.images.map((image, i) => '<div class="meme-card"><figure>' +
-        '<img src="' + esc(image.src) + '" alt="' + esc(image.alt) + '">' +
-        '<figcaption hidden id="memeCaption' + i + '"></figcaption></figure>' +
-        '<label for="memeInput' + i + '">' + esc(image.starter) + '…</label>' +
-        '<textarea id="memeInput' + i + '" maxlength="120" rows="2" placeholder="Finish the caption"></textarea></div>').join("") +
-      '</div>';
+    return heading + '<div class="meme-station"><div class="meme-printer">' +
+      '<button class="tp-done" type="button" id="memePrint">Print</button>' +
+      '<img class="meme-slot" src="assets/day-04-printer.webp" alt="">' +
+      '<div id="memeOutput" class="meme-output"></div></div>' +
+      '<div id="memeBoard" class="meme-board" aria-label="Finished memes"></div>' +
+      '<img class="meme-gif" src="' + esc(d.animation.src) + '" alt=""></div>' +
+      '<dialog id="memeDialog" class="meme-dialog" aria-labelledby="memePrompt">' +
+      '<form id="memeForm"><img id="memeDialogPhoto" alt="">' +
+      '<label id="memePrompt" for="memeEnding"></label>' +
+      '<textarea id="memeEnding" required maxlength="120" rows="2"></textarea>' +
+      '<div class="meme-dialog-actions"><button type="button" id="memeCancel">Cancel</button>' +
+      '<button class="tp-done" type="submit">Pin meme</button></div></form></dialog>';
   }
 
   function setupMemes(d, day) {
     const key = "answer." + day;
     const previous = account.read(key, "");
-    let captions = [];
-    let earlierAnswer = previous;
+    let captions = [], earlierAnswer = previous;
     if (typeof previous === "string" && previous.startsWith("memes:")) {
       try {
         const saved = JSON.parse(previous.slice(6));
-        if (Array.isArray(saved.captions)) captions = saved.captions;
-        earlierAnswer = saved.earlierAnswer || "";
+        if (saved.version === 2 && Array.isArray(saved.captions)) {
+          captions = saved.captions;
+          earlierAnswer = saved.earlierAnswer || "";
+        }
       } catch {}
     }
-    d.images.forEach((image, i) => {
-      const field = el("#memeInput" + i), caption = el("#memeCaption" + i);
-      const render = () => {
-        const ending = field.value.trim();
-        caption.textContent = ending ? image.starter + " " + ending : "";
-        caption.hidden = !ending;
-      };
-      field.value = typeof captions[i] === "string" ? captions[i] : "";
-      render();
-      field.addEventListener("input", () => {
-        render();
-        captions[i] = field.value;
-        account.save(key, "memes:" + JSON.stringify({ captions, earlierAnswer }));
-      });
+    const print = el("#memePrint"), output = el("#memeOutput"), board = el("#memeBoard");
+    const dialog = el("#memeDialog"), ending = el("#memeEnding");
+    const sound = new Audio("assets/day-04-print.mp3");
+    let nextPhoto, editing;
+
+    function edit(index) {
+      editing = index;
+      const photo = d.images[index];
+      const preview = el("#memeDialogPhoto");
+      preview.src = photo.src;
+      preview.alt = photo.alt;
+      el("#memePrompt").textContent = photo.starter + "…";
+      ending.value = captions[index] || "";
+      dialog.showModal();
+      ending.focus();
+    }
+
+    function photoButton(index) {
+      const photo = d.images[index];
+      const button = document.createElement("button");
+      const image = document.createElement("img");
+      button.type = "button";
+      button.className = "meme-photo";
+      button.setAttribute("aria-label", "Write or edit the caption: " + photo.alt);
+      image.src = photo.src;
+      image.alt = photo.alt;
+      button.append(image);
+      button.addEventListener("click", () => edit(index));
+      return button;
+    }
+
+    function renderBoard() {
+      const cards = [];
+      for (let i = 0; i < d.images.length; i++) {
+        if (!captions[i]) continue;
+        const button = photoButton(i);
+        const caption = document.createElement("span");
+        caption.textContent = d.images[i].starter + " " + captions[i];
+        button.append(caption);
+        cards.push(button);
+      }
+      board.replaceChildren(...cards);
+      print.disabled = nextPhoto !== undefined || d.images.every((_, i) => Boolean(captions[i]));
+      queueTaskFit();
+    }
+
+    print.addEventListener("click", () => {
+      const index = d.images.findIndex((_, i) => !captions[i]);
+      if (index < 0 || nextPhoto !== undefined) return;
+      nextPhoto = index;
+      print.disabled = true;
+      sound.currentTime = 0;
+      sound.play().catch(() => {});
+      const photo = photoButton(index);
+      photo.classList.add("meme-feed");
+      output.replaceChildren(photo);
     });
+    el("#memeCancel").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("keydown", event => {
+      if (event.key === "Escape") event.stopPropagation();
+    });
+    el("#memeForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const text = ending.value.trim();
+      if (!text) { ending.focus(); return; }
+      captions[editing] = text;
+      if (editing === nextPhoto) {
+        output.replaceChildren();
+        nextPhoto = undefined;
+      }
+      account.save(key, "memes:" + JSON.stringify({ version: 2, captions, earlierAnswer }));
+      dialog.close();
+      renderBoard();
+      (print.disabled ? board.lastElementChild : print)?.focus();
+    });
+    renderBoard();
   }
 
   function openTask(day){
