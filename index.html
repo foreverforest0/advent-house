@@ -380,7 +380,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=snowstorm-cipher">
+<link rel="stylesheet" href="task-layout.css?v=six-shape-guesses">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -1146,55 +1146,88 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   }
 
   function shapeTaskHTML(puzzle, heading) {
+    const symbols = ["▲", "◆", "⬟", "●", "■", "⬢", "✦"];
+    const names = ["triangle", "diamond", "pentagon", "circle", "square", "hexagon", "star"];
     return heading + '<form id="shapeForm" class="shape-form">' +
-      '<p class="tp-text">' + esc(puzzle.clue) + '</p><p>Matching shapes share a letter.</p>' +
-      '<div class="shape-word">' + puzzle.pattern.map((shape, i) => {
-        const symbols = ["▲", "◆", "⬟", "●", "■", "⬢", "✦"];
-        const names = ["triangle", "diamond", "pentagon", "circle", "square", "hexagon", "star"];
-        return '<label class="shape-tile"><span aria-hidden="true">' + symbols[shape] + '</span>' +
-          '<input aria-label="Letter ' + (i + 1) + ', ' + names[shape] +
-          '" type="text" inputmode="text" maxlength="1" autocomplete="off" autocapitalize="characters" spellcheck="false"></label>';
-      }).join("") + '</div>' +
-      '<button class="tp-done" type="submit">Check word</button><span id="shapeResult" role="status"></span></form>';
+      '<p>Matching shapes share a letter. You have six guesses.</p>' +
+      '<div class="shape-word">' + puzzle.pattern.map(shape =>
+        '<div class="shape-tile" aria-label="' + names[shape] + '"><span aria-hidden="true">' + symbols[shape] + '</span></div>'
+      ).join("") + '</div>' +
+      '<div id="shapeHistory" class="shape-history" aria-label="Guesses"></div>' +
+      '<div class="shape-entry"><input id="shapeGuess" aria-label="Type your eight-letter guess" placeholder="Type your guess" ' +
+      'type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false">' +
+      '<button class="tp-done" type="submit">Check word</button></div><span id="shapeResult" role="status"></span></form>';
+  }
+
+  function gradeShapeGuess(guess, answer) {
+    const marks = [...guess].map((letter, i) => letter === answer[i] ? "exact" : "absent");
+    const remaining = [...answer].filter((_, i) => marks[i] !== "exact");
+    return marks.map((mark, i) => {
+      if (mark === "exact") return mark;
+      const index = remaining.indexOf(guess[i]);
+      if (index < 0) return mark;
+      remaining.splice(index, 1);
+      return "misplaced";
+    });
   }
 
   function setupShapeTask(puzzle, day) {
     const form = el("#shapeForm"), result = el("#shapeResult");
-    const cells = [...form.querySelectorAll("input")];
+    const field = el("#shapeGuess"), history = el("#shapeHistory");
     const key = "answer." + day;
     const previous = account.read(key, "");
-    let earlierAnswer = previous;
+    let guesses = [], earlierAnswer = previous;
     if (typeof previous === "string" && previous.startsWith("shape:")) {
       try {
         const saved = JSON.parse(previous.slice(6));
-        cells.forEach((field, i) => { field.value = /^[A-Z]$/.test(saved.letters?.[i]) ? saved.letters[i] : ""; });
+        if (Array.isArray(saved.guesses)) guesses = saved.guesses.filter(word => /^[A-Z]{8}$/.test(word)).slice(0, 6);
+        field.value = typeof saved.draft === "string" ? saved.draft.replace(/[^A-Z]/g, "").slice(0, 8) : "";
         earlierAnswer = saved.earlierAnswer || "";
       } catch {}
     }
-    const save = () => account.save(key, "shape:" + JSON.stringify({ letters: cells.map(field => field.value), earlierAnswer }));
-    cells.forEach((field, i) => {
-      field.addEventListener("input", () => {
-        field.value = field.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 1);
-        cells.forEach((other, j) => {
-          if (puzzle.pattern[j] === puzzle.pattern[i]) other.value = field.value;
-        });
-        result.textContent = "";
-        form.classList.remove("shape-solved");
-        save();
-      });
+
+    const save = () => account.save(key, "shape:" + JSON.stringify({ guesses, draft: field.value, earlierAnswer }));
+    const labels = { exact: "correct position", misplaced: "different position", absent: "not matched" };
+    function render() {
+      history.innerHTML = Array.from({ length: 6 }, (_, row) => {
+        const guess = guesses[row] || "";
+        const marks = gradeShapeGuess(guess, puzzle.answer);
+        return '<div class="shape-word shape-guess-row"' + (guess ? "" : ' aria-hidden="true"') + '>' +
+          Array.from({ length: puzzle.answer.length }, (_, i) => {
+            const letter = guess[i] || "";
+            const mark = marks[i];
+            return '<span class="shape-letter' + (mark ? " shape-" + mark : "") + '"' +
+              (letter ? ' aria-label="' + letter + ", " + labels[mark] + '"' : "") + '>' + letter + '</span>';
+          }).join("") + '</div>';
+      }).join("");
+      const won = guesses.includes(puzzle.answer);
+      field.disabled = won || guesses.length === 6;
+      form.querySelector('button[type="submit"]').disabled = field.disabled;
+      result.textContent = won ? puzzle.clue : guesses.length === 6 ? "No guesses left." : "";
+      queueTaskFit();
+    }
+
+    field.addEventListener("input", () => {
+      field.value = field.value.toUpperCase().replace(/[^A-Z]/g, "");
+      result.textContent = "";
+      save();
     });
     form.addEventListener("submit", event => {
       event.preventDefault();
-      const empty = cells.find(field => !field.value);
-      if (empty) {
-        result.textContent = "Fill every shape.";
-        empty.focus();
+      if (field.disabled) return;
+      if (!/^[A-Z]{8}$/.test(field.value)) {
+        result.textContent = "Type eight letters.";
+        field.focus();
         return;
       }
-      const solved = cells.map(field => field.value).join("") === puzzle.answer;
-      form.classList.toggle("shape-solved", solved);
-      result.textContent = solved ? "Correct! A blizzard is a severe snowstorm." : "Try another word.";
+      guesses.push(field.value);
+      field.value = "";
+      save();
+      render();
+      if (!field.disabled) field.focus();
     });
+    render();
+    if (!field.disabled) field.focus({ preventScroll: true });
   }
 
   function openTask(day){

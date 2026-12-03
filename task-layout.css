@@ -306,16 +306,29 @@
   .meme-station { grid-template-columns: minmax(0, 1fr) minmax(0, .7fr); }
   .meme-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-.shape-form { display: grid; justify-items: start; gap: 12px; }
+.shape-form { display: grid; justify-items: start; gap: clamp(4px, 1dvh, 9px); }
 .shape-form p { margin: 0; }
-.shape-word { width: min(100%, 690px); display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(3px, 1vw, 10px); }
-.shape-tile { display: grid; justify-items: center; gap: 4px; color: #9b3036; min-width: 0; }
-.shape-tile span { font: clamp(19px, 4.5vw, 42px)/1.15 system-ui; }
-.shape-tile input {
-  width: 100%; min-width: 0; aspect-ratio: 1; padding: 0;
-  border: 1px solid #be6264; border-radius: 4px;
-  background: #f8ebe8; color: #712a2d;
-  text-align: center; font: bold clamp(16px, 4vw, 32px)/1 var(--mono);
+.shape-word { width: min(100%, 460px); display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(3px, 1vw, 8px); }
+.shape-tile { text-align: center; color: #9b3036; }
+.shape-tile span { font: clamp(16px, 3.8dvh, 30px)/1 system-ui; }
+.shape-history { display: grid; gap: 4px; width: min(100%, 460px); }
+.shape-guess-row { width: 100%; }
+.shape-letter {
+  display: grid;
+  place-items: center;
+  height: clamp(22px, 5dvh, 42px);
+  border: 1px solid #be6264;
+  border-radius: 4px;
+  background: #f8ebe8;
+  color: #712a2d;
+  font: bold clamp(14px, 3dvh, 24px)/1 var(--mono);
 }
-.shape-tile input:focus { outline: 2px solid #9b3036; }
-.shape-solved input { background: #e4f2e4; color: #174d1a; border-color: #174d1a; }
+.shape-letter.shape-exact { background: #174d1a; color: white; border-color: #174d1a; }
+.shape-letter.shape-misplaced { background: #9b3036; color: white; border-color: #9b3036; }
+.shape-entry { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.shape-entry input {
+  width: min(220px, 100%); padding: 7px;
+  border: 1px solid #be6264; border-radius: 4px; background: #f8ebe8;
+  color: #712a2d; font: inherit; text-transform: uppercase;
+}
+#shapeResult:empty { display: none; }
