@@ -79,9 +79,28 @@
     }
   }
 
+  function availableOrnamentPosition(preferred, occupied) {
+    let best = preferred;
+    let bestClearance = -1;
+    const distance = (a, b) => Math.hypot((a.x - b.x) / 13, (a.y - b.y) / 9);
+    const candidates = [preferred, ...slots.slice().sort((a, b) => distance(a, preferred) - distance(b, preferred))];
+    for (const candidate of candidates) {
+      const clearance = Math.min(...occupied.map(position => distance(position, candidate)));
+      if (clearance >= 1) return candidate;
+      if (clearance > bestClearance) {
+        best = candidate;
+        bestClearance = clearance;
+      }
+    }
+    return best;
+  }
+
   function renderClassmates() {
     for (const branch of [byId("treeBranches"), byId("homeBranches")]) {
       branch.querySelectorAll(".tree-classmate").forEach(item => item.remove());
+      const occupied = [...branch.querySelectorAll("[data-ornament-day]")].map(image => ({
+        x: parseFloat(image.style.left), y: parseFloat(image.style.top)
+      }));
       for (const classmate of classmates) {
         const { png, number, seed, position, name } = classmate;
         const image = new Image();
@@ -90,7 +109,10 @@
         image.className = "tree-ornament tree-classmate";
         image.draggable = false;
         const slot = slots[(seed % slots.length + number - 1) % slots.length];
-        place(image, position || slot);
+        const preferred = position || slot || slots[0];
+        const visiblePosition = availableOrnamentPosition(preferred, occupied);
+        occupied.push(visiblePosition);
+        place(image, visiblePosition);
         enableOrnamentName(image, branch, name);
         branch.append(image);
       }
@@ -130,6 +152,7 @@
         branch.append(image);
       }
     }
+    renderClassmates();
   }
 
   function place(image, { x, y }) {
@@ -154,6 +177,7 @@
 
     function savePosition() {
       account.save("position." + number, position);
+      renderClassmates();
     }
 
     image.addEventListener("pointerdown", event => {
