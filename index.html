@@ -1010,7 +1010,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
       '<dialog id="memeDialog" class="meme-dialog" aria-labelledby="memePrompt">' +
       '<form id="memeForm"><img id="memeDialogPhoto" alt="">' +
       '<label id="memePrompt" for="memeEnding"></label>' +
-      '<textarea id="memeEnding" required maxlength="120" rows="2"></textarea>' +
+      '<textarea id="memeEnding" maxlength="120" rows="2"></textarea>' +
       '<div class="meme-dialog-actions"><button type="button" id="memeCancel">Cancel</button>' +
       '<button class="tp-done" type="submit">Pin meme</button></div></form></dialog>';
   }
@@ -1076,13 +1076,14 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 
     function renderBoard() {
       const cards = [];
-      boardOrder = boardOrder.filter(i => captions[i]);
       for (let i = 0; i < d.images.length; i++) if (captions[i] && !boardOrder.includes(i)) boardOrder.push(i);
       for (const i of boardOrder) {
         const button = photoButton(i);
-        const caption = document.createElement("span");
-        caption.textContent = d.images[i].starter + " " + captions[i];
-        button.append(caption);
+        if (captions[i]) {
+          const caption = document.createElement("span");
+          caption.textContent = d.images[i].starter + " " + captions[i];
+          button.append(caption);
+        }
         const card = document.createElement("div");
         card.className = "meme-board-card";
         card.dataset.memeCard = i;
@@ -1108,12 +1109,12 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
         cards.push(card);
       }
       board.replaceChildren(...cards);
-      print.disabled = nextPhoto !== undefined || d.images.every((_, i) => Boolean(captions[i]));
+      print.disabled = nextPhoto !== undefined || boardOrder.length === d.images.length;
       queueTaskFit();
     }
 
     print.addEventListener("click", () => {
-      const index = d.images.findIndex((_, i) => !captions[i]);
+      const index = d.images.findIndex((_, i) => !boardOrder.includes(i));
       if (index < 0 || nextPhoto !== undefined) return;
       nextPhoto = index;
       print.disabled = true;
@@ -1130,7 +1131,6 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     el("#memeForm").addEventListener("submit", event => {
       event.preventDefault();
       const text = ending.value.trim();
-      if (!text) { ending.focus(); return; }
       captions[editing] = text;
       if (editing === nextPhoto) {
         output.replaceChildren();
