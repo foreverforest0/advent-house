@@ -380,7 +380,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=six-shape-guesses">
+<link rel="stylesheet" href="task-layout.css?v=holiday-listening">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -503,7 +503,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 <script src="account.js?v=day-three-video"></script>
 <script src="student-tree.js?v=ornament-spacing"></script>
-<script src="data.js?v=new-year-gif"></script>
+<script src="data.js?v=holiday-listening"></script>
 <script>
 (function(){
   "use strict";
@@ -1230,6 +1230,99 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     if (!field.disabled) field.focus({ preventScroll: true });
   }
 
+  function songTaskHTML(d, heading) {
+    const quiz = d.songQuiz;
+    return heading + '<div class="song-task"><form id="songTitles"><h3>1. Guess the songs</h3>' +
+      '<p>Listen to the first five seconds. Type each song title.</p>' +
+      quiz.tracks.map((track, i) => '<div class="song-track"><button type="button" class="tp-done song-play" data-source="' +
+        esc(track.src) + '">▶ Clip ' + (i + 1) + '</button><input type="text" name="title' + i +
+        '" aria-label="Song title ' + (i + 1) + '" maxlength="90" autocomplete="off"></div>').join("") +
+      '<button class="tp-done" type="submit">Check titles</button><span class="song-result" role="status"></span></form>' +
+      '<form id="songLyrics"><h3>2. Fill in the blanks</h3><p>Listen to one of the songs again. Write the missing words.</p>' +
+      '<button type="button" class="tp-done song-play" data-source="' + esc(quiz.listening) + '">▶ Listen</button>' +
+      '<div class="song-lines" id="songLines" hidden>' + quiz.lines.map(line => '<div>' + line.map(part =>
+        typeof part === "number" ? '<input type="text" name="blank' + part + '" aria-label="Missing word ' +
+          (part + 1) + '" maxlength="32" autocomplete="off">' : esc(part)).join("") + '</div>').join("") + '</div>' +
+      '<button class="tp-done" type="submit" id="songCheckWords" hidden>Check words</button><span class="song-result" role="status"></span></form></div>' +
+      '<details class="song-credits"><summary>Audio credits</summary>' + quiz.credits.map(credit =>
+        '<div>' + esc(credit[0]) + ' · <a href="' + esc(credit[1]) + '" target="_blank" rel="noopener">Source</a>' +
+        (credit[2] ? ' · <a href="' + esc(credit[2]) + '" target="_blank" rel="noopener">License</a>' : '') + '</div>').join("") + '</details>';
+  }
+
+  let taskSongAudio;
+
+  function setupSongTask(d, day) {
+    const key = "answer." + day;
+    const previous = account.read(key, "");
+    let answers = {}, earlierAnswer = previous;
+    if (typeof previous === "string" && previous.startsWith("songs:")) {
+      try {
+        const saved = JSON.parse(previous.slice(6));
+        answers = saved.answers || {};
+        earlierAnswer = saved.earlierAnswer || "";
+      } catch {}
+    }
+    const normalized = value => String(value).toLowerCase().replace(/[^a-z0-9]/g, "");
+    const rules = [
+      ["#songTitles", d.songQuiz.tracks.map(track => track.answers)],
+      ["#songLyrics", d.songQuiz.blanks.map(word => [word])]
+    ];
+    for (const [selector, expected] of rules) {
+      const form = el(selector), status = form.querySelector(".song-result");
+      const fields = [...form.querySelectorAll("input")];
+      fields.forEach(field => { field.value = typeof answers[field.name] === "string" ? answers[field.name] : ""; });
+      form.addEventListener("input", event => {
+        const field = event.target;
+        if (!fields.includes(field)) return;
+        answers[field.name] = field.value;
+        field.classList.remove("song-correct", "song-retry");
+        field.removeAttribute("aria-invalid");
+        status.textContent = "";
+        account.save(key, "songs:" + JSON.stringify({ answers, earlierAnswer }));
+      });
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        let correct = 0;
+        fields.forEach((field, i) => {
+          const answer = normalized(field.value);
+          const right = expected[i].some(option => normalized(option) === answer);
+          field.classList.toggle("song-correct", right);
+          field.classList.toggle("song-retry", Boolean(answer) && !right);
+          field.setAttribute("aria-invalid", String(Boolean(answer) && !right));
+          if (right) correct++;
+        });
+        status.textContent = correct + " / " + fields.length + " correct";
+      });
+    }
+    const audio = new Audio();
+    taskSongAudio = audio;
+    let active;
+    const clearPlayback = () => {
+      active?.setAttribute("aria-pressed", "false");
+      active = undefined;
+    };
+    audio.addEventListener("ended", clearPlayback);
+    audio.addEventListener("error", clearPlayback);
+    for (const button of document.querySelectorAll(".song-play")) {
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", () => {
+        const same = active === button;
+        audio.pause();
+        clearPlayback();
+        if (same) return;
+        active = button;
+        if (button.closest("#songLyrics")) {
+          el("#songLines").hidden = false;
+          el("#songCheckWords").hidden = false;
+          queueTaskFit();
+        }
+        button.setAttribute("aria-pressed", "true");
+        audio.src = button.dataset.source;
+        audio.play().catch(() => { if (active === button) clearPlayback(); });
+      });
+    }
+  }
+
   function openTask(day){
     const d = DOORS[day - 1];
 
@@ -1255,7 +1348,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const heading = '<header class="tp-heading"><div class="tp-num">' + String(day).padStart(2, "0") + '</div>' +
       '<h2 class="tp-title">' + esc(d.title) + '</h2></header>';
     const memeTask = Boolean(d.images?.[0]?.starter);
-    el("#tpInner").innerHTML = d.shapePuzzle ? shapeTaskHTML(d.shapePuzzle, heading) : memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
+    el("#tpInner").innerHTML = d.songQuiz ? songTaskHTML(d, heading) : d.shapePuzzle ? shapeTaskHTML(d.shapePuzzle, heading) : memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
       '<div class="tp-reading">' + heading +
       '<p class="tp-text">' + esc(d.task) + '</p>' +
       items + task2 + shots + media + letters + '</div>' +
@@ -1269,7 +1362,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const page = el("#taskPage");
     window.AdventTree?.frame(page, day);
     page.hidden = false;
-    page.classList.toggle("tp-interactive-task", Boolean(d.phrases || d.sequence || memeTask || d.shapePuzzle));
+    page.classList.toggle("tp-interactive-task", Boolean(d.phrases || d.sequence || memeTask || d.shapePuzzle || d.songQuiz));
     page.classList.toggle("tp-meme-task", memeTask);
     page.classList.toggle("tp-gift-task", Boolean(d.sequence));
     page.classList.toggle("tp-interactive-illustration", Boolean(d.phrases && d.animation));
@@ -1310,6 +1403,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     if (d.phrases) setupTask2(d);
     if (d.sequence) setupTask3(d, day);
     if (memeTask) setupMemes(d, day);
+    if (d.songQuiz) setupSongTask(d, day);
     if (d.shapePuzzle) setupShapeTask(d.shapePuzzle, day);
 
     // Generic answer textarea (non-task-2)
@@ -1333,6 +1427,8 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     });
   }
   function closeTask(){
+    taskSongAudio?.pause();
+    taskSongAudio = undefined;
     const video = el(".gift-player video");
     if (video) {
       video.pause();

@@ -103,15 +103,28 @@ window.ADVENT = {
       }
     },
     {
-      d: 7, wd: "пн", type: "music", min: 8, title: "Songs you grew up with",
-      task: "Name three songs from your childhood. Say where you used to hear each one.",
-      b1: "Three lines: “I used to hear it in …”. Past simple is enough.",
-      b2: "Then: which of the three explains your family best — and what does it say about them?",
-      out: "Три строки: песня + где звучала.",
-      word: "to grow up with",
-      note: "Музыка детства — самый быстрый вход в ностальгию. Студент приносит своё, а не учебник.",
-      prompt: "I used to hear it …",
-      items: { a: ["Song 1 — where and when you heard it", "Song 2 — where and when", "Song 3 — where and when"] }
+      d: 7, wd: "пн", type: "music", min: 8, title: "Christmas in five seconds",
+      songQuiz: {
+        tracks: [
+          { src: "assets/day-07-clip-1.mp3", answers: ["Jingle Bells", "The One Horse Open Sleigh", "One Horse Open Sleigh"] },
+          { src: "assets/day-07-clip-2.mp3", answers: ["Deck the Halls", "Deck the Hall"] },
+          { src: "assets/day-07-clip-3.mp3", answers: ["Silent Night", "Silent Night Holy Night"] }
+        ],
+        listening: "assets/day-07-listening.mp3",
+        lines: [
+          [0, " night, holy night"],
+          ["All is ", 1, ", all is ", 2],
+          ["Round yon virgin, mother and ", 3],
+          ["Holy infant so tender and ", 4],
+          ["Sleep in heavenly ", 5]
+        ],
+        blanks: ["silent", "calm", "bright", "child", "mild", "peace"],
+        credits: [
+          ["Jingle Bells · Kevin MacLeod · excerpt", "https://commons.wikimedia.org/wiki/File:Jingle_Bells_(ISRC_USUAN1100187).mp3", "https://creativecommons.org/licenses/by/3.0/"],
+          ["Deck the Halls A · Kevin MacLeod · excerpt", "https://remote.incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1100263", "https://creativecommons.org/licenses/by/4.0/"],
+          ["Silent Night · U.S. Air Force Band and Singing Sergeants · excerpts", "https://commons.wikimedia.org/wiki/File:Silent_Night_-_Singing_Sergeants_-_United_States_Air_Force_Band.mp3"]
+        ]
+      }
     },
     {
       d: 8, wd: "вт", type: "trend", min: 8, title: "Your Wrapped",
