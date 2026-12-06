@@ -92,13 +92,12 @@ window.ADVENT = {
       items: {
         a: [
           "A white Christmas or a 25 °C Christmas?",
-          "Presents at midnight on the 24th or at 8 a.m. on the 25th?",
+          "Presents at midnight on December 31 or at 8 a.m. on January 1?",
           "The same film every year or a new one each time?",
           "Host dinner for twelve or be a guest at twelve dinners?",
           "No Christmas music until December or Christmas music all year?",
           "One perfect gift or ten small ones?",
           "New Year’s Eve in a club or on the sofa?",
-          "A surprise gift you hate or exactly what you asked for?"
         ]
       }
     },
