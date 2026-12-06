@@ -82,6 +82,7 @@ window.ADVENT = {
     },
     {
       d: 6, wd: "вс", type: "talk", min: 8, title: "Would you rather",
+      animation: { src: "assets/day-06.gif", alt: "" },
       task: "Answer three questions. Give a reason and an example for each. Avoid the word “better”.",
       b1: "Answer two. Use “I’d rather … because …”.",
       b2: "Answer four. Add “It depends on whether …” to one of them.",
