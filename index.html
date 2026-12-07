@@ -380,7 +380,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=wrapped-questions">
+<link rel="stylesheet" href="task-layout.css?v=wrapped-top-three">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -1376,29 +1376,25 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   }
 
   function wrappedTaskHTML(heading) {
-    return heading + '<div class="wrapped-task">' +
-      '<form id="wrappedForm" class="wrapped-form" novalidate>' +
-      '<div class="wrapped-card wrapped-input-card" data-slide="0" data-prompt-card>' +
-      '<label>Who was your top artist?<input name="artist" maxlength="80" autocomplete="off" required></label></div>' +
-      '<div class="wrapped-card wrapped-input-card" data-slide="1" data-prompt-card hidden>' +
-      '<label>What was your top song?<input name="song" maxlength="100" autocomplete="off" required></label></div>' +
-      '<div class="wrapped-card wrapped-input-card" data-slide="2" data-prompt-card hidden>' +
-      '<p>Use your music app or make your best guess.</p><div class="wrapped-minutes">' +
-      '<label>Minutes this year<input name="minutes" type="number" inputmode="numeric" min="0" max="527040" required></label>' +
-      '<label>Minutes last year <small>(optional)</small><input name="last" type="number" inputmode="numeric" min="0" max="527040"></label></div></div>' +
-      '<div class="wrapped-card wrapped-input-card" data-slide="0" data-prompt-card hidden>' +
-      '<label><span id="wrappedArtistQuestion"></span><input name="recommendation" maxlength="240" required></label></div>' +
-      '<div class="wrapped-card wrapped-input-card" data-slide="1" data-prompt-card hidden>' +
-      '<label><span id="wrappedSongQuestion"></span><input name="memory" maxlength="240" required></label></div>' +
-      '<div class="wrapped-controls"><button type="button" class="tp-done" id="wrappedPromptBack">‹ Back</button>' +
-      '<span id="wrappedPromptCount" role="status"></span>' +
-      '<button class="tp-done" id="wrappedPromptNext">Next ›</button></div></form>' +
-      '<section id="wrappedStory" hidden aria-label="Your Wrapped story">' +
-      '<article id="wrappedCard" class="wrapped-card" aria-live="polite"></article>' +
-      '<div class="wrapped-controls"><button type="button" class="tp-done" id="wrappedEdit">Edit stats</button>' +
-      '<button type="button" class="tp-done" id="wrappedBack">‹ Back</button>' +
-      '<span id="wrappedCount"></span><button type="button" class="tp-done" id="wrappedNext">Next ›</button></div>' +
-      '<label id="wrappedWriting" hidden>Give your music year a headline.<input id="wrappedHeadline" maxlength="160" placeholder="My year in music…"></label>' +
+    const rankings = [["artist", "Your top 3 artists", "Artist"], ["song", "Your top 3 songs", "Song"]];
+    return heading + '<div class="wrapped-task"><form id="wrappedForm" class="wrapped-form" novalidate>' +
+      rankings.map(([name, title, label], index) =>
+        '<section class="wrapped-card" data-slide="' + index + '" data-wrapped-card' + (index ? ' hidden' : '') + '>' +
+        '<h3>' + title + '</h3>' + [1, 2, 3].map(rank =>
+          '<label class="wrapped-rank"><span aria-hidden="true">0' + rank + '</span><input name="' + name + rank +
+          '" aria-label="' + label + ' ' + rank + '" maxlength="80" autocomplete="off" required></label>'
+        ).join("") + '</section>').join("") +
+      '<section class="wrapped-card" data-slide="2" data-wrapped-card hidden>' +
+      '<label for="wrappedKeep">If you could keep only one song for a year, which one would it be?</label>' +
+      '<input id="wrappedKeep" name="keepSong" maxlength="160" required></section>' +
+      '<section class="wrapped-card" data-slide="3" data-wrapped-card hidden>' +
+      '<label id="wrappedPlaceQuestion" for="wrappedPlace"></label><input id="wrappedPlace" name="songPlace" maxlength="160" required></section>' +
+      '<div class="wrapped-controls"><button type="button" class="tp-done" id="wrappedBack">‹ Back</button>' +
+      '<span id="wrappedCount" role="status"></span>' +
+      '<button class="tp-done" id="wrappedNext">Next ›</button></div></form>' +
+      '<section id="wrappedStory" hidden aria-label="Your Wrapped summary">' +
+      '<article id="wrappedCard" class="wrapped-card wrapped-summary" aria-live="polite"></article>' +
+      '<div class="wrapped-controls"><button type="button" class="tp-done" id="wrappedEdit">Edit answers</button></div>' +
       '</section></div>';
   }
 
@@ -1407,117 +1403,76 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const prefix = "wrapped:";
     const raw = account.read(key, "");
     let saved = {};
-    let previousAnswer = typeof raw === "string" ? raw : "";
-    if (previousAnswer.startsWith(prefix)) {
-      try {
-        saved = JSON.parse(previousAnswer.slice(prefix.length)) || {};
-        previousAnswer = saved.previousAnswer || "";
-      } catch {}
-    }
+    if (typeof raw === "string" && raw.startsWith(prefix)) {
+      try { saved = JSON.parse(raw.slice(prefix.length)) || {}; } catch {}
+    } else if (raw) saved.previousAnswer = raw;
+
     const form = el("#wrappedForm");
     const story = el("#wrappedStory");
-    const card = el("#wrappedCard");
+    const summary = el("#wrappedCard");
     const back = el("#wrappedBack");
     const next = el("#wrappedNext");
-    const writing = el("#wrappedWriting");
-    const headline = el("#wrappedHeadline");
+    const placeQuestion = el("#wrappedPlaceQuestion");
+    const cards = [...form.querySelectorAll("[data-wrapped-card]")];
     const fields = [...form.querySelectorAll("input")];
-    const prompts = [...form.querySelectorAll("[data-prompt-card]")];
-    const promptBack = el("#wrappedPromptBack");
-    const promptNext = el("#wrappedPromptNext");
-    let promptIndex = 0;
-    for (const field of fields) field.value = saved[field.name] ?? "";
-    headline.value = saved.headline ?? previousAnswer;
-    const save = () => {
-      const values = Object.fromEntries(fields.map(field => [field.name, field.value]));
-      account.save(key, prefix + JSON.stringify({ ...values, headline: headline.value, previousAnswer }));
-    };
-
-    let cards = [];
+    const firstSong = form.elements.namedItem("song1");
+    const values = () => Object.fromEntries(fields.map(field => [field.name, field.value.trim()]));
+    for (const field of fields) {
+      field.value = saved[field.name] ?? (field.name === "artist1" ? saved.artist : field.name === "song1" ? saved.song : "") ?? "";
+    }
+    const save = () => account.save(key, prefix + JSON.stringify({ ...saved, ...values() }));
     let index = 0;
     let animation;
-    const animate = element => {
+    const reveal = card => {
       animation?.cancel();
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        animation = element.animate([{ opacity: .3, transform: "translateY(12px) scale(.98)" },
+        animation = card.animate([{ opacity: .25, transform: "translateY(12px) scale(.98)" },
           { opacity: 1, transform: "translateY(0) scale(1)" }], { duration: 280, easing: "ease-out" });
       }
-    };
-    const showPrompt = (focus = false) => {
-      const artist = form.elements.namedItem("artist").value.trim();
-      const song = form.elements.namedItem("song").value.trim();
-      el("#wrappedArtistQuestion").textContent = "Which song by " + artist + " would you recommend to a friend, and why?";
-      el("#wrappedSongQuestion").textContent = "What moment from this year does “" + song + "” remind you of?";
-      prompts.forEach((prompt, i) => { prompt.hidden = i !== promptIndex; });
-      promptBack.disabled = promptIndex === 0;
-      promptNext.textContent = promptIndex === prompts.length - 1 ? "Reveal my Wrapped" : "Next ›";
-      el("#wrappedPromptCount").textContent = (promptIndex + 1) + " / " + prompts.length;
-      animate(prompts[promptIndex]);
-      if (focus) prompts[promptIndex].querySelector("input").focus({ preventScroll: true });
       queueTaskFit();
     };
-    const display = () => {
-      const [label, value, detail] = cards[index];
-      card.dataset.slide = String(index);
-      card.innerHTML = '<p>' + esc(label) + '</p><strong>' + esc(value) + '</strong>' +
-        (detail ? '<p>' + esc(detail) + '</p>' : '');
-      animate(card);
-      el("#wrappedCount").textContent = (index + 1) + " / " + cards.length;
+    const show = (focus = false) => {
+      placeQuestion.textContent = "What place do you associate with “" + firstSong.value.trim() + "”, your top song?";
+      cards.forEach((card, i) => { card.hidden = i !== index; });
       back.disabled = index === 0;
-      next.disabled = index === cards.length - 1;
-      writing.hidden = !next.disabled;
-      queueTaskFit();
+      next.textContent = index === cards.length - 1 ? "See my Wrapped" : "Next ›";
+      el("#wrappedCount").textContent = (index + 1) + " / " + cards.length;
+      reveal(cards[index]);
+      if (focus) cards[index].querySelector("input").focus({ preventScroll: true });
     };
-
-    showPrompt();
-    promptBack.addEventListener("click", () => {
-      if (promptIndex > 0) { promptIndex--; showPrompt(true); }
-    });
     form.addEventListener("input", event => {
       event.target.setCustomValidity("");
       save();
     });
-    headline.addEventListener("input", save);
+    back.addEventListener("click", () => { if (index > 0) { index--; show(true); } });
     form.addEventListener("submit", event => {
       event.preventDefault();
-      for (const field of prompts[promptIndex].querySelectorAll("input")) {
-        field.setCustomValidity(field.required && !field.value.trim() ? "Please enter an answer." : "");
+      for (const field of cards[index].querySelectorAll("input")) {
+        field.setCustomValidity(field.value.trim() ? "" : "Please enter an answer.");
         if (!field.reportValidity()) return;
       }
-      if (promptIndex < prompts.length - 1) {
-        promptIndex++;
-        showPrompt(true);
-        return;
-      }
-      const values = Object.fromEntries(fields.map(field => [field.name, field.value.trim()]));
-      const minutes = Number(values.minutes);
-      const format = number => number.toLocaleString("en-US");
-      const difference = minutes - Number(values.last);
-      const comparison = values.last === "" ? "" : difference === 0
-        ? "You listened for the same number of minutes as last year."
-        : "You listened for " + format(Math.abs(difference)) + (difference === 1 || difference === -1 ? " minute " : " minutes ") +
-          (difference > 0 ? "more" : "less") + " than last year.";
-      cards = [
-        ["Your top artist", values.artist, ""],
-        ["Your top song", values.song, ""],
-        ["Time spent listening", format(minutes) + " minutes", comparison],
-        ["Soundtrack of your year", values.song, "Turn one of your stats into a headline in English."]
-      ];
-      index = 0;
+      if (index < cards.length - 1) { index++; show(true); return; }
+
+      const answers = values();
+      const rankList = (label, name) => '<section><h4>' + label + '</h4><ol>' +
+        [1, 2, 3].map(rank => '<li>' + esc(answers[name + rank]) + '</li>').join("") + '</ol></section>';
+      summary.innerHTML = '<h3>Your Wrapped</h3><div class="wrapped-toplists">' +
+        rankList("Top artists", "artist") + rankList("Top songs", "song") + '</div>' +
+        '<dl><div><dt>One song for a year</dt><dd>' + esc(answers.keepSong) + '</dd></div>' +
+        '<div><dt>A place you associate with “' + esc(answers.song1) + '”</dt><dd>' + esc(answers.songPlace) + '</dd></div></dl>';
       form.hidden = true;
       story.hidden = false;
       save();
-      display();
-      next.focus({ preventScroll: true });
+      reveal(summary);
+      el("#wrappedEdit").focus({ preventScroll: true });
     });
-    back.addEventListener("click", () => { if (index > 0) { index--; display(); } });
-    next.addEventListener("click", () => { if (index + 1 < cards.length) { index++; display(); } });
     el("#wrappedEdit").addEventListener("click", () => {
       story.hidden = true;
       form.hidden = false;
-      promptIndex = 0;
-      showPrompt(true);
+      index = 0;
+      show(true);
     });
+    show();
   }
 
   function openTask(day){
