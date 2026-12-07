@@ -380,7 +380,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=wrapped-story">
+<link rel="stylesheet" href="task-layout.css?v=wrapped-questions">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -1377,14 +1377,22 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 
   function wrappedTaskHTML(heading) {
     return heading + '<div class="wrapped-task">' +
-      '<form id="wrappedForm" class="wrapped-form">' +
-      '<p>Use your Wrapped, any music app, or make your best guess.</p>' +
-      '<label>Top artist<input name="artist" maxlength="80" autocomplete="off" required></label>' +
-      '<label>Top song<input name="song" maxlength="100" autocomplete="off" required></label>' +
-      '<div class="wrapped-minutes">' +
+      '<form id="wrappedForm" class="wrapped-form" novalidate>' +
+      '<div class="wrapped-card wrapped-input-card" data-slide="0" data-prompt-card>' +
+      '<label>Who was your top artist?<input name="artist" maxlength="80" autocomplete="off" required></label></div>' +
+      '<div class="wrapped-card wrapped-input-card" data-slide="1" data-prompt-card hidden>' +
+      '<label>What was your top song?<input name="song" maxlength="100" autocomplete="off" required></label></div>' +
+      '<div class="wrapped-card wrapped-input-card" data-slide="2" data-prompt-card hidden>' +
+      '<p>Use your music app or make your best guess.</p><div class="wrapped-minutes">' +
       '<label>Minutes this year<input name="minutes" type="number" inputmode="numeric" min="0" max="527040" required></label>' +
-      '<label>Minutes last year <small>(optional)</small><input name="last" type="number" inputmode="numeric" min="0" max="527040"></label></div>' +
-      '<button class="tp-done">Reveal my Wrapped</button></form>' +
+      '<label>Minutes last year <small>(optional)</small><input name="last" type="number" inputmode="numeric" min="0" max="527040"></label></div></div>' +
+      '<div class="wrapped-card wrapped-input-card" data-slide="0" data-prompt-card hidden>' +
+      '<label><span id="wrappedArtistQuestion"></span><input name="recommendation" maxlength="240" required></label></div>' +
+      '<div class="wrapped-card wrapped-input-card" data-slide="1" data-prompt-card hidden>' +
+      '<label><span id="wrappedSongQuestion"></span><input name="memory" maxlength="240" required></label></div>' +
+      '<div class="wrapped-controls"><button type="button" class="tp-done" id="wrappedPromptBack">‹ Back</button>' +
+      '<span id="wrappedPromptCount" role="status"></span>' +
+      '<button class="tp-done" id="wrappedPromptNext">Next ›</button></div></form>' +
       '<section id="wrappedStory" hidden aria-label="Your Wrapped story">' +
       '<article id="wrappedCard" class="wrapped-card" aria-live="polite"></article>' +
       '<div class="wrapped-controls"><button type="button" class="tp-done" id="wrappedEdit">Edit stats</button>' +
@@ -1414,6 +1422,10 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const writing = el("#wrappedWriting");
     const headline = el("#wrappedHeadline");
     const fields = [...form.querySelectorAll("input")];
+    const prompts = [...form.querySelectorAll("[data-prompt-card]")];
+    const promptBack = el("#wrappedPromptBack");
+    const promptNext = el("#wrappedPromptNext");
+    let promptIndex = 0;
     for (const field of fields) field.value = saved[field.name] ?? "";
     headline.value = saved.headline ?? previousAnswer;
     const save = () => {
@@ -1424,16 +1436,32 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     let cards = [];
     let index = 0;
     let animation;
+    const animate = element => {
+      animation?.cancel();
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        animation = element.animate([{ opacity: .3, transform: "translateY(12px) scale(.98)" },
+          { opacity: 1, transform: "translateY(0) scale(1)" }], { duration: 280, easing: "ease-out" });
+      }
+    };
+    const showPrompt = (focus = false) => {
+      const artist = form.elements.namedItem("artist").value.trim();
+      const song = form.elements.namedItem("song").value.trim();
+      el("#wrappedArtistQuestion").textContent = "Which song by " + artist + " would you recommend to a friend, and why?";
+      el("#wrappedSongQuestion").textContent = "What moment from this year does “" + song + "” remind you of?";
+      prompts.forEach((prompt, i) => { prompt.hidden = i !== promptIndex; });
+      promptBack.disabled = promptIndex === 0;
+      promptNext.textContent = promptIndex === prompts.length - 1 ? "Reveal my Wrapped" : "Next ›";
+      el("#wrappedPromptCount").textContent = (promptIndex + 1) + " / " + prompts.length;
+      animate(prompts[promptIndex]);
+      if (focus) prompts[promptIndex].querySelector("input").focus({ preventScroll: true });
+      queueTaskFit();
+    };
     const display = () => {
       const [label, value, detail] = cards[index];
       card.dataset.slide = String(index);
       card.innerHTML = '<p>' + esc(label) + '</p><strong>' + esc(value) + '</strong>' +
         (detail ? '<p>' + esc(detail) + '</p>' : '');
-      animation?.cancel();
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        animation = card.animate([{ opacity: .3, transform: "translateY(12px) scale(.98)" },
-          { opacity: 1, transform: "translateY(0) scale(1)" }], { duration: 280, easing: "ease-out" });
-      }
+      animate(card);
       el("#wrappedCount").textContent = (index + 1) + " / " + cards.length;
       back.disabled = index === 0;
       next.disabled = index === cards.length - 1;
@@ -1441,15 +1469,27 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
       queueTaskFit();
     };
 
-    form.addEventListener("input", save);
+    showPrompt();
+    promptBack.addEventListener("click", () => {
+      if (promptIndex > 0) { promptIndex--; showPrompt(true); }
+    });
+    form.addEventListener("input", event => {
+      event.target.setCustomValidity("");
+      save();
+    });
     headline.addEventListener("input", save);
     form.addEventListener("submit", event => {
       event.preventDefault();
-      const values = Object.fromEntries(fields.map(field => [field.name, field.value.trim()]));
-      if (!values.artist || !values.song) {
-        form.elements.namedItem(!values.artist ? "artist" : "song").focus();
+      for (const field of prompts[promptIndex].querySelectorAll("input")) {
+        field.setCustomValidity(field.required && !field.value.trim() ? "Please enter an answer." : "");
+        if (!field.reportValidity()) return;
+      }
+      if (promptIndex < prompts.length - 1) {
+        promptIndex++;
+        showPrompt(true);
         return;
       }
+      const values = Object.fromEntries(fields.map(field => [field.name, field.value.trim()]));
       const minutes = Number(values.minutes);
       const format = number => number.toLocaleString("en-US");
       const difference = minutes - Number(values.last);
@@ -1475,8 +1515,8 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     el("#wrappedEdit").addEventListener("click", () => {
       story.hidden = true;
       form.hidden = false;
-      fields[0].focus({ preventScroll: true });
-      queueTaskFit();
+      promptIndex = 0;
+      showPrompt(true);
     });
   }
 
