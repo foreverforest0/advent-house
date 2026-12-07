@@ -380,7 +380,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=song-choice">
+<link rel="stylesheet" href="task-layout.css?v=song-pages">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -1232,7 +1232,21 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 
   function songTaskHTML(d, heading) {
     const tracks = d.songQuiz.tracks;
-    return heading + '<div class="song-task"><div class="song-exercises"><form id="songTitles"><h3>1. Guess the songs</h3>' +
+    const lyricPages = [];
+    d.songQuiz.lyrics.forEach(([line, answer], i) => {
+      if (!line) return;
+      const [before, after] = line.split("___");
+      const row = answer ? '<div><label>' + esc(before) + '<input type="text" name="jingleLyric' + i +
+        '" aria-label="' + esc(line) + '" maxlength="32" autocomplete="off">' + esc(after) + '</label></div>'
+        : '<div>' + esc(line) + '</div>';
+      const page = lyricPages[lyricPages.length - 1];
+      if (!page || page.length === 4) lyricPages.push([row]);
+      else page.push(row);
+    });
+    return heading + '<div class="song-task"><div class="song-exercises"><nav class="song-nav" aria-label="Song activities">' +
+      '<button class="tp-done" type="button" id="songGuessStep" aria-pressed="true">1. Guess the songs</button>' +
+      '<button class="tp-done" type="button" id="songLyricsStep" aria-pressed="false" disabled>2. Jingle Bells</button></nav>' +
+      '<form id="songTitles"><h3>1. Guess the songs</h3>' +
       '<p>Listen to each ten-second clip. Type the song title.</p>' +
       tracks.map((track, i) => '<div class="song-track"><button type="button" class="tp-done song-play" data-source="assets/day-07-' +
         esc(track.id) + '-clip.mp3">▶ Clip ' + (i + 1) + '</button><input type="text" name="title' + i +
@@ -1241,14 +1255,12 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
       '<section id="songListening" hidden><h3>2. Fill in the blanks</h3>' +
       '<p>Listen to Jingle Bells and fill in the missing words.</p>' +
       '<audio id="songFull" controls preload="none" src="assets/day-07-bells.mp3"></audio>' +
-      '<form id="songLyrics"><div class="song-lines">' +
-        d.songQuiz.lyrics.map(([line, answer], i) => {
-          if (!line) return '<div aria-hidden="true">&nbsp;</div>';
-          if (!answer) return '<div>' + esc(line) + '</div>';
-          const [before, after] = line.split("___");
-          return '<div><label>' + esc(before) + '<input type="text" name="jingleLyric' + i +
-            '" aria-label="' + esc(line) + '" maxlength="32" autocomplete="off">' + esc(after) + '</label></div>';
-        }).join("") + '</div><button class="tp-done" type="submit">Check words</button>' +
+      '<form id="songLyrics">' +
+        lyricPages.map((rows, i) => '<div class="song-lines"' + (i ? ' hidden' : '') + '>' + rows.join("") + '</div>').join("") +
+        '<div class="song-nav"><button class="tp-done" type="button" id="songPrevPage">‹ Previous</button>' +
+        '<span id="songPageNumber" role="status"></span>' +
+        '<button class="tp-done" type="button" id="songNextPage">Next ›</button>' +
+        '<button class="tp-done" type="submit">Check words</button></div>' +
         '<span class="song-result" role="status"></span></form></section></div>' +
       (d.animation ? '<img class="song-animation" src="' + esc(d.animation.src) + '" alt="" decoding="async">' : "") + '</div>';
   }
@@ -1272,7 +1284,35 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const save = () => account.save(key, prefix + JSON.stringify({ answers, earlierAnswer, opened }));
     const normalized = value => String(value).toLowerCase().replace(/[^a-z0-9]/g, "");
     const listening = el("#songListening");
-    listening.hidden = !opened;
+    const guessStep = el("#songGuessStep");
+    const lyricStep = el("#songLyricsStep");
+    const full = el("#songFull");
+    const showStep = lyrics => {
+      listening.hidden = !lyrics;
+      el("#songTitles").hidden = lyrics;
+      guessStep.setAttribute("aria-pressed", String(!lyrics));
+      lyricStep.setAttribute("aria-pressed", String(lyrics));
+      if (!lyrics) full.pause();
+      queueTaskFit();
+    };
+    lyricStep.disabled = !opened;
+    guessStep.addEventListener("click", () => showStep(false));
+    lyricStep.addEventListener("click", () => showStep(true));
+    showStep(opened);
+    const pages = Array.from(el("#songLyrics").querySelectorAll(".song-lines"));
+    const prevPage = el("#songPrevPage");
+    const nextPage = el("#songNextPage");
+    let page = 0;
+    const showPage = () => {
+      pages.forEach((section, i) => { section.hidden = i !== page; });
+      prevPage.disabled = page === 0;
+      nextPage.disabled = page === pages.length - 1;
+      el("#songPageNumber").textContent = (page + 1) + " / " + pages.length;
+      queueTaskFit();
+    };
+    prevPage.addEventListener("click", () => { page--; showPage(); });
+    nextPage.addEventListener("click", () => { page++; showPage(); });
+    showPage();
     const rules = [
       ["#songTitles", tracks.map(track => track.answers)],
       ["#songLyrics", d.songQuiz.lyrics.filter(([, word]) => word).map(([, word]) => [word])]
@@ -1303,7 +1343,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
         });
         status.textContent = correct + " / " + fields.length + " correct";
         if (selector === "#songTitles" && fields.every(field => field.value.trim())) {
-          listening.hidden = false;
+          lyricStep.disabled = false;
           opened = true;
           save();
           queueTaskFit();
@@ -1312,7 +1352,6 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     }
     const clip = new Audio();
     taskSongClip = clip;
-    const full = el("#songFull");
     let active;
     const reset = () => {
       active?.setAttribute("aria-pressed", "false");
