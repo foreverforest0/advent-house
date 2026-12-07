@@ -107,19 +107,52 @@ window.ADVENT = {
       animation: { src: "assets/day-07-art.webp", alt: "" },
       songQuiz: {
         tracks: [
-          { video: "oJJecvhx0bQ", start: 5, answers: ["Jingle Bells", "The One Horse Open Sleigh", "One Horse Open Sleigh"] },
-          { video: "yXQViqx6GMY", start: 12, answers: ["All I Want for Christmas Is You", "All I Want for Christmas"] },
-          { video: "PyAdRTcqJvA", start: 10, answers: ["Let It Snow", "Let It Snow Let It Snow Let It Snow"] }
-        ],
-        lines: [
-          ["“Oh, the ", 0, " outside is frightful”"],
-          ["“But the ", 1, " is so delightful”"],
-          ["What snack did he bring? ", 2],
-          ["“The ", 3, " are turned way down low”"],
-          ["“How I’ll hate going out in the ", 4, "”"],
-          ["What word rhymes with your previous answer? ", 5]
-        ],
-        blanks: [["weather"], ["fire"], ["corn", "popcorn"], ["lights"], ["storm"], ["warm"]]
+          {
+            id: "bells", title: "Jingle Bells", artist: "Frank Sinatra",
+            answers: ["Jingle Bells", "The One Horse Open Sleigh", "One Horse Open Sleigh"],
+            gaps: [
+              ["The bells are jingling all the ___.", "way"],
+              ["It is fun to ___ in the sleigh.", "ride"],
+              ["The sleigh is pulled by one ___.", "horse"],
+              ["They dash through the ___.", "snow"],
+              ["They go across the ___.", "fields"],
+              ["They are ___ as they go.", "laughing"],
+              ["The bells make their spirits ___.", "bright"],
+              ["They sing a sleighing song to___.", "night"]
+            ]
+          },
+          {
+            id: "christmas", title: "All I Want for Christmas Is You", artist: "Mariah Carey",
+            answers: ["All I Want for Christmas Is You", "All I Want for Christmas"],
+            gaps: [
+              ["She says she needs just one ___.", "thing"],
+              ["She does not care about the presents under the ___.", "tree"],
+              ["She wants her wish to come ___.", "true"],
+              ["She will not hang a stocking by the ___.", "fireplace"],
+              ["She says she will not even wish for ___.", "snow"],
+              ["She will not make a ___ for the North Pole.", "list"],
+              ["She wants the person to hold her ___.", "tight"],
+              ["The lights are shining brightly every___.", "where"],
+              ["She hears the sound of children’s ___.", "laughter"],
+              ["She asks Santa to bring her ___ to her.", "baby"]
+            ]
+          },
+          {
+            id: "snow", title: "Let It Snow!", artist: "Dean Martin",
+            answers: ["Let It Snow", "Let It Snow Let It Snow Let It Snow"],
+            gaps: [
+              ["The ___ outside is terrible.", "weather"],
+              ["Inside, the ___ is lovely.", "fire"],
+              ["He has brought some ___ to pop.", "corn"],
+              ["The lights are turned down ___.", "low"],
+              ["They finally kiss good ___.", "night"],
+              ["He does not want to go out in the ___.", "storm"],
+              ["If she holds him tight, he will feel ___ on the way home.", "warm"],
+              ["The fire is slowly ___.", "dying"],
+              ["All he needs is for her to ___ him.", "love"]
+            ]
+          }
+        ]
       }
     },
     {

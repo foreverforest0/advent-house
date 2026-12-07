@@ -380,7 +380,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=let-it-snow">
+<link rel="stylesheet" href="task-layout.css?v=song-choice">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -503,7 +503,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 <script src="account.js?v=day-three-video"></script>
 <script src="student-tree.js?v=ornament-spacing"></script>
-<script src="data.js?v=let-it-snow"></script>
+<script src="data.js?v=song-choice"></script>
 <script>
 (function(){
   "use strict";
@@ -1231,39 +1231,52 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   }
 
   function songTaskHTML(d, heading) {
-    const quiz = d.songQuiz;
-    const player = '<div id="songPlayer" class="song-player" hidden></div>';
+    const tracks = d.songQuiz.tracks;
     return heading + '<div class="song-task"><div class="song-exercises"><form id="songTitles"><h3>1. Guess the songs</h3>' +
       '<p>Listen to each ten-second clip. Type the song title.</p>' +
-      quiz.tracks.map((track, i) => '<div class="song-track"><button type="button" class="tp-done song-play" data-track="' +
-        i + '">▶ Clip ' + (i + 1) + '</button><input type="text" name="title' + i +
+      tracks.map((track, i) => '<div class="song-track"><button type="button" class="tp-done song-play" data-source="assets/day-07-' +
+        esc(track.id) + '-clip.mp3">▶ Clip ' + (i + 1) + '</button><input type="text" name="title' + i +
         '" aria-label="Song title ' + (i + 1) + '" maxlength="90" autocomplete="off"></div>').join("") +
       '<button class="tp-done" type="submit">Check titles</button><span class="song-result" role="status"></span></form>' +
-      player + '<form id="songLyrics"><h3>2. Fill in the blanks</h3>' +
-      '<p>Listen to the full song. Write one word in each gap.</p>' +
-      '<button type="button" class="tp-done song-play" data-track="2" data-full>▶ Listen</button>' +
-      '<div class="song-lines" id="songLines" hidden>' + quiz.lines.map(line => '<div>' + line.map(part =>
-        typeof part === "number" ? '<input type="text" name="blank' + part + '" aria-label="Missing word ' +
-          (part + 1) + '" maxlength="32" autocomplete="off">' : esc(part)).join("") + '</div>').join("") + '</div>' +
-      '<button class="tp-done" type="submit" id="songCheckWords" hidden>Check words</button><span class="song-result" role="status"></span></form></div>' +
+      '<section id="songListening" hidden><h3>2. Fill in the blanks</h3>' +
+      '<p>Choose a song. Listen from start to finish and write the words you hear.</p>' +
+      '<select id="songChoice" aria-label="Choose a song"><option value="">Choose a song</option>' +
+      tracks.map(track => '<option value="' + esc(track.id) + '">' + esc(track.title) + ' · ' + esc(track.artist) + '</option>').join("") +
+      '</select><audio id="songFull" controls preload="none" hidden></audio>' +
+      tracks.map(track => '<form id="song-' + esc(track.id) + '" hidden><ol class="song-lines">' +
+        track.gaps.map(([cue], i) => {
+          const [before, after] = cue.split("___");
+          return '<li><label>' + esc(before) + '<input type="text" name="' + esc(track.id) + i +
+            '" aria-label="Gap ' + (i + 1) + ': ' + esc(cue) + '" maxlength="32" autocomplete="off">' + esc(after) + '</label></li>';
+        }).join("") + '</ol><button class="tp-done" type="submit">Check words</button>' +
+        '<span class="song-result" role="status"></span></form>').join("") + '</section></div>' +
       (d.animation ? '<img class="song-animation" src="' + esc(d.animation.src) + '" alt="" decoding="async">' : "") + '</div>';
   }
 
+  let taskSongClip;
+
   function setupSongTask(d, day) {
     const key = "answer." + day;
+    const tracks = d.songQuiz.tracks;
+    const prefix = "snow-songs:";
     const previous = account.read(key, "");
-    let answers = {}, earlierAnswer = previous;
-    if (typeof previous === "string" && previous.startsWith("snow-songs:")) {
+    let answers = {}, earlierAnswer = previous, choice = "", opened = false;
+    if (typeof previous === "string" && previous.startsWith(prefix)) {
       try {
-        const saved = JSON.parse(previous.slice("snow-songs:".length));
+        const saved = JSON.parse(previous.slice(prefix.length));
         answers = saved.answers || {};
         earlierAnswer = saved.earlierAnswer || "";
+        choice = saved.choice || "";
+        opened = Boolean(saved.opened);
       } catch {}
     }
+    const save = () => account.save(key, prefix + JSON.stringify({ answers, earlierAnswer, choice, opened }));
     const normalized = value => String(value).toLowerCase().replace(/[^a-z0-9]/g, "");
+    const listening = el("#songListening");
+    listening.hidden = !opened;
     const rules = [
-      ["#songTitles", d.songQuiz.tracks.map(track => track.answers)],
-      ["#songLyrics", d.songQuiz.blanks]
+      ["#songTitles", tracks.map(track => track.answers)],
+      ...tracks.map(track => ["#song-" + track.id, track.gaps.map(([, word]) => [word])])
     ];
     for (const [selector, expected] of rules) {
       const form = el(selector), status = form.querySelector(".song-result");
@@ -1276,7 +1289,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
         field.classList.remove("song-correct", "song-retry");
         field.removeAttribute("aria-invalid");
         status.textContent = "";
-        account.save(key, "snow-songs:" + JSON.stringify({ answers, earlierAnswer }));
+        save();
       });
       form.addEventListener("submit", event => {
         event.preventDefault();
@@ -1290,39 +1303,54 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
           if (right) correct++;
         });
         status.textContent = correct + " / " + fields.length + " correct";
+        if (selector === "#songTitles" && fields.every(field => field.value.trim())) {
+          listening.hidden = false;
+          opened = true;
+          save();
+          queueTaskFit();
+        }
       });
     }
-    const player = el("#songPlayer");
+    const clip = new Audio();
+    taskSongClip = clip;
+    const full = el("#songFull");
+    const picker = el("#songChoice");
+    const selectTrack = () => {
+      full.pause();
+      full.removeAttribute("src");
+      full.hidden = !choice;
+      for (const track of tracks) el("#song-" + track.id).hidden = track.id !== choice;
+      if (choice) full.src = "assets/day-07-" + choice + ".mp3";
+      full.load();
+      queueTaskFit();
+    };
+    picker.value = choice;
+    choice = picker.value;
+    selectTrack();
+    picker.addEventListener("change", () => {
+      choice = picker.value;
+      selectTrack();
+      save();
+    });
+    let active;
+    const reset = () => {
+      active?.setAttribute("aria-pressed", "false");
+      active = undefined;
+    };
+    full.addEventListener("play", () => { clip.pause(); reset(); });
+    clip.addEventListener("ended", reset);
     for (const button of document.querySelectorAll(".song-play")) {
+      button.setAttribute("aria-pressed", "false");
       button.addEventListener("click", () => {
-        const track = d.songQuiz.tracks[Number(button.dataset.track)];
-        const full = button.hasAttribute("data-full");
-        const query = new URLSearchParams({ autoplay: "1", rel: "0" });
-        if (full) {
-          el("#songLines").hidden = false;
-          el("#songCheckWords").hidden = false;
-        } else {
-          query.set("start", String(track.start));
-          query.set("end", String(track.start + 10));
-        }
-        const iframe = document.createElement("iframe");
-        iframe.title = full ? "Let It Snow! – Vaughn Monroe" : button.textContent;
-        iframe.allow = "autoplay; encrypted-media; fullscreen";
-        iframe.src = "https://www.youtube-nocookie.com/embed/" + track.video + "?" + query;
-        const contents = [iframe];
-        if (full) {
-          const link = document.createElement("a");
-          link.href = "https://www.youtube.com/watch?v=" + track.video;
-          link.target = "_blank";
-          link.rel = "noopener";
-          link.textContent = "Open full recording";
-          contents.push(link);
-        }
-        player.replaceChildren(...contents);
-        button.closest("form").after(player);
-        if (full) el("#songLines").before(player);
-        player.hidden = false;
-        queueTaskFit();
+        const same = active === button;
+        full.pause();
+        clip.pause();
+        reset();
+        if (same) return;
+        active = button;
+        button.setAttribute("aria-pressed", "true");
+        clip.src = button.dataset.source;
+        clip.play().catch(() => { if (active === button) reset(); });
       });
     }
   }
@@ -1431,7 +1459,9 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     });
   }
   function closeTask(){
-    el("#songPlayer")?.replaceChildren();
+    taskSongClip?.pause();
+    taskSongClip = undefined;
+    el("#songFull")?.pause();
     const video = el(".gift-player video");
     if (video) {
       video.pause();
