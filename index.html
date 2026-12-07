@@ -503,7 +503,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 <script src="account.js?v=day-three-video"></script>
 <script src="student-tree.js?v=ornament-spacing"></script>
-<script src="data.js?v=song-choice"></script>
+<script src="data.js?v=jingle-lyrics"></script>
 <script>
 (function(){
   "use strict";
@@ -1239,17 +1239,17 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
         '" aria-label="Song title ' + (i + 1) + '" maxlength="90" autocomplete="off"></div>').join("") +
       '<button class="tp-done" type="submit">Check titles</button><span class="song-result" role="status"></span></form>' +
       '<section id="songListening" hidden><h3>2. Fill in the blanks</h3>' +
-      '<p>Choose a song. Listen from start to finish and write the words you hear.</p>' +
-      '<select id="songChoice" aria-label="Choose a song"><option value="">Choose a song</option>' +
-      tracks.map(track => '<option value="' + esc(track.id) + '">' + esc(track.title) + ' · ' + esc(track.artist) + '</option>').join("") +
-      '</select><audio id="songFull" controls preload="none" hidden></audio>' +
-      tracks.map(track => '<form id="song-' + esc(track.id) + '" hidden><ol class="song-lines">' +
-        track.gaps.map(([cue], i) => {
-          const [before, after] = cue.split("___");
-          return '<li><label>' + esc(before) + '<input type="text" name="' + esc(track.id) + i +
-            '" aria-label="Gap ' + (i + 1) + ': ' + esc(cue) + '" maxlength="32" autocomplete="off">' + esc(after) + '</label></li>';
-        }).join("") + '</ol><button class="tp-done" type="submit">Check words</button>' +
-        '<span class="song-result" role="status"></span></form>').join("") + '</section></div>' +
+      '<p>Listen to Jingle Bells and fill in the missing words.</p>' +
+      '<audio id="songFull" controls preload="none" src="assets/day-07-bells.mp3"></audio>' +
+      '<form id="songLyrics"><div class="song-lines">' +
+        d.songQuiz.lyrics.map(([line, answer], i) => {
+          if (!line) return '<div aria-hidden="true">&nbsp;</div>';
+          if (!answer) return '<div>' + esc(line) + '</div>';
+          const [before, after] = line.split("___");
+          return '<div><label>' + esc(before) + '<input type="text" name="jingleLyric' + i +
+            '" aria-label="' + esc(line) + '" maxlength="32" autocomplete="off">' + esc(after) + '</label></div>';
+        }).join("") + '</div><button class="tp-done" type="submit">Check words</button>' +
+        '<span class="song-result" role="status"></span></form></section></div>' +
       (d.animation ? '<img class="song-animation" src="' + esc(d.animation.src) + '" alt="" decoding="async">' : "") + '</div>';
   }
 
@@ -1260,23 +1260,22 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const tracks = d.songQuiz.tracks;
     const prefix = "snow-songs:";
     const previous = account.read(key, "");
-    let answers = {}, earlierAnswer = previous, choice = "", opened = false;
+    let answers = {}, earlierAnswer = previous, opened = false;
     if (typeof previous === "string" && previous.startsWith(prefix)) {
       try {
         const saved = JSON.parse(previous.slice(prefix.length));
         answers = saved.answers || {};
         earlierAnswer = saved.earlierAnswer || "";
-        choice = saved.choice || "";
         opened = Boolean(saved.opened);
       } catch {}
     }
-    const save = () => account.save(key, prefix + JSON.stringify({ answers, earlierAnswer, choice, opened }));
+    const save = () => account.save(key, prefix + JSON.stringify({ answers, earlierAnswer, opened }));
     const normalized = value => String(value).toLowerCase().replace(/[^a-z0-9]/g, "");
     const listening = el("#songListening");
     listening.hidden = !opened;
     const rules = [
       ["#songTitles", tracks.map(track => track.answers)],
-      ...tracks.map(track => ["#song-" + track.id, track.gaps.map(([, word]) => [word])])
+      ["#songLyrics", d.songQuiz.lyrics.filter(([, word]) => word).map(([, word]) => [word])]
     ];
     for (const [selector, expected] of rules) {
       const form = el(selector), status = form.querySelector(".song-result");
@@ -1314,24 +1313,6 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const clip = new Audio();
     taskSongClip = clip;
     const full = el("#songFull");
-    const picker = el("#songChoice");
-    const selectTrack = () => {
-      full.pause();
-      full.removeAttribute("src");
-      full.hidden = !choice;
-      for (const track of tracks) el("#song-" + track.id).hidden = track.id !== choice;
-      if (choice) full.src = "assets/day-07-" + choice + ".mp3";
-      full.load();
-      queueTaskFit();
-    };
-    picker.value = choice;
-    choice = picker.value;
-    selectTrack();
-    picker.addEventListener("change", () => {
-      choice = picker.value;
-      selectTrack();
-      save();
-    });
     let active;
     const reset = () => {
       active?.setAttribute("aria-pressed", "false");

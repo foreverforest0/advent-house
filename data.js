@@ -107,54 +107,29 @@ window.ADVENT = {
       animation: { src: "assets/day-07-art.webp", alt: "" },
       songQuiz: {
         tracks: [
-          {
-            id: "bells", title: "Jingle Bells", artist: "Frank Sinatra",
-            answers: ["Jingle Bells", "The One Horse Open Sleigh", "One Horse Open Sleigh"],
-            gaps: [
-              ["The bells are jingling all the ___.", "way"],
-              ["It is fun to ___ in the sleigh.", "ride"],
-              ["The sleigh is pulled by one ___.", "horse"],
-              ["They dash through the ___.", "snow"],
-              ["They go across the ___.", "fields"],
-              ["They are ___ as they go.", "laughing"],
-              ["The bells make their spirits ___.", "bright"],
-              ["They sing a sleighing song ___.", "tonight"],
-              ["At the end, listen for the word that follows the spelled-out J-I-N-G-L-E. ___.", "bells"]
-            ]
-          },
-          {
-            id: "christmas", title: "All I Want for Christmas Is You", artist: "Mariah Carey",
-            answers: ["All I Want for Christmas Is You", "All I Want for Christmas"],
-            gaps: [
-              ["She says she needs just one ___.", "thing"],
-              ["She does not care about the presents under the ___.", "tree"],
-              ["She wants her wish to come ___.", "true"],
-              ["She will not hang a stocking by the ___.", "fireplace"],
-              ["She says she will not even wish for ___.", "snow"],
-              ["She will not make a ___ for the North Pole.", "list"],
-              ["She wants the person to hold her ___.", "tight"],
-              ["The lights are shining brightly ___.", "everywhere"],
-              ["She hears the sound of children’s ___.", "laughter"],
-              ["She asks Santa to bring her ___ to her.", "baby"],
-              ["In the final refrain, the only thing she wants for Christmas is ___.", "you"]
-            ]
-          },
-          {
-            id: "snow", title: "Let It Snow!", artist: "Dean Martin",
-            answers: ["Let It Snow", "Let It Snow Let It Snow Let It Snow"],
-            gaps: [
-              ["The ___ outside is terrible.", "weather"],
-              ["Inside, the ___ is lovely.", "fire"],
-              ["He has brought some ___ to pop.", "corn"],
-              ["The lights are turned down ___.", "low"],
-              ["They finally kiss good ___.", "night"],
-              ["He does not want to go out in the ___.", "storm"],
-              ["If she holds him tight, he will feel ___ on the way home.", "warm"],
-              ["The fire is slowly ___.", "dying"],
-              ["All he needs is for her to ___ him.", "love"],
-              ["At the end, he keeps asking for more ___.", "snow"]
-            ]
-          }
+          { id: "bells", answers: ["Jingle Bells", "The One Horse Open Sleigh", "One Horse Open Sleigh"] },
+          { id: "christmas", answers: ["All I Want for Christmas Is You", "All I Want for Christmas"] },
+          { id: "snow", answers: ["Let It Snow", "Let It Snow Let It Snow Let It Snow"] }
+        ],
+        lyrics: [
+          ["Jingle bells, jingle bells, jingle all the ___.","way"],
+          ["Oh, what fun it is to ___ in a one-horse open sleigh!","ride"],
+          ["Jingle bells, jingle bells, jingle all the way!"],
+          ["Oh, what fun it is to ride in a one-horse open ___!","sleigh"],
+          [""],
+          ["Dashing through the ___","snow"],
+          ["In a one-horse open sleigh,"],
+          ["Over the ___ we go,","fields"],
+          ["Laughing all the way."],
+          ["Bells on bobtails ___,","ring"],
+          ["Making spirits ___,","bright"],
+          ["What fun it is to ride and sing"],
+          ["A sleighing song ___!","tonight"],
+          [""],
+          ["Jingle bells, jingle bells, jingle all the way!"],
+          ["Oh, what ___ it is to ride in a one-horse open sleigh!","fun"],
+          ["Jingle bells, jingle bells, jingle all the way!"],
+          ["Oh, what fun it is to ride in a one-horse open sleigh!"]
         ]
       }
     },
