@@ -380,7 +380,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=song-pages">
+<link rel="stylesheet" href="task-layout.css?v=wrapped-story">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -1375,6 +1375,111 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     }
   }
 
+  function wrappedTaskHTML(heading) {
+    return heading + '<div class="wrapped-task">' +
+      '<form id="wrappedForm" class="wrapped-form">' +
+      '<p>Use your Wrapped, any music app, or make your best guess.</p>' +
+      '<label>Top artist<input name="artist" maxlength="80" autocomplete="off" required></label>' +
+      '<label>Top song<input name="song" maxlength="100" autocomplete="off" required></label>' +
+      '<div class="wrapped-minutes">' +
+      '<label>Minutes this year<input name="minutes" type="number" inputmode="numeric" min="0" max="527040" required></label>' +
+      '<label>Minutes last year <small>(optional)</small><input name="last" type="number" inputmode="numeric" min="0" max="527040"></label></div>' +
+      '<button class="tp-done">Reveal my Wrapped</button></form>' +
+      '<section id="wrappedStory" hidden aria-label="Your Wrapped story">' +
+      '<article id="wrappedCard" class="wrapped-card" aria-live="polite"></article>' +
+      '<div class="wrapped-controls"><button type="button" class="tp-done" id="wrappedEdit">Edit stats</button>' +
+      '<button type="button" class="tp-done" id="wrappedBack">‹ Back</button>' +
+      '<span id="wrappedCount"></span><button type="button" class="tp-done" id="wrappedNext">Next ›</button></div>' +
+      '<label id="wrappedWriting" hidden>Give your music year a headline.<input id="wrappedHeadline" maxlength="160" placeholder="My year in music…"></label>' +
+      '</section></div>';
+  }
+
+  function setupWrappedTask(day) {
+    const key = "answer." + day;
+    const prefix = "wrapped:";
+    const raw = account.read(key, "");
+    let saved = {};
+    let previousAnswer = typeof raw === "string" ? raw : "";
+    if (previousAnswer.startsWith(prefix)) {
+      try {
+        saved = JSON.parse(previousAnswer.slice(prefix.length)) || {};
+        previousAnswer = saved.previousAnswer || "";
+      } catch {}
+    }
+    const form = el("#wrappedForm");
+    const story = el("#wrappedStory");
+    const card = el("#wrappedCard");
+    const back = el("#wrappedBack");
+    const next = el("#wrappedNext");
+    const writing = el("#wrappedWriting");
+    const headline = el("#wrappedHeadline");
+    const fields = [...form.querySelectorAll("input")];
+    for (const field of fields) field.value = saved[field.name] ?? "";
+    headline.value = saved.headline ?? previousAnswer;
+    const save = () => {
+      const values = Object.fromEntries(fields.map(field => [field.name, field.value]));
+      account.save(key, prefix + JSON.stringify({ ...values, headline: headline.value, previousAnswer }));
+    };
+
+    let cards = [];
+    let index = 0;
+    let animation;
+    const display = () => {
+      const [label, value, detail] = cards[index];
+      card.dataset.slide = String(index);
+      card.innerHTML = '<p>' + esc(label) + '</p><strong>' + esc(value) + '</strong>' +
+        (detail ? '<p>' + esc(detail) + '</p>' : '');
+      animation?.cancel();
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        animation = card.animate([{ opacity: .3, transform: "translateY(12px) scale(.98)" },
+          { opacity: 1, transform: "translateY(0) scale(1)" }], { duration: 280, easing: "ease-out" });
+      }
+      el("#wrappedCount").textContent = (index + 1) + " / " + cards.length;
+      back.disabled = index === 0;
+      next.disabled = index === cards.length - 1;
+      writing.hidden = !next.disabled;
+      queueTaskFit();
+    };
+
+    form.addEventListener("input", save);
+    headline.addEventListener("input", save);
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const values = Object.fromEntries(fields.map(field => [field.name, field.value.trim()]));
+      if (!values.artist || !values.song) {
+        form.elements.namedItem(!values.artist ? "artist" : "song").focus();
+        return;
+      }
+      const minutes = Number(values.minutes);
+      const format = number => number.toLocaleString("en-US");
+      const difference = minutes - Number(values.last);
+      const comparison = values.last === "" ? "" : difference === 0
+        ? "You listened for the same number of minutes as last year."
+        : "You listened for " + format(Math.abs(difference)) + (difference === 1 || difference === -1 ? " minute " : " minutes ") +
+          (difference > 0 ? "more" : "less") + " than last year.";
+      cards = [
+        ["Your top artist", values.artist, ""],
+        ["Your top song", values.song, ""],
+        ["Time spent listening", format(minutes) + " minutes", comparison],
+        ["Soundtrack of your year", values.song, "Turn one of your stats into a headline in English."]
+      ];
+      index = 0;
+      form.hidden = true;
+      story.hidden = false;
+      save();
+      display();
+      next.focus({ preventScroll: true });
+    });
+    back.addEventListener("click", () => { if (index > 0) { index--; display(); } });
+    next.addEventListener("click", () => { if (index + 1 < cards.length) { index++; display(); } });
+    el("#wrappedEdit").addEventListener("click", () => {
+      story.hidden = true;
+      form.hidden = false;
+      fields[0].focus({ preventScroll: true });
+      queueTaskFit();
+    });
+  }
+
   function openTask(day){
     const d = DOORS[day - 1];
 
@@ -1400,7 +1505,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const heading = '<header class="tp-heading"><div class="tp-num">' + String(day).padStart(2, "0") + '</div>' +
       '<h2 class="tp-title">' + esc(d.title) + '</h2></header>';
     const memeTask = Boolean(d.images?.[0]?.starter);
-    el("#tpInner").innerHTML = d.songQuiz ? songTaskHTML(d, heading) : d.shapePuzzle ? shapeTaskHTML(d.shapePuzzle, heading) : memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
+    el("#tpInner").innerHTML = day === 8 ? wrappedTaskHTML(heading) : d.songQuiz ? songTaskHTML(d, heading) : d.shapePuzzle ? shapeTaskHTML(d.shapePuzzle, heading) : memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
       '<div class="tp-reading">' + heading +
       '<p class="tp-text">' + esc(d.task) + '</p>' +
       items + task2 + shots + media + letters + '</div>' +
@@ -1414,7 +1519,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const page = el("#taskPage");
     window.AdventTree?.frame(page, day);
     page.hidden = false;
-    page.classList.toggle("tp-interactive-task", Boolean(d.phrases || d.sequence || memeTask || d.shapePuzzle || d.songQuiz));
+    page.classList.toggle("tp-interactive-task", Boolean(day === 8 || d.phrases || d.sequence || memeTask || d.shapePuzzle || d.songQuiz));
     page.classList.toggle("tp-meme-task", memeTask);
     page.classList.toggle("tp-gift-task", Boolean(d.sequence));
     page.classList.toggle("tp-interactive-illustration", Boolean(d.phrases && d.animation));
@@ -1456,6 +1561,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     if (d.sequence) setupTask3(d, day);
     if (memeTask) setupMemes(d, day);
     if (d.songQuiz) setupSongTask(d, day);
+    if (day === 8) setupWrappedTask(day);
     if (d.shapePuzzle) setupShapeTask(d.shapePuzzle, day);
 
     // Generic answer textarea (non-task-2)
