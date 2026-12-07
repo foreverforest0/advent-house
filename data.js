@@ -103,27 +103,23 @@ window.ADVENT = {
       }
     },
     {
-      d: 7, wd: "пн", type: "music", min: 8, title: "Christmas in five seconds",
+      d: 7, wd: "пн", type: "music", min: 8, title: "Christmas in ten seconds",
+      animation: { src: "assets/day-07-art.webp", alt: "" },
       songQuiz: {
         tracks: [
-          { src: "assets/day-07-clip-1.mp3", answers: ["Jingle Bells", "The One Horse Open Sleigh", "One Horse Open Sleigh"] },
-          { src: "assets/day-07-clip-2.mp3", answers: ["Deck the Halls", "Deck the Hall"] },
-          { src: "assets/day-07-clip-3.mp3", answers: ["Silent Night", "Silent Night Holy Night"] }
+          { video: "oJJecvhx0bQ", start: 5, answers: ["Jingle Bells", "The One Horse Open Sleigh", "One Horse Open Sleigh"] },
+          { video: "yXQViqx6GMY", start: 12, answers: ["All I Want for Christmas Is You", "All I Want for Christmas"] },
+          { video: "PyAdRTcqJvA", start: 10, answers: ["Let It Snow", "Let It Snow Let It Snow Let It Snow"] }
         ],
-        listening: "assets/day-07-listening.mp3",
         lines: [
-          [0, " night, holy night"],
-          ["All is ", 1, ", all is ", 2],
-          ["Round yon virgin, mother and ", 3],
-          ["Holy infant so tender and ", 4],
-          ["Sleep in heavenly ", 5]
+          ["“Oh, the ", 0, " outside is frightful”"],
+          ["“But the ", 1, " is so delightful”"],
+          ["What snack did he bring? ", 2],
+          ["“The ", 3, " are turned way down low”"],
+          ["“How I’ll hate going out in the ", 4, "”"],
+          ["What word rhymes with your previous answer? ", 5]
         ],
-        blanks: ["silent", "calm", "bright", "child", "mild", "peace"],
-        credits: [
-          ["Jingle Bells · Kevin MacLeod · excerpt", "https://commons.wikimedia.org/wiki/File:Jingle_Bells_(ISRC_USUAN1100187).mp3", "https://creativecommons.org/licenses/by/3.0/"],
-          ["Deck the Halls A · Kevin MacLeod · excerpt", "https://remote.incompetech.com/music/royalty-free/index.html?Search=Search&isrc=USUAN1100263", "https://creativecommons.org/licenses/by/4.0/"],
-          ["Silent Night · U.S. Air Force Band and Singing Sergeants · excerpts", "https://commons.wikimedia.org/wiki/File:Silent_Night_-_Singing_Sergeants_-_United_States_Air_Force_Band.mp3"]
-        ]
+        blanks: [["weather"], ["fire"], ["corn", "popcorn"], ["lights"], ["storm"], ["warm"]]
       }
     },
     {

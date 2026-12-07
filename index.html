@@ -380,7 +380,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=holiday-listening">
+<link rel="stylesheet" href="task-layout.css?v=let-it-snow">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -503,7 +503,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 <script src="account.js?v=day-three-video"></script>
 <script src="student-tree.js?v=ornament-spacing"></script>
-<script src="data.js?v=holiday-listening"></script>
+<script src="data.js?v=let-it-snow"></script>
 <script>
 (function(){
   "use strict";
@@ -1021,7 +1021,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     let captions = [], boardOrder = [], earlierAnswer = previous;
     if (typeof previous === "string" && previous.startsWith("memes:")) {
       try {
-        const saved = JSON.parse(previous.slice(6));
+        const saved = JSON.parse(previous.slice("snow-songs:".length));
         if (saved.version === 2 && Array.isArray(saved.captions)) {
           captions = saved.captions;
           if (Array.isArray(saved.boardOrder)) boardOrder = [...new Set(saved.boardOrder.filter(i => Number.isInteger(i) && i >= 0 && i < d.images.length))];
@@ -1179,7 +1179,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     let guesses = [], earlierAnswer = previous;
     if (typeof previous === "string" && previous.startsWith("shape:")) {
       try {
-        const saved = JSON.parse(previous.slice(6));
+        const saved = JSON.parse(previous.slice("snow-songs:".length));
         if (Array.isArray(saved.guesses)) guesses = saved.guesses.filter(word => /^[A-Z]{8}$/.test(word)).slice(0, 6);
         field.value = typeof saved.draft === "string" ? saved.draft.replace(/[^A-Z]/g, "").slice(0, 8) : "";
         earlierAnswer = saved.earlierAnswer || "";
@@ -1232,32 +1232,30 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 
   function songTaskHTML(d, heading) {
     const quiz = d.songQuiz;
-    return heading + '<div class="song-task"><form id="songTitles"><h3>1. Guess the songs</h3>' +
-      '<p>Listen to the first five seconds. Type each song title.</p>' +
-      quiz.tracks.map((track, i) => '<div class="song-track"><button type="button" class="tp-done song-play" data-source="' +
-        esc(track.src) + '">▶ Clip ' + (i + 1) + '</button><input type="text" name="title' + i +
+    const player = '<div id="songPlayer" class="song-player" hidden></div>';
+    return heading + '<div class="song-task"><div class="song-exercises"><form id="songTitles"><h3>1. Guess the songs</h3>' +
+      '<p>Listen to each ten-second clip. Type the song title.</p>' +
+      quiz.tracks.map((track, i) => '<div class="song-track"><button type="button" class="tp-done song-play" data-track="' +
+        i + '">▶ Clip ' + (i + 1) + '</button><input type="text" name="title' + i +
         '" aria-label="Song title ' + (i + 1) + '" maxlength="90" autocomplete="off"></div>').join("") +
       '<button class="tp-done" type="submit">Check titles</button><span class="song-result" role="status"></span></form>' +
-      '<form id="songLyrics"><h3>2. Fill in the blanks</h3><p>Listen to one of the songs again. Write the missing words.</p>' +
-      '<button type="button" class="tp-done song-play" data-source="' + esc(quiz.listening) + '">▶ Listen</button>' +
+      player + '<form id="songLyrics"><h3>2. Fill in the blanks</h3>' +
+      '<p>Listen to the full song. Write one word in each gap.</p>' +
+      '<button type="button" class="tp-done song-play" data-track="2" data-full>▶ Listen</button>' +
       '<div class="song-lines" id="songLines" hidden>' + quiz.lines.map(line => '<div>' + line.map(part =>
         typeof part === "number" ? '<input type="text" name="blank' + part + '" aria-label="Missing word ' +
           (part + 1) + '" maxlength="32" autocomplete="off">' : esc(part)).join("") + '</div>').join("") + '</div>' +
       '<button class="tp-done" type="submit" id="songCheckWords" hidden>Check words</button><span class="song-result" role="status"></span></form></div>' +
-      '<details class="song-credits"><summary>Audio credits</summary>' + quiz.credits.map(credit =>
-        '<div>' + esc(credit[0]) + ' · <a href="' + esc(credit[1]) + '" target="_blank" rel="noopener">Source</a>' +
-        (credit[2] ? ' · <a href="' + esc(credit[2]) + '" target="_blank" rel="noopener">License</a>' : '') + '</div>').join("") + '</details>';
+      (d.animation ? '<img class="song-animation" src="' + esc(d.animation.src) + '" alt="" decoding="async">' : "") + '</div>';
   }
-
-  let taskSongAudio;
 
   function setupSongTask(d, day) {
     const key = "answer." + day;
     const previous = account.read(key, "");
     let answers = {}, earlierAnswer = previous;
-    if (typeof previous === "string" && previous.startsWith("songs:")) {
+    if (typeof previous === "string" && previous.startsWith("snow-songs:")) {
       try {
-        const saved = JSON.parse(previous.slice(6));
+        const saved = JSON.parse(previous.slice("snow-songs:".length));
         answers = saved.answers || {};
         earlierAnswer = saved.earlierAnswer || "";
       } catch {}
@@ -1265,7 +1263,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const normalized = value => String(value).toLowerCase().replace(/[^a-z0-9]/g, "");
     const rules = [
       ["#songTitles", d.songQuiz.tracks.map(track => track.answers)],
-      ["#songLyrics", d.songQuiz.blanks.map(word => [word])]
+      ["#songLyrics", d.songQuiz.blanks]
     ];
     for (const [selector, expected] of rules) {
       const form = el(selector), status = form.querySelector(".song-result");
@@ -1278,7 +1276,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
         field.classList.remove("song-correct", "song-retry");
         field.removeAttribute("aria-invalid");
         status.textContent = "";
-        account.save(key, "songs:" + JSON.stringify({ answers, earlierAnswer }));
+        account.save(key, "snow-songs:" + JSON.stringify({ answers, earlierAnswer }));
       });
       form.addEventListener("submit", event => {
         event.preventDefault();
@@ -1294,31 +1292,37 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
         status.textContent = correct + " / " + fields.length + " correct";
       });
     }
-    const audio = new Audio();
-    taskSongAudio = audio;
-    let active;
-    const clearPlayback = () => {
-      active?.setAttribute("aria-pressed", "false");
-      active = undefined;
-    };
-    audio.addEventListener("ended", clearPlayback);
-    audio.addEventListener("error", clearPlayback);
+    const player = el("#songPlayer");
     for (const button of document.querySelectorAll(".song-play")) {
-      button.setAttribute("aria-pressed", "false");
       button.addEventListener("click", () => {
-        const same = active === button;
-        audio.pause();
-        clearPlayback();
-        if (same) return;
-        active = button;
-        if (button.closest("#songLyrics")) {
+        const track = d.songQuiz.tracks[Number(button.dataset.track)];
+        const full = button.hasAttribute("data-full");
+        const query = new URLSearchParams({ autoplay: "1", rel: "0" });
+        if (full) {
           el("#songLines").hidden = false;
           el("#songCheckWords").hidden = false;
-          queueTaskFit();
+        } else {
+          query.set("start", String(track.start));
+          query.set("end", String(track.start + 10));
         }
-        button.setAttribute("aria-pressed", "true");
-        audio.src = button.dataset.source;
-        audio.play().catch(() => { if (active === button) clearPlayback(); });
+        const iframe = document.createElement("iframe");
+        iframe.title = full ? "Let It Snow! – Vaughn Monroe" : button.textContent;
+        iframe.allow = "autoplay; encrypted-media; fullscreen";
+        iframe.src = "https://www.youtube-nocookie.com/embed/" + track.video + "?" + query;
+        const contents = [iframe];
+        if (full) {
+          const link = document.createElement("a");
+          link.href = "https://www.youtube.com/watch?v=" + track.video;
+          link.target = "_blank";
+          link.rel = "noopener";
+          link.textContent = "Open full recording";
+          contents.push(link);
+        }
+        player.replaceChildren(...contents);
+        button.closest("form").after(player);
+        if (full) el("#songLines").before(player);
+        player.hidden = false;
+        queueTaskFit();
       });
     }
   }
@@ -1427,8 +1431,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     });
   }
   function closeTask(){
-    taskSongAudio?.pause();
-    taskSongAudio = undefined;
+    el("#songPlayer")?.replaceChildren();
     const video = el(".gift-player video");
     if (video) {
       video.pause();
