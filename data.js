@@ -118,7 +118,8 @@ window.ADVENT = {
               ["They go across the ___.", "fields"],
               ["They are ___ as they go.", "laughing"],
               ["The bells make their spirits ___.", "bright"],
-              ["They sing a sleighing song to___.", "night"]
+              ["They sing a sleighing song ___.", "tonight"],
+              ["At the end, listen for the word that follows the spelled-out J-I-N-G-L-E. ___.", "bells"]
             ]
           },
           {
@@ -132,9 +133,10 @@ window.ADVENT = {
               ["She says she will not even wish for ___.", "snow"],
               ["She will not make a ___ for the North Pole.", "list"],
               ["She wants the person to hold her ___.", "tight"],
-              ["The lights are shining brightly every___.", "where"],
+              ["The lights are shining brightly ___.", "everywhere"],
               ["She hears the sound of children’s ___.", "laughter"],
-              ["She asks Santa to bring her ___ to her.", "baby"]
+              ["She asks Santa to bring her ___ to her.", "baby"],
+              ["In the final refrain, the only thing she wants for Christmas is ___.", "you"]
             ]
           },
           {
@@ -149,7 +151,8 @@ window.ADVENT = {
               ["He does not want to go out in the ___.", "storm"],
               ["If she holds him tight, he will feel ___ on the way home.", "warm"],
               ["The fire is slowly ___.", "dying"],
-              ["All he needs is for her to ___ him.", "love"]
+              ["All he needs is for her to ___ him.", "love"],
+              ["At the end, he keeps asking for more ___.", "snow"]
             ]
           }
         ]
