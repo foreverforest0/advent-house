@@ -436,3 +436,14 @@
   .holiday-pairs button { min-height: 25px; padding-block: 1px; }
   .holiday-game .tp-done { min-height: 26px; padding: 2px 6px; }
 }
+
+.holiday-vocab-0 { width: 1.7em; height: .55em; position: relative; border-top: 2px solid #284634; border-radius: 50%; }
+.holiday-vocab-0::after { content: ""; position: absolute; width: .22em; height: .32em; border-radius: 45%; top: .08em; left: .15em; background: #d93041; box-shadow: .35em .12em #ae7404, .7em .13em #157155, 1.05em .03em #353cbd; }
+.holiday-vocab-3 { width: 1.5em; height: .4em; border-radius: 35% 55% 40% 40%; transform: rotate(-13deg); background: repeating-linear-gradient(105deg, #6e6c8c 0 7%, #e8e7f6 8% 12%, #9896ba 13% 17%); box-shadow: 0 0 .11em #676180; }
+.holiday-vocab-4 { width: .69em; height: .69em; border: .18em dotted #28604c; border-radius: 50%; box-sizing: border-box; position: relative; }
+.holiday-vocab-4::before { content: ""; position: absolute; width: 2px; height: .22em; background: #973b3c; left: calc(50% - 1px); top: -.35em; }
+.holiday-vocab-6 { width: .62em; height: .62em; border-radius: 50%; position: relative; background: radial-gradient(circle at 30% 22%, #fcad99, #ae243d 62%); }
+.holiday-vocab-6::before { content: ""; position: absolute; width: .22em; height: .15em; background: #a77225; left: 34%; top: -.1em; }
+.holiday-vocab-9 { width: .85em; height: .65em; position: relative; background: radial-gradient(ellipse at 29% 42%, #357453 0 23%, transparent 25%), radial-gradient(ellipse at 73% 40%, #28604c 0 23%, transparent 25%); }
+.holiday-vocab-9::before { content: ""; position: absolute; width: .32em; height: .13em; border-radius: 50%; transform: rotate(65deg); left: .23em; top: .07em; background: #36775b; }
+.holiday-vocab-9::after { content: ""; position: absolute; width: .14em; height: .14em; border-radius: 50%; background: #fffaf0; border: 1px solid #a68f72; bottom: .1em; left: .3em; box-shadow: .15em .03em #fffaf0; }

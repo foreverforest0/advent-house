@@ -380,7 +380,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=holiday-room">
+<link rel="stylesheet" href="task-layout.css?v=holiday-vocabulary">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -1496,6 +1496,11 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
       ["Christmas tree", "🎄"], ["bauble", ""], ["star", "⭐"], ["present", "🎁"], ["bell", "🔔"],
       ["Christmas stocking", "🧦"], ["wreath", ""], ["candy cane", ""], ["snowman", "⛄"], ["candle", "🕯️"]
     ];
+    const vocabulary = [
+      ["Christmas lights", ""], ["Christmas stocking", "🧦"], ["wrap presents", "📦🎀"], ["tinsel", ""],
+      ["hang a wreath", ""], ["tree topper", "🎄⭐"], ["glass bauble", ""], ["tie a ribbon", "🎀"],
+      ["paper snowflake", "✂️❄️"], ["sprig of mistletoe", ""]
+    ];
     const key = "answer." + day;
     const prefix = "holiday-room:";
     const raw = account.read(key, "");
@@ -1505,12 +1510,14 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
       try {
         const saved = JSON.parse(raw.slice(prefix.length));
         previousAnswer = saved.previousAnswer ?? "";
-        matched = Array.isArray(saved.matched) ? saved.matched : [];
+        matched = saved.vocabularyVersion === 2 && Array.isArray(saved.matched) ? saved.matched : [];
         positions = saved.positions || {};
       } catch {}
     }
-    const save = () => account.save(key, prefix + JSON.stringify({ matched, positions, previousAnswer }));
+    const save = () => account.save(key, prefix + JSON.stringify({ vocabularyVersion: 2, matched, positions, previousAnswer }));
     const icon = id => '<span aria-hidden="true" class="holiday-icon holiday-icon-' + id + '">' + items[id][1] + '</span>';
+    const picture = id => '<span aria-hidden="true" class="holiday-icon holiday-vocab-' + id + '">' +
+      vocabulary[id][1] + '</span>';
     const pairs = el("#holidayPairs"), score = el("#holidayScore"), tray = el("#holidayTray");
     const room = el("#holidayRoom"), spots = el("#holidaySpots"), placement = el("#holidayPlacement");
     const decorate = el("#holidayDecorate"), words = el("#holidayWords"), match = el("#holidayMatch");
@@ -1523,10 +1530,10 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
       pairs.innerHTML = '<div role="group" aria-label="Pictures">' + pictureOrder[page].map((id, i) =>
         '<button type="button" data-picture="' + id + '" aria-label="Picture ' + (i + 1) + '" aria-pressed="' +
         (selectedPicture === id) + '"' + (matched.includes(id) ? ' disabled class="holiday-matched"' : '') + '>' +
-        icon(id) + (matched.includes(id) ? '<span aria-hidden="true">✓</span>' : '') + '</button>').join("") +
+        picture(id) + (matched.includes(id) ? '<span aria-hidden="true">✓</span>' : '') + '</button>').join("") +
         '</div><div role="group" aria-label="Words">' + wordOrder[page].map(id =>
         '<button type="button" data-word="' + id + '"' + (matched.includes(id) ? ' disabled class="holiday-matched"' : '') +
-        '>' + items[id][0] + '</button>').join("") + '</div>';
+        '>' + vocabulary[id][0] + '</button>').join("") + '</div>';
       el("#holidayPage").textContent = (page + 1) + " / 2";
       previous.disabled = page === 0;
       next.disabled = page === 1;
@@ -1554,7 +1561,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
       selectedPicture = null;
       save();
       showMatch();
-      score.textContent = matched.length + " / " + items.length + " matched";
+      score.textContent = matched.length + " / " + vocabulary.length + " matched";
       (pairs.querySelector("[data-picture]:not(:disabled)") || (page === 0 ? next : decorate)).focus({ preventScroll: true });
     });
     previous.addEventListener("click", () => { page = 0; selectedPicture = null; showMatch(); });
@@ -1625,7 +1632,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     words.addEventListener("click", () => show(false));
     decorate.addEventListener("click", () => show(true));
     showMatch();
-    score.textContent = matched.length + " / " + items.length + " matched";
+    score.textContent = matched.length + " / " + vocabulary.length + " matched";
     layout();
     show(false);
   }
