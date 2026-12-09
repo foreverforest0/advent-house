@@ -380,7 +380,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=wrapped-top-three">
+<link rel="stylesheet" href="task-layout.css?v=holiday-room">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -503,7 +503,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 <script src="account.js?v=day-three-video"></script>
 <script src="student-tree.js?v=ornament-spacing"></script>
-<script src="data.js?v=jingle-lyrics"></script>
+<script src="data.js?v=holiday-room"></script>
 <script>
 (function(){
   "use strict";
@@ -1475,6 +1475,161 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     show();
   }
 
+  function holidayRoomHTML(heading) {
+    return heading + '<div class="holiday-game">' +
+      '<nav class="holiday-nav" aria-label="Activity"><button type="button" class="tp-done" id="holidayWords">1. Match the words</button>' +
+      '<button type="button" class="tp-done" id="holidayDecorate">2. Decorate the room</button></nav>' +
+      '<section id="holidayMatch"><p>Choose a picture, then its name.</p><div id="holidayPairs" class="holiday-pairs"></div>' +
+      '<div class="holiday-nav"><button type="button" class="tp-done" id="holidayPrev">‹ Previous</button>' +
+      '<span id="holidayPage"></span><button type="button" class="tp-done" id="holidayNext">Next ›</button>' +
+      '<span id="holidayScore" role="status"></span></div></section>' +
+      '<section id="holidayRoom" hidden><p>Drag a decoration or tap it, then choose a spot.</p>' +
+      '<div id="holidayScene" class="holiday-scene" role="group" aria-label="Christmas room">' +
+      '<div class="holiday-wall" aria-hidden="true"></div><div class="holiday-window" aria-hidden="true"></div>' +
+      '<div class="holiday-floor" aria-hidden="true"></div><div id="holidaySpots" class="holiday-spots"></div></div>' +
+      '<div id="holidayTray" class="holiday-tray" role="group" aria-label="Decorations"></div>' +
+      '<p id="holidayPlacement" role="status"></p></section></div>';
+  }
+
+  function setupHolidayRoom(day) {
+    const items = [
+      ["Christmas tree", "🎄"], ["bauble", ""], ["star", "⭐"], ["present", "🎁"], ["bell", "🔔"],
+      ["Christmas stocking", "🧦"], ["wreath", ""], ["candy cane", ""], ["snowman", "⛄"], ["candle", "🕯️"]
+    ];
+    const key = "answer." + day;
+    const prefix = "holiday-room:";
+    const raw = account.read(key, "");
+    let previousAnswer = raw;
+    let matched = [], positions = {};
+    if (typeof raw === "string" && raw.startsWith(prefix)) {
+      try {
+        const saved = JSON.parse(raw.slice(prefix.length));
+        previousAnswer = saved.previousAnswer ?? "";
+        matched = Array.isArray(saved.matched) ? saved.matched : [];
+        positions = saved.positions || {};
+      } catch {}
+    }
+    const save = () => account.save(key, prefix + JSON.stringify({ matched, positions, previousAnswer }));
+    const icon = id => '<span aria-hidden="true" class="holiday-icon holiday-icon-' + id + '">' + items[id][1] + '</span>';
+    const pairs = el("#holidayPairs"), score = el("#holidayScore"), tray = el("#holidayTray");
+    const room = el("#holidayRoom"), spots = el("#holidaySpots"), placement = el("#holidayPlacement");
+    const decorate = el("#holidayDecorate"), words = el("#holidayWords"), match = el("#holidayMatch");
+    const previous = el("#holidayPrev"), next = el("#holidayNext");
+    const pictureOrder = [[2, 0, 4, 1, 3], [8, 6, 9, 5, 7]];
+    const wordOrder = [[3, 1, 2, 4, 0], [5, 7, 6, 9, 8]];
+    let page = 0, selectedPicture = null, selectedItem = null;
+
+    const showMatch = () => {
+      pairs.innerHTML = '<div role="group" aria-label="Pictures">' + pictureOrder[page].map((id, i) =>
+        '<button type="button" data-picture="' + id + '" aria-label="Picture ' + (i + 1) + '" aria-pressed="' +
+        (selectedPicture === id) + '"' + (matched.includes(id) ? ' disabled class="holiday-matched"' : '') + '>' +
+        icon(id) + (matched.includes(id) ? '<span aria-hidden="true">✓</span>' : '') + '</button>').join("") +
+        '</div><div role="group" aria-label="Words">' + wordOrder[page].map(id =>
+        '<button type="button" data-word="' + id + '"' + (matched.includes(id) ? ' disabled class="holiday-matched"' : '') +
+        '>' + items[id][0] + '</button>').join("") + '</div>';
+      el("#holidayPage").textContent = (page + 1) + " / 2";
+      previous.disabled = page === 0;
+      next.disabled = page === 1;
+    };
+    pairs.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      if (button.hasAttribute("data-picture")) {
+        selectedPicture = Number(button.dataset.picture);
+        pairs.querySelectorAll("[data-picture]").forEach(node => {
+          node.setAttribute("aria-pressed", String(node === button));
+        });
+        return;
+      }
+      if (selectedPicture === null) {
+        score.textContent = "Choose a picture first.";
+        return;
+      }
+      const id = Number(button.dataset.word);
+      if (id !== selectedPicture) {
+        score.textContent = "Try another word.";
+        return;
+      }
+      matched.push(id);
+      selectedPicture = null;
+      save();
+      showMatch();
+      score.textContent = matched.length + " / " + items.length + " matched";
+      (pairs.querySelector("[data-picture]:not(:disabled)") || (page === 0 ? next : decorate)).focus({ preventScroll: true });
+    });
+    previous.addEventListener("click", () => { page = 0; selectedPicture = null; showMatch(); });
+    next.addEventListener("click", () => { page = 1; selectedPicture = null; showMatch(); });
+
+    const decorateItem = id => '<button type="button" class="holiday-object" draggable="true" data-object="' + id +
+      '" aria-label="' + items[id][0] + '" title="' + items[id][0] + '" aria-pressed="' + (selectedItem === id) + '">' + icon(id) + '</button>';
+    const layout = () => {
+      const placed = Object.values(positions);
+      tray.innerHTML = items.map((item, id) => placed.includes(id) ? "" : decorateItem(id)).join("");
+      spots.innerHTML = Array.from({ length: 15 }, (_, i) =>
+        '<div class="holiday-slot" data-slot="' + i + '">' + (Number.isInteger(positions[i]) ? decorateItem(positions[i]) :
+        '<button class="holiday-empty" type="button" aria-label="Place at spot ' + (i + 1) + '"></button>') + '</div>').join("");
+    };
+    const place = (id, slot) => {
+      if (!Number.isInteger(id) || !items[id]) return;
+      const origin = Object.keys(positions).find(key => positions[key] === id);
+      const displaced = positions[slot];
+      if (origin != null) {
+        delete positions[origin];
+        if (slot != null && origin !== slot && displaced != null) positions[origin] = displaced;
+      }
+      if (slot != null) positions[slot] = id;
+      selectedItem = null;
+      save();
+      layout();
+      placement.textContent = items[id][0] + (slot != null ? " placed." : " returned to the tray.") +
+        " " + Object.keys(positions).length + " / " + items.length + " in the room.";
+      (slot != null ? spots.querySelector('[data-slot="' + slot + '"] button') : tray.querySelector('[data-object="' + id + '"]'))?.focus({ preventScroll: true });
+    };
+    room.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      const slot = button.closest("[data-slot]")?.dataset.slot;
+      if (selectedItem !== null && slot != null) {
+        place(selectedItem, slot);
+        return;
+      }
+      if (button.hasAttribute("data-object")) {
+        selectedItem = Number(button.dataset.object);
+        room.querySelectorAll("[data-object]").forEach(node => {
+          node.setAttribute("aria-pressed", String(node === button));
+        });
+        placement.textContent = "Selected: " + items[selectedItem][0];
+      }
+    });
+    room.addEventListener("dragstart", event => {
+      const object = event.target.closest("[data-object]");
+      if (object) event.dataTransfer.setData("text/plain", object.dataset.object);
+    });
+    room.addEventListener("dragover", event => {
+      if (event.target.closest("[data-slot], #holidayTray")) event.preventDefault();
+    });
+    room.addEventListener("drop", event => {
+      const target = event.target.closest("[data-slot], #holidayTray");
+      if (!target) return;
+      event.preventDefault();
+      const id = event.dataTransfer.getData("text/plain");
+      if (/^[0-9]$/.test(id)) place(Number(id), target.dataset.slot);
+    });
+    const show = decorating => {
+      match.hidden = decorating;
+      room.hidden = !decorating;
+      words.setAttribute("aria-pressed", String(!decorating));
+      decorate.setAttribute("aria-pressed", String(decorating));
+      queueTaskFit();
+    };
+    words.addEventListener("click", () => show(false));
+    decorate.addEventListener("click", () => show(true));
+    showMatch();
+    score.textContent = matched.length + " / " + items.length + " matched";
+    layout();
+    show(false);
+  }
+
   function openTask(day){
     const d = DOORS[day - 1];
 
@@ -1500,7 +1655,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const heading = '<header class="tp-heading"><div class="tp-num">' + String(day).padStart(2, "0") + '</div>' +
       '<h2 class="tp-title">' + esc(d.title) + '</h2></header>';
     const memeTask = Boolean(d.images?.[0]?.starter);
-    el("#tpInner").innerHTML = day === 8 ? wrappedTaskHTML(heading) : d.songQuiz ? songTaskHTML(d, heading) : d.shapePuzzle ? shapeTaskHTML(d.shapePuzzle, heading) : memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
+    el("#tpInner").innerHTML = day === 9 ? holidayRoomHTML(heading) : day === 8 ? wrappedTaskHTML(heading) : d.songQuiz ? songTaskHTML(d, heading) : d.shapePuzzle ? shapeTaskHTML(d.shapePuzzle, heading) : memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
       '<div class="tp-reading">' + heading +
       '<p class="tp-text">' + esc(d.task) + '</p>' +
       items + task2 + shots + media + letters + '</div>' +
@@ -1514,7 +1669,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const page = el("#taskPage");
     window.AdventTree?.frame(page, day);
     page.hidden = false;
-    page.classList.toggle("tp-interactive-task", Boolean(day === 8 || d.phrases || d.sequence || memeTask || d.shapePuzzle || d.songQuiz));
+    page.classList.toggle("tp-interactive-task", Boolean(day === 9 || day === 8 || d.phrases || d.sequence || memeTask || d.shapePuzzle || d.songQuiz));
     page.classList.toggle("tp-meme-task", memeTask);
     page.classList.toggle("tp-gift-task", Boolean(d.sequence));
     page.classList.toggle("tp-interactive-illustration", Boolean(d.phrases && d.animation));
@@ -1557,6 +1712,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     if (memeTask) setupMemes(d, day);
     if (d.songQuiz) setupSongTask(d, day);
     if (day === 8) setupWrappedTask(day);
+    if (day === 9) setupHolidayRoom(day);
     if (d.shapePuzzle) setupShapeTask(d.shapePuzzle, day);
 
     // Generic answer textarea (non-task-2)

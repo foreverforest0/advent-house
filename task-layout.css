@@ -404,3 +404,35 @@
   .wrapped-card { gap: 5px; }
   .wrapped-task .tp-done { min-height: 27px; padding: 2px 6px; }
 }
+
+.holiday-game { width: min(100%, 520px); }
+.holiday-game [hidden] { display: none; }
+.holiday-game p { margin: 4px 0 6px; }
+.holiday-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin-block: 4px; }
+.holiday-nav button:disabled { opacity: .48; }
+.holiday-game button[aria-pressed="true"] { outline: 2px solid #8e313a; outline-offset: -2px; }
+.holiday-pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.holiday-pairs > div { display: grid; gap: 4px; }
+.holiday-pairs button { min-height: 31px; border: 0; border-radius: 6px; background: #fff5e0; color: #52212a; font: inherit; cursor: pointer; }
+.holiday-pairs button.holiday-matched { color: #174d1a; background: #d6ebcf; }
+.holiday-icon { display: inline-block; vertical-align: middle; font-family: system-ui, sans-serif; font-size: clamp(17px, 3.5dvh, 29px); line-height: 1.1; }
+.holiday-icon-1 { width: .68em; height: .68em; border-radius: 50%; background: radial-gradient(circle at 30% 23%, #f6a07c, #ae243d 62%); position: relative; }
+.holiday-icon-1::before { content: ""; position: absolute; width: .22em; height: .17em; background: #a77225; left: 34%; top: -.1em; }
+.holiday-icon-6 { width: .74em; height: .74em; border: .19em dotted #28604c; border-radius: 50%; box-sizing: border-box; position: relative; }
+.holiday-icon-6::after { content: ""; position: absolute; width: .18em; height: .18em; border-radius: 50%; background: #bd3740; bottom: -.14em; left: 25%; }
+.holiday-icon-7 { width: .45em; height: .8em; box-sizing: border-box; border: .14em solid #b92742; border-bottom: 0; border-left-color: transparent; border-radius: .28em .28em 0 0; transform: rotate(22deg); }
+.holiday-scene { position: relative; height: clamp(130px, 31dvh, 240px); overflow: hidden; border-radius: 9px; isolation: isolate; background: #f0cbb0; perspective: 320px; }
+.holiday-wall { position: absolute; inset: 0 0 38%; background: linear-gradient(90deg, #274b3c 24%, #f3dbb6 24.5%); box-shadow: inset 0 -7px #9f5347; }
+.holiday-window { position: absolute; top: 8%; right: 13%; width: 22%; height: 36%; border: 5px solid #a34a3c; border-radius: 35% 35% 0 0; background: linear-gradient(90deg, transparent 47%, #a34a3c 47% 53%, transparent 53%), linear-gradient(#85a8bf 73%, #f8eed8 74%); }
+.holiday-floor { position: absolute; left: -20%; right: -20%; top: 62%; height: 135%; transform-origin: top; transform: rotateX(56deg); background: repeating-linear-gradient(90deg, #935d42 0 11%, #754a36 11% 11.6%); }
+.holiday-spots { position: absolute; inset: 7% 7% 4%; display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: repeat(3, 1fr); }
+.holiday-slot { display: grid; place-items: center; }
+.holiday-object, .holiday-empty { display: inline-grid; place-items: center; border: 0; border-radius: 7px; padding: 2px; cursor: pointer; }
+.holiday-object { background: transparent; min-width: 24px; min-height: 27px; }
+.holiday-slot .holiday-object { filter: drop-shadow(1px 3px 2px #31151470); }
+.holiday-empty { width: 20px; height: 20px; border: 1px dashed #683d3a80; background: #fff6d645; }
+.holiday-tray { display: flex; flex-wrap: wrap; min-height: 29px; gap: 2px; margin-top: 4px; background: #f7e2c4; border-radius: 6px; }
+@media (max-height: 600px) {
+  .holiday-pairs button { min-height: 25px; padding-block: 1px; }
+  .holiday-game .tp-done { min-height: 26px; padding: 2px 6px; }
+}

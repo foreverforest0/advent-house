@@ -144,30 +144,7 @@ window.ADVENT = {
       prompt: "I spent … minutes listening to … — that’s … than last year.",
       links: [{ label: "Spotify Wrapped", href: "https://www.spotify.com/wrapped/" }]
     },
-    {
-      d: 9, wd: "ср", type: "word", min: 8, title: "Over- and under-",
-      task: "Add over- or under- to each word. What did you overspend on in 2026?",
-      b1: "Use the definitions. Then one sentence about yourself.",
-      b2: "Three sentences: one about you, two about other people — at least one with “underrated”.",
-      out: "Восемь ответов + одно предложение.",
-      word: "underrated",
-      note: "Приставки — скучная тема, которая становится смешной, как только речь заходит о личных провалах.",
-      key: "oversleep, overspend, overthink, overdecorate, overcook, underestimate, underdress, underrate",
-      prompt: "I overspent on …",
-      items: {
-        a: ["___sleep", "___spend", "___think", "___decorate", "___cook", "___estimate", "___dress", "___rate"],
-        b: [
-          "A — to think something is smaller or easier than it really is",
-          "B — to wear too few clothes for the occasion",
-          "C — to sleep longer than you planned",
-          "D — to spend more than you can afford",
-          "E — not to appreciate something enough",
-          "F — to put up too many decorations",
-          "G — to think about something far too much",
-          "H — to cook something for too long"
-        ]
-      }
-    },
+    { d: 9, wd: "ср", type: "word", min: 8, title: "Christmas room" },
     {
       d: 10, wd: "чт", type: "screen", min: 8, title: "Describe the film",
       task: "Describe a Christmas film in three sentences. Leave out its title, actors and character names.",
