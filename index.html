@@ -380,7 +380,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=gryffindor-room">
+<link rel="stylesheet" href="task-layout.css?v=checkout">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -503,7 +503,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 <script src="account.js?v=day-three-video"></script>
 <script src="student-tree.js?v=ornament-spacing"></script>
-<script src="data.js?v=holiday-room"></script>
+<script src="data.js?v=checkout"></script>
 <script>
 (function(){
   "use strict";
@@ -1711,6 +1711,211 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     show(false);
   }
 
+  const checkoutWords = [
+    ["a microwave dinner", "готовое блюдо для микроволновки"],
+    ["give it a whirl", "попробовать"],
+    ["a coupon", "купон на скидку"],
+    ["all by yourself", "совсем один"],
+    ["be at work", "быть на работе"],
+    ["an only child", "единственный ребёнок в семье"],
+    ["hold on", "подождите секунду"],
+    ["I don’t think so", "не думаю"],
+    ["in the car", "в машине"]
+  ];
+  const checkoutClips = [
+    [48, 56, [["I’ll give ’em a ___.", "whirl"]]],
+    [56, 65, [["___ on.", "hold"], ["I got a ___ for that.", "coupon"]]],
+    [71, 79, [["Are you here all by ___?", "yourself"]]],
+    [79, 88, [["I don’t ___ so.", "think"], ["My mom’s in the ___.", "car"]]],
+    [88, 98, [["He’s at ___.", "work"], ["I’m an only ___.", "child"]]]
+  ];
+  const checkoutTime = time => Math.floor(time / 60) + ":" + String(time % 60).padStart(2, "0");
+  let cleanupCheckout;
+
+  function checkoutHTML(heading) {
+    return heading + '<div class="checkout-task"><div class="checkout-media">' +
+      '<video id="checkoutVideo" controls playsinline preload="none" poster="assets/day10-poster.jpg" aria-label="Kevin Goes Shopping"></video>' +
+      '<button class="tp-done" id="checkoutWatch" type="button">▶ Watch the scene</button>' +
+      '<a id="checkoutFallback" hidden href="https://www.youtube.com/watch?v=ayvmRhPx1hE" target="_blank" rel="noopener">Open on YouTube</a>' +
+      '<img src="assets/day10-kevin.gif" alt="" class="checkout-gif" decoding="async">' +
+      '<div id="checkoutPlayback" role="status"></div></div>' +
+      '<div class="checkout-exercises"><nav class="checkout-nav" aria-label="Activities">' +
+      '<button class="tp-done" id="checkoutMatchTab" type="button">1. Match the phrases</button>' +
+      '<button class="tp-done" id="checkoutListenTab" type="button">2. Fill in the gaps</button></nav>' +
+      '<section id="checkoutMatch"><p>Choose an English phrase, then its Russian translation.</p>' +
+      '<div id="checkoutPairs"></div></section>' +
+      '<section id="checkoutListen" hidden><form id="checkoutForm">' +
+      '<p>Listen to the fragment and type one word in each gap.</p><div id="checkoutLines"></div>' +
+      '<button class="tp-done" type="submit">Check words</button></form></section>' +
+      '<nav class="checkout-nav" aria-label="Exercise pages"><button class="tp-done" id="checkoutPrev" type="button">‹ Previous</button>' +
+      '<span id="checkoutPage"></span><button class="tp-done" id="checkoutNext" type="button">Next ›</button>' +
+      '<span id="checkoutResult" role="status"></span></nav></div></div>';
+  }
+
+  function setupCheckout(day) {
+    const key = "answer." + day;
+    const prefix = "checkout:";
+    const raw = account.read(key, "");
+    let matches = [], answers = {}, previousAnswer = raw;
+    if (typeof raw === "string" && raw.startsWith(prefix)) {
+      try {
+        const saved = JSON.parse(raw.slice(prefix.length));
+        if (Array.isArray(saved.matches)) matches = saved.matches;
+        answers = saved.answers || {};
+        previousAnswer = saved.previousAnswer ?? "";
+      } catch {}
+    }
+    const save = () => account.save(key, prefix + JSON.stringify({ matches, answers, previousAnswer }));
+    const pairs = el("#checkoutPairs"), lines = el("#checkoutLines"), result = el("#checkoutResult");
+    const previous = el("#checkoutPrev"), next = el("#checkoutNext");
+    const matchTab = el("#checkoutMatchTab"), listenTab = el("#checkoutListenTab");
+    const video = el("#checkoutVideo"), playback = el("#checkoutPlayback"), fallback = el("#checkoutFallback");
+    let listening = false, matchPage = 0, listenPage = 0, selected = null;
+    let playbackRequest = 0, clipEnd = null, mediaURL, pendingVideo, closed = false;
+
+    const getVideo = () => {
+      if (!pendingVideo) {
+        pendingVideo = Promise.all([1, 2, 3, 4, 5, 6].map(async index => {
+          const response = await fetch("assets/day10-checkout-" + index + ".bin", { signal: AbortSignal.timeout(20000) });
+          if (!response.ok) throw new Error("Missing video");
+          return response.blob();
+        })).then(parts => {
+          if (closed) return;
+          mediaURL = URL.createObjectURL(new Blob(parts, { type: "video/mp4" }));
+          video.src = mediaURL;
+        }).catch(error => {
+          pendingVideo = null;
+          throw error;
+        });
+      }
+      return pendingVideo;
+    };
+
+    const play = async (start, end = null) => {
+      const request = ++playbackRequest;
+      fallback.hidden = true;
+      video.pause();
+      clipEnd = null;
+      playback.textContent = mediaURL ? "" : "Loading video…";
+      try {
+        await getVideo();
+        if (closed || request !== playbackRequest) return;
+        video.currentTime = start;
+        clipEnd = end;
+        playback.textContent = "";
+        await video.play();
+      } catch (error) {
+        if (closed || request !== playbackRequest) return;
+        if (error.name === "NotAllowedError") {
+          playback.textContent = "Press play on the video.";
+          return;
+        }
+        playback.textContent = "Could not play the video here.";
+        fallback.hidden = false;
+      }
+    };
+    video.addEventListener("timeupdate", () => {
+      if (clipEnd !== null && video.currentTime >= clipEnd) {
+        clipEnd = null;
+        video.pause();
+      }
+    });
+    cleanupCheckout = () => {
+      closed = true;
+      video.pause();
+      video.removeAttribute("src");
+      if (mediaURL) URL.revokeObjectURL(mediaURL);
+    };
+
+    const draw = () => {
+      const page = listening ? listenPage : matchPage;
+      const total = listening ? checkoutClips.length : 3;
+      previous.disabled = page === 0;
+      next.disabled = page === total - 1;
+      el("#checkoutPage").textContent = (page + 1) + " / " + total;
+      el("#checkoutMatch").hidden = listening;
+      el("#checkoutListen").hidden = !listening;
+      matchTab.setAttribute("aria-pressed", String(!listening));
+      listenTab.setAttribute("aria-pressed", String(listening));
+      result.textContent = listening ? "" : matches.length + " / " + checkoutWords.length + " matched";
+      if (listening) {
+        const [start, end, rows] = checkoutClips[listenPage];
+        lines.innerHTML = '<button class="tp-done checkout-fragment" type="button">▶ ' +
+          checkoutTime(start) + "–" + checkoutTime(end) + '</button>' + rows.map(([line], i) => {
+          const [before, after] = line.split("___");
+          const field = listenPage + "-" + i;
+          return '<label>' + esc(before) + '<input name="' + field + '" aria-label="Missing word ' +
+            (i + 1) + '" autocomplete="off" maxlength="30" value="' + esc(answers[field] || "") + '">' +
+            esc(after) + '</label>';
+        }).join("");
+        lines.querySelector("button").addEventListener("click", () => play(start, end));
+      } else {
+        const start = matchPage * 3;
+        const matchingButton = (index, column) => '<button type="button" data-' +
+          (column ? "translation" : "phrase") + '="' + index + '"' +
+          (matches.includes(index) ? ' class="checkout-correct" disabled' : '') +
+          (!column ? ' aria-pressed="' + (selected === index) + '"' : '') + '>' +
+          esc(checkoutWords[index][column]) + (matches.includes(index) ? " ✓" : "") + '</button>';
+        pairs.innerHTML = '<div lang="en">' + [0, 1, 2].map(n => matchingButton(start + n, 0)).join("") +
+          '</div><div lang="ru">' + [1, 2, 0].map(n => matchingButton(start + n, 1)).join("") + '</div>';
+      }
+      queueTaskFit();
+    };
+
+    pairs.addEventListener("click", event => {
+      const button = event.target.closest("button");
+      if (!button) return;
+      if (button.dataset.phrase !== undefined) {
+        selected = Number(button.dataset.phrase);
+        pairs.querySelectorAll("[data-phrase]").forEach(node => node.setAttribute("aria-pressed", String(node === button)));
+        return;
+      }
+      if (selected === null || Number(button.dataset.translation) !== selected) {
+        result.textContent = selected === null ? "Choose an English phrase first." : "Try another translation.";
+        return;
+      }
+      matches.push(selected);
+      selected = null;
+      save();
+      draw();
+      (pairs.querySelector("[data-phrase]:not(:disabled)") || (next.disabled ? listenTab : next)).focus({ preventScroll: true });
+    });
+    lines.addEventListener("input", event => {
+      const field = event.target;
+      answers[field.name] = field.value;
+      field.classList.remove("checkout-correct", "checkout-retry");
+      field.removeAttribute("aria-invalid");
+      result.textContent = "";
+      save();
+    });
+    el("#checkoutForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const rows = checkoutClips[listenPage][2];
+      let correct = 0;
+      [...lines.querySelectorAll("input")].forEach((input, i) => {
+        const answer = input.value.trim().toLowerCase().replace(/[.!?]+$/, "");
+        const right = answer === rows[i][1];
+        input.classList.toggle("checkout-correct", right);
+        input.classList.toggle("checkout-retry", Boolean(answer) && !right);
+        input.setAttribute("aria-invalid", String(Boolean(answer) && !right));
+        if (right) correct++;
+      });
+      result.textContent = correct + " / " + rows.length + " correct";
+    });
+    const turnPage = change => {
+      if (listening) listenPage += change;
+      else matchPage += change;
+      selected = null;
+      draw();
+    };
+    el("#checkoutWatch").addEventListener("click", () => play(0));
+    previous.addEventListener("click", () => turnPage(-1));
+    next.addEventListener("click", () => turnPage(1));
+    matchTab.addEventListener("click", () => { listening = false; draw(); });
+    listenTab.addEventListener("click", () => { listening = true; draw(); });
+    draw();
+  }
+
   function openTask(day){
     const d = DOORS[day - 1];
 
@@ -1736,7 +1941,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const heading = '<header class="tp-heading"><div class="tp-num">' + String(day).padStart(2, "0") + '</div>' +
       '<h2 class="tp-title">' + esc(d.title) + '</h2></header>';
     const memeTask = Boolean(d.images?.[0]?.starter);
-    el("#tpInner").innerHTML = day === 9 ? holidayRoomHTML(heading) : day === 8 ? wrappedTaskHTML(heading) : d.songQuiz ? songTaskHTML(d, heading) : d.shapePuzzle ? shapeTaskHTML(d.shapePuzzle, heading) : memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
+    el("#tpInner").innerHTML = day === 10 ? checkoutHTML(heading) : day === 9 ? holidayRoomHTML(heading) : day === 8 ? wrappedTaskHTML(heading) : d.songQuiz ? songTaskHTML(d, heading) : d.shapePuzzle ? shapeTaskHTML(d.shapePuzzle, heading) : memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
       '<div class="tp-reading">' + heading +
       '<p class="tp-text">' + esc(d.task) + '</p>' +
       items + task2 + shots + media + letters + '</div>' +
@@ -1750,7 +1955,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const page = el("#taskPage");
     window.AdventTree?.frame(page, day);
     page.hidden = false;
-    page.classList.toggle("tp-interactive-task", Boolean(day === 9 || day === 8 || d.phrases || d.sequence || memeTask || d.shapePuzzle || d.songQuiz));
+    page.classList.toggle("tp-interactive-task", Boolean(day === 10 || day === 9 || day === 8 || d.phrases || d.sequence || memeTask || d.shapePuzzle || d.songQuiz));
     page.classList.toggle("tp-meme-task", memeTask);
     page.classList.toggle("tp-gift-task", Boolean(d.sequence));
     page.classList.toggle("tp-interactive-illustration", Boolean(d.phrases && d.animation));
@@ -1794,6 +1999,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     if (d.songQuiz) setupSongTask(d, day);
     if (day === 8) setupWrappedTask(day);
     if (day === 9) setupHolidayRoom(day);
+    if (day === 10) setupCheckout(day);
     if (d.shapePuzzle) setupShapeTask(d.shapePuzzle, day);
 
     // Generic answer textarea (non-task-2)
@@ -1817,6 +2023,8 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     });
   }
   function closeTask(){
+    cleanupCheckout?.();
+    cleanupCheckout = undefined;
     taskSongClip?.pause();
     taskSongClip = undefined;
     el("#songFull")?.pause();

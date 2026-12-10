@@ -145,17 +145,7 @@ window.ADVENT = {
       links: [{ label: "Spotify Wrapped", href: "https://www.spotify.com/wrapped/" }]
     },
     { d: 9, wd: "ср", type: "word", min: 8, title: "Christmas room" },
-    {
-      d: 10, wd: "чт", type: "screen", min: 8, title: "Describe the film",
-      task: "Describe a Christmas film in three sentences. Leave out its title, actors and character names.",
-      b1: "Genre + hero + problem. “It’s a comedy about a boy who …”",
-      b2: "Not one cliché from the trailer. And the description must work for someone who has never seen it.",
-      out: "Три предложения.",
-      word: "a plot",
-      note: "Говорение без подготовки и без материалов. Хорошо работает и в группе: все угадывают.",
-      prompt: "It’s a film about …",
-      items: { a: ["Rule: no title, no actors, no character names."] }
-    },
+    { d: 10, wd: "чт", type: "screen", min: 8, title: "Kevin goes shopping" },
     {
       d: 11, wd: "пт", type: "fun", min: 7, title: "Expectation vs reality",
       task: "Describe each picture in two sentences. Add one sentence starting “In reality…”.",

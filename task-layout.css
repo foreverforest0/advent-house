@@ -455,3 +455,32 @@
 #holidayModel .holiday-object { filter: drop-shadow(1px 2px 3px #502823); }
 .holiday-credit { color: inherit; font-size: .73rem; }
 #holidayModelStatus:empty, #holidayPlacement:empty { display: none; }
+
+.checkout-task { width: min(100%, 1000px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 8px 18px; }
+.checkout-task [hidden] { display: none; }
+.checkout-media { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 5px 8px; }
+.checkout-media video { grid-column: 1 / -1; width: 100%; max-height: 34dvh; background: #281c14; border-radius: 6px; }
+.checkout-gif { width: clamp(60px, 12vw, 130px); max-height: 17dvh; object-fit: contain; justify-self: end; }
+#checkoutWatch { justify-self: start; }
+#checkoutPlayback:empty, #checkoutResult:empty { display: none; }
+.checkout-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin-block: 4px; }
+.checkout-task .tp-done:disabled { opacity: .48; }
+.checkout-task p { margin: 4px 0; }
+.checkout-task button[aria-pressed="true"] { outline: 2px solid #a34a55; outline-offset: -2px; }
+#checkoutPairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+#checkoutPairs > div { display: grid; grid-template-rows: repeat(3, 1fr); gap: 4px; }
+#checkoutPairs button, #checkoutLines input { font: inherit; color: #52212a; background: #fff5e0; border: 1px solid #bd7774; border-radius: 5px; }
+#checkoutPairs button { min-height: 36px; padding: 3px 4px; cursor: pointer; }
+#checkoutPairs button.checkout-correct, #checkoutLines .checkout-correct { color: #174d1a; background: #d6ebcf; border-color: #42774b; }
+#checkoutLines .checkout-retry { color: #7d2426; background: #f5d7d2; }
+#checkoutLines { display: grid; justify-items: start; gap: 4px; margin-block: 4px; }
+#checkoutLines input { width: 6em; padding: 2px 4px; }
+@media (max-width: 720px) {
+  .checkout-task { grid-template-columns: minmax(0, 1fr); }
+  .checkout-media { grid-template-columns: minmax(0, 1fr) minmax(0, 110px); }
+  .checkout-media video { grid-column: 1; grid-row: 1; max-height: 22dvh; justify-self: start; }
+  .checkout-gif { grid-column: 2; grid-row: 1; width: 100%; max-height: 19dvh; }
+  #checkoutWatch { grid-row: 2; }
+  .checkout-task .tp-done { min-height: 27px; padding: 2px 6px; }
+  #checkoutPairs button { min-height: 29px; }
+}
