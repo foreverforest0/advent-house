@@ -380,7 +380,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=checkout">
+<link rel="stylesheet" href="task-layout.css?v=winter-alphabet">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -503,7 +503,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 <script src="account.js?v=day-three-video"></script>
 <script src="student-tree.js?v=ornament-spacing"></script>
-<script src="data.js?v=checkout"></script>
+<script src="data.js?v=winter-alphabet"></script>
 <script>
 (function(){
   "use strict";
@@ -1916,6 +1916,43 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     draw();
   }
 
+  const englishAlphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+  function alphabetTaskHTML(d, heading) {
+    const fields = [...englishAlphabet].map(letter =>
+      '<label class="alphabet-entry"><span aria-hidden="true">' + letter + '</span>' +
+      '<input type="text" name="' + letter + '" aria-label="Word for ' + letter +
+      '" maxlength="48" autocomplete="off" autocapitalize="off" spellcheck="false"></label>'
+    ).join("");
+    return '<section class="alphabet-task"><div class="alphabet-intro">' + heading +
+      '<p>Write one English word for each letter. Think of Christmas, New Year, winter, or anything that reminds you of them.</p></div>' +
+      '<div id="alphabetWords" class="alphabet-words">' + fields + '</div>' +
+      '<img class="alphabet-gif" src="' + esc(d.animation.src) + '" alt="" width="330" height="244" decoding="async"></section>';
+  }
+
+  function setupAlphabetTask(day) {
+    const key = "answer." + day;
+    const prefix = "alphabet:";
+    const raw = account.read(key, "");
+    let words = {}, previousAnswer = raw;
+    if (typeof raw === "string" && raw.startsWith(prefix)) {
+      try {
+        const saved = JSON.parse(raw.slice(prefix.length));
+        words = saved.words || {};
+        previousAnswer = saved.previousAnswer ?? "";
+      } catch {}
+    }
+    const board = el("#alphabetWords");
+    for (const field of board.querySelectorAll("input")) {
+      field.value = typeof words[field.name] === "string" ? words[field.name] : "";
+    }
+    board.addEventListener("input", event => {
+      const field = event.target;
+      words[field.name] = field.value;
+      account.save(key, prefix + JSON.stringify({ words, previousAnswer }));
+    });
+  }
+
   function openTask(day){
     const d = DOORS[day - 1];
 
@@ -1941,7 +1978,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const heading = '<header class="tp-heading"><div class="tp-num">' + String(day).padStart(2, "0") + '</div>' +
       '<h2 class="tp-title">' + esc(d.title) + '</h2></header>';
     const memeTask = Boolean(d.images?.[0]?.starter);
-    el("#tpInner").innerHTML = day === 10 ? checkoutHTML(heading) : day === 9 ? holidayRoomHTML(heading) : day === 8 ? wrappedTaskHTML(heading) : d.songQuiz ? songTaskHTML(d, heading) : d.shapePuzzle ? shapeTaskHTML(d.shapePuzzle, heading) : memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
+    el("#tpInner").innerHTML = d.alphabet ? alphabetTaskHTML(d, heading) : day === 10 ? checkoutHTML(heading) : day === 9 ? holidayRoomHTML(heading) : day === 8 ? wrappedTaskHTML(heading) : d.songQuiz ? songTaskHTML(d, heading) : d.shapePuzzle ? shapeTaskHTML(d.shapePuzzle, heading) : memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
       '<div class="tp-reading">' + heading +
       '<p class="tp-text">' + esc(d.task) + '</p>' +
       items + task2 + shots + media + letters + '</div>' +
@@ -1955,7 +1992,8 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const page = el("#taskPage");
     window.AdventTree?.frame(page, day);
     page.hidden = false;
-    page.classList.toggle("tp-interactive-task", Boolean(day === 10 || day === 9 || day === 8 || d.phrases || d.sequence || memeTask || d.shapePuzzle || d.songQuiz));
+    page.classList.toggle("tp-interactive-task", Boolean(d.alphabet || day === 10 || day === 9 || day === 8 || d.phrases || d.sequence || memeTask || d.shapePuzzle || d.songQuiz));
+    page.classList.toggle("tp-alphabet-task", Boolean(d.alphabet));
     page.classList.toggle("tp-meme-task", memeTask);
     page.classList.toggle("tp-gift-task", Boolean(d.sequence));
     page.classList.toggle("tp-interactive-illustration", Boolean(d.phrases && d.animation));
@@ -2000,6 +2038,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     if (day === 8) setupWrappedTask(day);
     if (day === 9) setupHolidayRoom(day);
     if (day === 10) setupCheckout(day);
+    if (d.alphabet) setupAlphabetTask(day);
     if (d.shapePuzzle) setupShapeTask(d.shapePuzzle, day);
 
     // Generic answer textarea (non-task-2)

@@ -184,17 +184,7 @@ window.ADVENT = {
         ]
       }
     },
-    {
-      d: 13, wd: "вс", type: "talk", min: 9, title: "A photo from childhood",
-      task: "Choose a childhood winter photo. Describe who’s there, what you’re wearing and how you felt.",
-      b1: "“I can see… I was wearing… I think I felt…”",
-      b2: "What is NOT in the photo — what stayed outside the frame?",
-      out: "5 предложений или 60 секунд.",
-      word: "to look back on",
-      note: "Если детского фото нет — пусть опишет то, которого нет, но которое помнит. Задание от этого только выигрывает: появляется воображение и might have been.",
-      prompt: "In this photo I can see …",
-      items: { a: ["Если фото нет: опишите кадр, которого у вас нет, но который помните."] }
-    },
+    { d: 13, wd: "вс", type: "word", min: 9, title: "Winter Alphabet", alphabet: true, animation: { src: "assets/day13-alphabet.gif", alt: "" } },
     {
       d: 14, wd: "пн", type: "music", min: 8, title: "Three seconds",
       task: "Guess the three songs from their clips. Describe the mood each one creates.",
