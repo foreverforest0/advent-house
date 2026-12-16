@@ -212,14 +212,14 @@ window.ADVENT = {
       links: [{ label: "Google: Year in Search", href: "https://trends.google.com/trends/yis/" }]
     },
     {
-      d: 16, wd: "ср", type: "word", min: 8, title: "Snow Globe Quest",
+      d: 16, wd: "ср", type: "word", min: 15, title: "Snow Globe Quest",
       snowGlobe: true,
-      task: "Find the objects, collect four letters and guess the secret word.",
-      b1: "Click the tree, move a present and answer two questions.",
+      task: "Explore nine words, then collect eleven letters and guess the secret word.",
+      b1: "Click the numbered objects, move five objects and answer questions about the scene.",
       b2: "After the reveal, name one thing you would add to the scene and explain why.",
-      out: "Четыре буквы и секретное слово.",
+      out: "Одиннадцать букв и секретное слово.",
       word: "fairy lights",
-      note: "Интерактивная ёлка: поиск предмета, перемещение подарка и загадка."
+      note: "Снежный шар: словарь, перемещение пяти предметов, вопросы и загадка."
     },
     {
       d: 17, wd: "чт", type: "screen", min: 10, title: "What would you say?",

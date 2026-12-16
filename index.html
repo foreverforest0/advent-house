@@ -1956,8 +1956,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   let cleanupSnowQuest;
   function snowQuestHTML(heading) {
     return '<section class="day16-snow-quest">' + heading +
-      '<iframe id="day16SnowFrame" title="Snow Globe Quest: animated Christmas tree and vocabulary game" allow="fullscreen"></iframe>' +
-      '<p class="day16-scene-link"><a href="day16-scene/index.html?ui=0&amp;intro=1" target="_blank" rel="noopener">Open the game in a bigger window</a></p></section>';
+      '<iframe id="day16SnowFrame" title="Snow Globe Quest: animated Christmas tree and vocabulary game" allow="fullscreen"></iframe></section>';
   }
   function setupSnowQuest(day) {
     const frame = el("#day16SnowFrame");
@@ -1965,14 +1964,14 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const onMessage = (event) => {
       if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
       if (event.data?.type === "advent-day16-ready") {
-        frame.contentWindow.postMessage({type:"advent-day16-restore", step:account.read("snowquest."+day,0)}, location.origin);
+        frame.contentWindow.postMessage({type:"advent-day16-restore", step:account.read("snowquest.v2."+day,-1)}, location.origin);
       }
-      if (event.data?.type === "advent-day16-progress" && Number.isInteger(event.data.step) && event.data.step >= 0 && event.data.step <= 5) {
-        account.save("snowquest."+day, event.data.step);
+      if (event.data?.type === "advent-day16-progress" && Number.isInteger(event.data.step) && event.data.step >= -1 && event.data.step <= 12) {
+        account.save("snowquest.v2."+day, event.data.step);
       }
     };
     window.addEventListener("message",onMessage);
-    frame.src = "day16-scene/index.html?ui=0&intro=1";
+    frame.src = "day16-scene/index.html?v=gingerbread16";
     cleanupSnowQuest = () => { window.removeEventListener("message",onMessage); frame.remove(); };
   }
   function openTask(day){
