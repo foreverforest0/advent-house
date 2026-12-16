@@ -212,19 +212,14 @@ window.ADVENT = {
       links: [{ label: "Google: Year in Search", href: "https://trends.google.com/trends/yis/" }]
     },
     {
-      d: 16, wd: "ср", type: "word", min: 8, title: "Make, do, have, take",
-      task: "Match each word to its verb. Use four phrases to describe your ideal 25 December.",
-      b1: "Match first, then four sentences.",
-      b2: "Add three collocations of your own and test me with them.",
-      out: "Соответствия + 4 предложения.",
-      word: "to make a toast",
-      note: "Коллокации — главный маркер «звучит по-английски». Ошибки здесь самые заметные, поэтому и прогресс самый заметный.",
-      key: "make a wish / make a toast · do the shopping / do the dishes · have a blast / have a go / have a lie-in · take a photo",
-      prompt: "On 25 December I usually …",
-      items: {
-        a: ["___ a wish", "___ the shopping", "___ a blast", "___ a toast", "___ the dishes", "___ a photo", "___ a go", "___ a lie-in"],
-        b: ["make", "do", "have", "take"]
-      }
+      d: 16, wd: "ср", type: "word", min: 8, title: "Snow Globe Quest",
+      snowGlobe: true,
+      task: "Find the objects, collect four letters and guess the secret word.",
+      b1: "Click the tree, move a present and answer two questions.",
+      b2: "After the reveal, name one thing you would add to the scene and explain why.",
+      out: "Четыре буквы и секретное слово.",
+      word: "fairy lights",
+      note: "Интерактивная ёлка: поиск предмета, перемещение подарка и загадка."
     },
     {
       d: 17, wd: "чт", type: "screen", min: 10, title: "What would you say?",

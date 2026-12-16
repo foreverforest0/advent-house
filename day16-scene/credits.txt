@@ -1,0 +1,6 @@
+Original scene: Christmas Snow Globe by Talizen Motion
+https://github.com/talizen/christmas-snow-globe
+Upstream revision: 6cdc31ad6b5934070ad3defa957cd719c46580c5
+Original 3D models, palette, composition, lighting and animations retained.
+Advent House additions: lesson panel, click and drag targets for existing objects, GitHub Pages packaging.
+See LICENSE, THIRD_PARTY_NOTICES.md and licenses/ for code and font notices.

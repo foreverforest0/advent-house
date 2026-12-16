@@ -511,3 +511,14 @@
   .alphabet-entry { font-size: clamp(17px, 3dvh, 22px); }
   .alphabet-entry input { height: clamp(25px, 4.3dvh, 34px); padding: 2px 4px; }
 }
+
+.tp-snow-quest .tp-inner { width: min(1150px,100%); box-sizing:border-box; }
+.tp-snow-quest.framed .tp-inner { padding:0; }
+.day16-snow-quest .tp-heading { margin-bottom:8px; padding-bottom:0; }
+#day16SnowFrame { width:100%; height:clamp(390px,65dvh,670px); display:block; border:0; border-radius:8px; background:#0b1415; }
+.day16-scene-link { margin: 4px 0 0; font-size: .75rem; }
+.day16-scene-link a { color:#174d1a; }
+@media(max-width:680px){
+ #day16SnowFrame { height:clamp(395px,69dvh,590px); }
+ .tp-snow-quest .tp-heading { margin-bottom:4px; }
+}

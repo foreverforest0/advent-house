@@ -380,7 +380,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   .fc-card { width: calc(50% - 6px); height: 110px; }
 }
 </style>
-<link rel="stylesheet" href="task-layout.css?v=winter-alphabet">
+<link rel="stylesheet" href="task-layout.css?v=snow-quest-16">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -503,7 +503,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 <script src="account.js?v=day-three-video"></script>
 <script src="student-tree.js?v=ornament-spacing"></script>
-<script src="data.js?v=winter-alphabet"></script>
+<script src="data.js?v=snow-quest-16"></script>
 <script>
 (function(){
   "use strict";
@@ -1953,7 +1953,31 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     });
   }
 
+  let cleanupSnowQuest;
+  function snowQuestHTML(heading) {
+    return '<section class="day16-snow-quest">' + heading +
+      '<iframe id="day16SnowFrame" title="Snow Globe Quest: animated Christmas tree and vocabulary game" allow="fullscreen"></iframe>' +
+      '<p class="day16-scene-link"><a href="day16-scene/index.html?ui=0&amp;intro=1" target="_blank" rel="noopener">Open the game in a bigger window</a></p></section>';
+  }
+  function setupSnowQuest(day) {
+    const frame = el("#day16SnowFrame");
+    if (!frame) return;
+    const onMessage = (event) => {
+      if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
+      if (event.data?.type === "advent-day16-ready") {
+        frame.contentWindow.postMessage({type:"advent-day16-restore", step:account.read("snowquest."+day,0)}, location.origin);
+      }
+      if (event.data?.type === "advent-day16-progress" && Number.isInteger(event.data.step) && event.data.step >= 0 && event.data.step <= 5) {
+        account.save("snowquest."+day, event.data.step);
+      }
+    };
+    window.addEventListener("message",onMessage);
+    frame.src = "day16-scene/index.html?ui=0&intro=1";
+    cleanupSnowQuest = () => { window.removeEventListener("message",onMessage); frame.remove(); };
+  }
   function openTask(day){
+    cleanupSnowQuest?.();
+    cleanupSnowQuest = undefined;
     const d = DOORS[day - 1];
 
     const letters = d.letterList
@@ -1978,7 +2002,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const heading = '<header class="tp-heading"><div class="tp-num">' + String(day).padStart(2, "0") + '</div>' +
       '<h2 class="tp-title">' + esc(d.title) + '</h2></header>';
     const memeTask = Boolean(d.images?.[0]?.starter);
-    el("#tpInner").innerHTML = d.alphabet ? alphabetTaskHTML(d, heading) : day === 10 ? checkoutHTML(heading) : day === 9 ? holidayRoomHTML(heading) : day === 8 ? wrappedTaskHTML(heading) : d.songQuiz ? songTaskHTML(d, heading) : d.shapePuzzle ? shapeTaskHTML(d.shapePuzzle, heading) : memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
+    el("#tpInner").innerHTML = d.snowGlobe ? snowQuestHTML(heading) : d.alphabet ? alphabetTaskHTML(d, heading) : day === 10 ? checkoutHTML(heading) : day === 9 ? holidayRoomHTML(heading) : day === 8 ? wrappedTaskHTML(heading) : d.songQuiz ? songTaskHTML(d, heading) : d.shapePuzzle ? shapeTaskHTML(d.shapePuzzle, heading) : memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
       '<div class="tp-reading">' + heading +
       '<p class="tp-text">' + esc(d.task) + '</p>' +
       items + task2 + shots + media + letters + '</div>' +
@@ -1992,8 +2016,9 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const page = el("#taskPage");
     window.AdventTree?.frame(page, day);
     page.hidden = false;
-    page.classList.toggle("tp-interactive-task", Boolean(d.alphabet || day === 10 || day === 9 || day === 8 || d.phrases || d.sequence || memeTask || d.shapePuzzle || d.songQuiz));
+    page.classList.toggle("tp-interactive-task", Boolean(d.snowGlobe || d.alphabet || day === 10 || day === 9 || day === 8 || d.phrases || d.sequence || memeTask || d.shapePuzzle || d.songQuiz));
     page.classList.toggle("tp-alphabet-task", Boolean(d.alphabet));
+    page.classList.toggle("tp-snow-quest", Boolean(d.snowGlobe));
     page.classList.toggle("tp-meme-task", memeTask);
     page.classList.toggle("tp-gift-task", Boolean(d.sequence));
     page.classList.toggle("tp-interactive-illustration", Boolean(d.phrases && d.animation));
@@ -2039,6 +2064,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     if (day === 9) setupHolidayRoom(day);
     if (day === 10) setupCheckout(day);
     if (d.alphabet) setupAlphabetTask(day);
+    if (d.snowGlobe) setupSnowQuest(day);
     if (d.shapePuzzle) setupShapeTask(d.shapePuzzle, day);
 
     // Generic answer textarea (non-task-2)
@@ -2062,6 +2088,8 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     });
   }
   function closeTask(){
+    cleanupSnowQuest?.();
+    cleanupSnowQuest = undefined;
     cleanupCheckout?.();
     cleanupCheckout = undefined;
     taskSongClip?.pause();
