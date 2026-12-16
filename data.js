@@ -222,18 +222,14 @@ window.ADVENT = {
       note: "Снежный шар: словарь, перемещение пяти предметов, вопросы и загадка."
     },
     {
-      d: 17, wd: "чт", type: "screen", min: 10, title: "What would you say?",
-      task: "Watch with subtitles off. Pause before the last line and write what the character might say. Compare with the film.",
-      b1: "Write two lines of dialogue.",
-      b2: "Rewrite the scene so that it ends badly — five lines.",
-      out: "Ваша реплика.",
-      word: "to storm off",
-      note: "Сцена без последней реплики — мгновенный speaking task, который невозможно сделать «правильно».",
-      prompt: "My line: …",
-      media: [
-        { label: "Elf — Buddy meets his dad — 2:48", url: "https://www.youtube.com/watch?v=WeYA5OKAFPQ", note: "остановите за 20 секунд до конца" },
-        { label: "The Office US — Yankee Swap — 4:18", url: "https://www.youtube.com/watch?v=19ulSNSRKyU", note: "для B2, если группа любит сериалы" }
-      ]
+      d: 17, wd: "чт", type: "fun", min: 8, title: "Ugly Sweater Hotline",
+      sweater: true,
+      task: "Try on eight words, then knit three sweaters to order.",
+      b1: "Read each order and choose the right pattern, fit, patch and extra.",
+      b2: "Take turns inventing unusual orders and reading them back to the customer.",
+      out: "Три выполненных заказа и свой дизайн.",
+      word: "an oversized sweater",
+      note: "Сначала интерактивный словарь, затем мастерская и примерка."
     },
     {
       d: 18, wd: "пт", type: "fun", min: 8, title: "Meme translation",

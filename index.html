@@ -381,6 +381,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 }
 </style>
 <link rel="stylesheet" href="task-layout.css?v=snow-quest-16">
+<style>.task-page.framed.tp-sweater-task .task-sheet{overflow-y:auto;overflow-x:hidden}.tp-sweater-task .tp-inner{min-width:0}</style>
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -503,7 +504,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 <script src="account.js?v=day-three-video"></script>
 <script src="student-tree.js?v=ornament-spacing"></script>
-<script src="data.js?v=snow-quest-16"></script>
+<script src="data.js?v=ugly-sweater-17"></script>
 <script>
 (function(){
   "use strict";
@@ -877,6 +878,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
       if (el("#taskPage").hidden) return;
       const sheet = el(".task-sheet"), inner = el("#tpInner");
       inner.style.zoom = "1";
+      if (el("#taskPage").classList.contains("tp-sweater-task")) return;
       const available = sheet.clientHeight;
       const needed = inner.getBoundingClientRect().height;
       if (available && needed > available) inner.style.zoom = Math.max(.25, (available - 2) / needed);
@@ -1953,7 +1955,31 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     });
   }
 
-  let cleanupSnowQuest;
+  let cleanupSnowQuest, cleanupSweater;
+  function sweaterHTML(heading) {
+    return '<section>'+heading+'<iframe id="day17Sweater" title="Ugly Sweater Hotline: vocabulary and knitting game" style="display:block;width:100%;height:520px;border:0;border-radius:8px;background:#fff8e9"></iframe></section>';
+  }
+  function setupSweater() {
+    const frame = el("#day17Sweater");
+    if (!frame) return;
+    const onMessage = event => {
+      if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
+      const d = event.data;
+      if (d?.type === "advent-day17-resize" && Number.isInteger(d.height) && d.height >= 240 && d.height <= 5000) {
+        frame.style.height = d.height + "px";
+        queueTaskFit();
+      }
+      if (d?.type === "advent-day17-ready") {
+        frame.contentWindow.postMessage({type:"advent-day17-restore", text:account.read("sweater.17.pitch","")}, location.origin);
+      }
+      if (d?.type === "advent-day17-pitch" && typeof d.text === "string" && d.text.length <= 1200) {
+        account.save("sweater.17.pitch",d.text);
+      }
+    };
+    window.addEventListener("message",onMessage);
+    frame.src = "day17-sweater/index.html?v=1";
+    cleanupSweater = () => { window.removeEventListener("message",onMessage); frame.remove(); };
+  }
   function snowQuestHTML(heading) {
     return '<section class="day16-snow-quest">' + heading +
       '<iframe id="day16SnowFrame" title="Snow Globe Quest: animated Christmas tree and vocabulary game" allow="fullscreen"></iframe></section>';
@@ -1977,6 +2003,8 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   function openTask(day){
     cleanupSnowQuest?.();
     cleanupSnowQuest = undefined;
+    cleanupSweater?.();
+    cleanupSweater = undefined;
     const d = DOORS[day - 1];
 
     const letters = d.letterList
@@ -2001,7 +2029,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const heading = '<header class="tp-heading"><div class="tp-num">' + String(day).padStart(2, "0") + '</div>' +
       '<h2 class="tp-title">' + esc(d.title) + '</h2></header>';
     const memeTask = Boolean(d.images?.[0]?.starter);
-    el("#tpInner").innerHTML = d.snowGlobe ? snowQuestHTML(heading) : d.alphabet ? alphabetTaskHTML(d, heading) : day === 10 ? checkoutHTML(heading) : day === 9 ? holidayRoomHTML(heading) : day === 8 ? wrappedTaskHTML(heading) : d.songQuiz ? songTaskHTML(d, heading) : d.shapePuzzle ? shapeTaskHTML(d.shapePuzzle, heading) : memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
+    el("#tpInner").innerHTML = d.sweater ? sweaterHTML(heading) : d.snowGlobe ? snowQuestHTML(heading) : d.alphabet ? alphabetTaskHTML(d, heading) : day === 10 ? checkoutHTML(heading) : day === 9 ? holidayRoomHTML(heading) : day === 8 ? wrappedTaskHTML(heading) : d.songQuiz ? songTaskHTML(d, heading) : d.shapePuzzle ? shapeTaskHTML(d.shapePuzzle, heading) : memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
       '<div class="tp-reading">' + heading +
       '<p class="tp-text">' + esc(d.task) + '</p>' +
       items + task2 + shots + media + letters + '</div>' +
@@ -2015,9 +2043,10 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const page = el("#taskPage");
     window.AdventTree?.frame(page, day);
     page.hidden = false;
-    page.classList.toggle("tp-interactive-task", Boolean(d.snowGlobe || d.alphabet || day === 10 || day === 9 || day === 8 || d.phrases || d.sequence || memeTask || d.shapePuzzle || d.songQuiz));
+    page.classList.toggle("tp-interactive-task", Boolean(d.sweater || d.snowGlobe || d.alphabet || day === 10 || day === 9 || day === 8 || d.phrases || d.sequence || memeTask || d.shapePuzzle || d.songQuiz));
     page.classList.toggle("tp-alphabet-task", Boolean(d.alphabet));
-    page.classList.toggle("tp-snow-quest", Boolean(d.snowGlobe));
+    page.classList.toggle("tp-snow-quest", Boolean(d.snowGlobe || d.sweater));
+    page.classList.toggle("tp-sweater-task", Boolean(d.sweater));
     page.classList.toggle("tp-meme-task", memeTask);
     page.classList.toggle("tp-gift-task", Boolean(d.sequence));
     page.classList.toggle("tp-interactive-illustration", Boolean(d.phrases && d.animation));
@@ -2064,6 +2093,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     if (day === 10) setupCheckout(day);
     if (d.alphabet) setupAlphabetTask(day);
     if (d.snowGlobe) setupSnowQuest(day);
+    if (d.sweater) setupSweater();
     if (d.shapePuzzle) setupShapeTask(d.shapePuzzle, day);
 
     // Generic answer textarea (non-task-2)
@@ -2089,6 +2119,8 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
   function closeTask(){
     cleanupSnowQuest?.();
     cleanupSnowQuest = undefined;
+    cleanupSweater?.();
+    cleanupSweater = undefined;
     cleanupCheckout?.();
     cleanupCheckout = undefined;
     taskSongClip?.pause();

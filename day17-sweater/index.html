@@ -1,0 +1,191 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ugly Sweater Hotline</title>
+<style>
+:root{--ink:#174d1a;--wine:#752b39;--paper:#fff8e9;--cream:#f4ead3;--line:#cbb990;--gold:#eab45f}
+*{box-sizing:border-box}body{margin:0;color:var(--wine);background:var(--paper);font:16px/1.45 Georgia,serif}button,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.52;cursor:not-allowed}button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:3px solid #a5511a;outline-offset:3px}
+main{width:100%;display:grid;grid-template-columns: minmax(0,1.08fr) minmax(0,1fr)}
+.studio{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:16px 18px 10px;background:radial-gradient(ellipse at 50% 49%,#386345 0,#244630 58%,#183225 100%);color:var(--cream);position:relative;overflow:hidden}
+.studio::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#ffe8b94f 1px,transparent 1.5px);background-size:27px 27px;mask-image:radial-gradient(ellipse,#0000 40%,#000)}
+.badge,.eyebrow,.group legend{font:700 .72rem/1.25 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.13em}
+.badge{z-index:1;align-self:start;margin:5px 0 0;padding:8px 10px;border:1px solid #fae3b57d;border-radius:4px;color:#fff4d8}
+.preview{display:block;width:min(99%,530px);height:auto;max-height:430px;min-height:0;overflow:visible}
+#hanger{transform-origin:210px 165px;transition:transform .32s ease;filter:drop-shadow(0 11px 9px #10281da8)}
+#hanger.big{transform:scale(1.13)}#crook{transform-origin:210px 163px;transition:transform .28s}#crook.on{transform:rotate(-23deg)}
+#beam{opacity:0}svg.print #beam{animation:sweep .74s ease-out both}svg.print #hanger{animation:pop .46s .56s ease-out}
+@keyframes sweep{0%{opacity:0;transform:translateY(-140px)}20%,82%{opacity:.8}100%{opacity:0;transform:translateY(165px)}}@keyframes pop{50%{translate:0 -6px}}@keyframes spark{50%{opacity:.28;transform:scale(.7)}}#sparkGroup path{transform-box:fill-box;transform-origin:center;animation:spark 1.55s infinite alternate}#sparkGroup path:nth-child(even){animation-delay:.4s}
+.caption{z-index:1;color:#fff4d8;font: .83rem/1.25 ui-monospace,monospace;text-align:center;min-height:1.6em;margin:0 0 6px}
+.panel{padding:clamp(16px,3vw,34px);align-self:center;min-width:0}
+.eyebrow{color:var(--ink);margin:0 0 .45rem}h1{color:var(--ink);font-size:clamp(23px,3.4vw,36px);line-height:1.04;margin:0 0 .5rem}p{margin:.5rem 0}.lead{max-width:45ch}
+.words,.options{display:flex;flex-wrap:wrap;gap:6px;margin:.45rem 0}.chip,.primary,.secondary{padding:6px 10px;min-height:35px;border-radius:4px;border:1px solid #91825b;background:#fffcf2;color:var(--ink)}
+.chip[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}.chip[data-found=true]:not([aria-pressed=true]){background:#e8efd9;border-color:#759260}
+.primary{border-color:var(--ink);background:var(--ink);color:#fff8e9;font-weight:bold;padding:7px 13px}.secondary{margin-left:7px}
+.word-card{background:#f4ead3;border-left:3px solid #b68b49;border-radius:1px 5px 5px 1px;margin:9px 0;padding:8px 11px;min-height:66px}.word-card strong{font-size:1.08rem;color:var(--ink)}.word-card span{font-size:.92rem}.word-card em{display:block;font-size:.92rem;color:#663a38}
+.order{border-left:3px solid #a75a4c;padding:6px 10px;margin:9px 0;background:#f7ecd9;border-radius:2px 6px 6px 2px}.order p{margin:0}.customer{font:700 .75rem ui-monospace,monospace;color:#7a2c3a;margin-bottom:4px!important}
+.group{margin:4px 0;border:0;padding:0;min-width:0}.group legend{padding:0;color:var(--wine);letter-spacing:.07em}.group .options{margin:3px 0 6px}.group .chip{min-height:32px;padding:4px 8px;font-size:.93rem}
+.feedback{margin:.4rem 0;color:#7b2936;font-weight:bold}.feedback:empty{display:none}.feedback.ok{color:var(--ink)}
+.actions{margin-top:9px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.actions .secondary{margin-left:0}details{margin-top:9px;font-size:.92rem}summary{cursor:pointer;color:var(--ink)}textarea{width:100%;min-height:55px;resize:vertical;background:#fffcf2;border:1px solid var(--line);border-radius:4px;padding:7px;color:var(--ink)}[hidden]{display:none!important}
+@media(min-width:700px){.studio{min-height:485px;align-self:stretch}.panel{padding-block:16px}}
+@media(max-width:699px){main{grid-template-columns:1fr}.studio{padding:7px 10px 0}.badge{padding:4px 7px}.preview{max-height:185px}.caption{font-size:.72rem;min-height:1.2em;margin-bottom:5px}.panel{padding:13px 15px 19px}.chip,.primary,.group .chip{min-height:38px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style></head>
+<body><main>
+<section class="studio" aria-label="Animated sweater preview">
+<div class="badge">North Pole Knit Shop</div>
+<svg class="preview" id="preview" viewBox="0 0 420 340" role="img" aria-labelledby="pv-title">
+<title id="pv-title">A Christmas sweater on a hanger</title>
+<defs>
+<path id="shape" d="M153 75Q166 68 180 65C185 87 235 87 240 65Q254 68 267 75L294 90 354 160Q359 166 351 172L319 198Q314 203 308 197L271 155 271 274Q271 282 263 283H157Q149 282 149 274V155L112 197Q106 203 101 198L69 172Q61 166 66 160L126 90Z"/>
+<clipPath id="cut"><use href="#shape"/></clipPath>
+<pattern id="stripes" width="72" height="48" patternUnits="userSpaceOnUse"><rect width="72" height="23" fill="#46684b"/><rect y="25" width="72" height="4" fill="#f3c586"/><path d="M0 22H72M0 46H72" stroke="#fff1d2" stroke-width="1" opacity=".55"/></pattern>
+<pattern id="dots" width="32" height="27" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="3" fill="#f9dab3"/><circle cx="24" cy="21" r="3" fill="#f9dab3"/></pattern>
+<pattern id="stitches" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M1 1L3.5 5.5 6 1" stroke="#fff2c6" stroke-width=".75" opacity=".43" fill="none"/></pattern>
+<linearGradient id="shade"><stop stop-color="#381626" stop-opacity=".38"/><stop offset=".43" stop-color="#ffdf94" stop-opacity=".09"/><stop offset=".62" stop-color="#fff0b5" stop-opacity=".12"/><stop offset="1" stop-color="#351624" stop-opacity=".33"/></linearGradient>
+<radialGradient id="patchGlow"><stop stop-color="#f8e6a1" stop-opacity=".47"/><stop offset="1" stop-color="#f8e6a1" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="210" cy="203" rx="165" ry="127" fill="url(#patchGlow)"/>
+<path d="M209 65V49c0-7 12-10 12-19a11 11 0 0 0-22 0m-58 51 68-28 73 28" stroke="#efd6a4" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g id="hanger">
+<use href="#shape" id="fabric" fill="#a13443" stroke="#522a2f" stroke-width="3"/>
+<g clip-path="url(#cut)"><rect id="printPattern" width="420" height="340" fill="url(#stripes)"/><rect width="420" height="340" fill="url(#shade)"/>
+<path d="M145 260h132v30H145zM63 155l57 42-11 13-57-41zM357 155l-57 42 11 13 57-41z" fill="#5a283b" stroke="#fabc84" stroke-opacity=".65"/>
+<rect width="420" height="340" fill="url(#stitches)" opacity=".75"/></g>
+<path d="M178 68c5 24 59 24 64 0" fill="none" stroke="#642d3e" stroke-width="10"/>
+<path d="M180 70c7 21 54 21 60 0M150 267h120" fill="none" stroke="#edb48a" stroke-dasharray="2 3" opacity=".8"/>
+<g id="crook"><ellipse cx="210" cy="163" rx="34" ry="40" fill="#f6e5bb" stroke="#6b342f" stroke-width="2"/><ellipse cx="210" cy="163" rx="30" ry="36" fill="none" stroke="#a04546" stroke-dasharray="2 3"/>
+<g id="motif"></g></g><g id="poms"></g><g id="sparkGroup" fill="#fff3ac"></g>
+</g>
+<g id="beam" pointer-events="none"><path d="M38 162h344" stroke="#ffedbf" stroke-width="2"/><path d="M54 165h312" stroke="#ffdaad" stroke-width="8" opacity=".28"/></g>
+</svg>
+<div class="caption" id="previewCaption">Swatch rack · Try a word</div>
+</section>
+<section class="panel" id="panel" aria-label="Ugly Sweater Hotline"></section>
+</main>
+<script>
+"use strict";
+const $=q=>document.querySelector(q);
+const vocab=[
+ ["striped","в полоску","a striped sweater",()=>{design.pattern="stripes";}],
+ ["polka-dot","в горошек","a polka-dot sweater",()=>{design.pattern="dots";}],
+ ["plain","однотонный, без рисунка","a plain sweater",()=>{design.pattern="plain";}],
+ ["sparkly","блестящий, сверкающий","something sparkly",()=>{design.trim="spark";}],
+ ["crooked","кривой, наклонённый","a crooked snowman patch",()=>{design.patch="snow";design.finish="crooked";}],
+ ["a patch","нашивка","a gingerbread patch",()=>{design.patch="ginger";design.finish="straight";}],
+ ["oversized","свободный, намеренно на размер больше","an oversized sweater",()=>{design.fit="big";}],
+ ["a pom-pom","помпон","add a pom-pom",()=>{design.trim="pom";}]
+];
+const fields=[
+ ["pattern","Pattern",[["stripes","Striped"],["dots","Polka-dot"],["plain","Plain"]]],
+ ["fit","Fit",[["regular","Regular"],["big","Oversized"]]],
+ ["patch","Patch",[["snow","Snowman"],["ginger","Gingerbread"],["tree","Christmas tree"]]],
+ ["finish","Patch position",[["straight","Straight"],["crooked","Crooked"]]],
+ ["trim","Extra",[["none","No extras"],["spark","Sparkly stars"],["pom","Pom-pom"]]]
+];
+const orders=[
+ {client:"Order 01 · The office party",note:"A striped sweater, regular fit. Add a crooked snowman patch. No sparkly bits or pom-poms, please.",want:{pattern:"stripes",fit:"regular",patch:"snow",finish:"crooked",trim:"none"}},
+ {client:"Order 02 · The cookie club",note:"Something oversized and polka-dot, please. Put a gingerbread patch on straight and add a pom-pom.",want:{pattern:"dots",fit:"big",patch:"ginger",finish:"straight",trim:"pom"}},
+ {client:"Order 03 · The Christmas karaoke host",note:"A plain sweater in a regular fit, with a straight Christmas tree patch. Make it sparkly, so the back row can see me!",want:{pattern:"plain",fit:"regular",patch:"tree",finish:"straight",trim:"spark"}}
+];
+const motifs={
+ snow:'<circle cx="210" cy="174" r="15" fill="#fff9ed"/><circle cx="210" cy="153" r="11" fill="#fff9ed"/><path d="M199 145h22v4h-22zm4-9h13v9h-13z" fill="#244734"/><path d="M208 155l13 3-13 3z" fill="#de8439"/><circle cx="208" cy="152" r="1.25" fill="#452f29"/><path d="M199 162h22m-4 0 4 9" stroke="#a13443" stroke-width="4"/>',
+ ginger:'<path d="m210 157-15 2m15-2 15 2m-15 0-7 23m7-23 7 23" stroke="#a8663b" stroke-linecap="round" stroke-width="10"/><ellipse cx="210" cy="157" rx="8" ry="16" fill="#a8663b"/><circle cx="210" cy="146" r="10" fill="#a8663b"/><path d="M207 148q3 3 6 0m-18 7v7m30-7v7" stroke="#fff3d4" stroke-width="1.4" fill="none"/><circle cx="210" cy="162" r="2" fill="#f1ca73"/><circle cx="210" cy="169" r="2" fill="#f1ca73"/>',
+ tree:'<path d="M207 178h6v9h-6z" fill="#9b6039"/><path d="m210 139 12 16h-5l11 12h-7l10 12h-42l10-12h-7l11-12h-5z" fill="#376747"/><path d="M210 130l1.7 5 5.3.2-4.1 3.2 1.6 4.9-4.5-2.9-4.5 2.9 1.6-4.9-4.1-3.2 5.3-.2z" fill="#c38527"/><circle cx="201" cy="172" r="2.7" fill="#a13443"/><circle cx="214" cy="159" r="2.3" fill="#f6d47f"/><circle cx="220" cy="174" r="2.3" fill="#a13443"/>'
+};
+const base=()=>({pattern:"stripes",fit:"regular",patch:"snow",finish:"straight",trim:"none"});
+let design=base(), seen=new Set(), active=-1, step=-1, chosen={}, knitting=false, passed=false, draft="";
+const caption=$("#previewCaption");
+function paint(captionText) {
+ const h=$("#hanger"), p=$("#printPattern");
+ h.classList.toggle("big",design.fit==="big");$("#crook").classList.toggle("on",design.finish==="crooked");
+ $("#fabric").setAttribute("fill",design.pattern==="dots"?"#376350":design.pattern==="plain"?"#983a4b":"#a13443");
+ p.setAttribute("fill",design.pattern==="plain"?"none":design.pattern==="dots"?"url(#dots)":"url(#stripes)");
+ $("#motif").innerHTML=motifs[design.patch];
+ $("#poms").innerHTML=design.trim==="pom" ? '<path d="M257 111q17 7 23 25" stroke="#f3d9ae" stroke-width="2.5" fill="none"/><circle cx="282" cy="141" r="10" fill="#f3bb76" stroke="#fff0ca" stroke-dasharray="1 2" stroke-width="4"/>' : "";
+ $("#sparkGroup").innerHTML=design.trim==="spark" ? [[167,112],[255,112],[160,212],[255,211],[193,222],[228,231],[284,129],[131,127]].map(([x,y])=>'<path d="M'+x+' '+(y-7)+'l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>').join("") : "";
+ if(captionText)caption.textContent=captionText;
+ const labels=fields.map(([k,,opts])=>opts.find(([v])=>v===design[k])[1]);
+ $("#pv-title").textContent=labels.join(", ")+" Christmas sweater on a hanger";
+}
+const panel=$("#panel");
+const heading=(label,title,lead='')=>'<p class="eyebrow">'+label+'</p><h1 tabindex="-1">'+title+'</h1>'+(lead?'<p class="lead">'+lead+'</p>':'');
+function renderLearn(){
+ panel.innerHTML=heading("01 / Swatch rack","Try the words on","Click a word. See what changes on the sweater.")+
+ '<div class="words">'+vocab.map(([w],i)=>'<button type="button" class="chip" data-word="'+i+'" aria-pressed="false">'+w+'</button>').join("")+'</div>'+
+ '<div class="word-card" aria-live="polite"></div><div class="actions"><button type="button" class="primary" data-act="start">Open the order book</button><span data-count></span></div>';
+ syncLearn();paint("Swatch rack · Try a word");
+}
+function syncLearn(){
+ panel.querySelectorAll("[data-word]").forEach((b,i)=>{b.dataset.found=seen.has(i);b.setAttribute("aria-pressed",i===active);});
+ const a=vocab[active];$(".word-card").innerHTML=a?'<strong>'+a[0]+'</strong><br><span lang="ru">'+a[1]+'</span><em>'+a[2]+'</em>':"Pick any word to start.";
+ $("[data-count]").textContent=seen.size+" / "+vocab.length+" explored";
+ $('[data-act="start"]').disabled=seen.size!==vocab.length;
+}
+const choices=()=>fields.map(([name,group,options])=>'<fieldset class="group"><legend>'+group+'</legend><div class="options">'+options.map(([value,label])=>'<button type="button" class="chip" data-field="'+name+'" data-value="'+value+'" aria-pressed="'+(chosen[name]===value)+'">'+label+'</button>').join("")+'</div></fieldset>').join("");
+const glossary=()=>'<details><summary>Look up a word</summary>'+vocab.map(([w,ru])=>'<p><strong>'+w+'</strong> <span lang="ru">'+ru+'</span></p>').join("")+'</details>';
+function renderOrder(){
+ const o=orders[step];
+ panel.innerHTML=heading("02 / Order "+(step+1)+" of "+orders.length,"The hotline is ringing!")+
+ '<div class="order"><p class="customer">'+o.client+'</p><p>'+o.note+'</p></div>'+choices()+
+ '<p class="feedback" role="status"></p><div class="actions"><button type="button" class="primary" data-act="knit">Knit it!</button><button type="button" class="secondary" data-act="next" hidden>'+ (step===orders.length-1?"Open the fitting room":"Next order")+'</button></div>'+glossary();
+ paint("Live preview · Choose a detail");
+}
+function renderFree(){
+ chosen={...design};
+ panel.innerHTML=heading("03 / Fitting room","Make your own monstrosity","Design a sweater for a Christmas party. The worse it looks, the better.")+
+ choices()+'<div class="actions"><button type="button" class="primary" data-act="wear">Try it on!</button></div>'+
+ '<div data-look hidden><p><strong>Customer:</strong> “Would you wear that in public?”</p><p>Use at least two words from the swatch rack. Say it out loud or write it here.</p><p><em>“It’s … with … . I would / wouldn’t wear it because …”</em></p><label for="pitch" class="eyebrow">Your reply</label><textarea maxlength="1200" id="pitch"></textarea></div>'+
+ '<details><summary>Play together</summary><p>Customer: invent a strange order with three details. Designer: repeat it back, then knit it. Swap roles.</p></details>'+glossary()+
+ '<div class="actions"><button type="button" class="secondary" data-act="reset">Start over</button></div>';
+ $("#pitch").value=draft;
+ paint("Fitting room · Your design");
+}
+function go(n){
+ knitting=passed=false;step=n;chosen={};if(n===-1){active=-1;seen.clear();design=base();renderLearn();}else if(n===orders.length)renderFree();else {design=base();renderOrder();}
+ panel.querySelector("h1").focus();window.scrollTo(0,0);
+}
+function feedback(msg,good=false){const f=$(".feedback");f.classList.toggle("ok",good);f.textContent=msg;}
+function animate(fn){
+ knitting=true;const svg=$("#preview");svg.classList.remove("print");void svg.getBoundingClientRect();svg.classList.add("print");
+ caption.textContent="Knitting…";window.setTimeout(()=>{knitting=false;svg.classList.remove("print");fn();},window.matchMedia("(prefers-reduced-motion:reduce)").matches?40:960);
+}
+panel.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b||knitting)return;
+ if(b.hasAttribute("data-word")&&step===-1){
+  active=Number(b.dataset.word);seen.add(active);design=base();vocab[active][3]();syncLearn();paint(vocab[active][2]);return;
+ }
+ if(b.dataset.field&&!passed){
+  const k=b.dataset.field;chosen[k]=design[k]=b.dataset.value;
+  panel.querySelectorAll('[data-field="'+k+'"]').forEach(btn=>btn.setAttribute("aria-pressed",btn===b));
+  if(step<orders.length)feedback("");else $("[data-look]").hidden=true;
+  paint(step<orders.length?"Live preview · Choose a detail":"Fitting room · Your design");return;
+ }
+ switch(b.dataset.act){
+ case "start":if(seen.size===vocab.length)go(0);break;
+ case "knit":{
+   if(passed)return;
+   const missing=fields.filter(([k])=>!Object.hasOwn(chosen,k));
+   if(missing.length){feedback("Choose: "+missing.map(a=>a[1].toLowerCase()).join(", ")+".");return;}
+   animate(()=>{
+    const wrong=fields.filter(([k])=>chosen[k]!==orders[step].want[k]);
+    if(wrong.length){paint("Returned to the shop");feedback("Not quite. Check the "+wrong.map(a=>a[1].toLowerCase()).join(", ")+".");return;}
+    paint("✓ Order accepted");feedback("Perfect match. The customer will love it!",true);passed=true;b.hidden=true;
+    const next=$('[data-act="next"]');next.hidden=false;next.focus();
+   });break;
+ }
+ case "next":if(passed)go(step+1);break;
+ case "wear":animate(()=>{paint("Your one-of-a-kind sweater");$("[data-look]").hidden=false;$("[data-look]").scrollIntoView({block:"nearest"});});break;
+ case "reset":go(-1);break;
+ }
+});
+panel.addEventListener("input",e=>{
+ if(e.target.id!=="pitch")return;
+ draft=e.target.value;
+ if(parent!==window)parent.postMessage({type:"advent-day17-pitch",text:draft},location.origin);
+});
+if(parent!==window){
+ const main=document.querySelector("main");
+ const height=()=>parent.postMessage({type:"advent-day17-resize",height:Math.ceil(main.getBoundingClientRect().height)},location.origin);
+ new ResizeObserver(height).observe(main);
+ window.addEventListener("message",e=>{if(e.source!==parent||e.origin!==location.origin||e.data?.type!=="advent-day17-restore")return;if(typeof e.data.text==="string"){draft=e.data.text;if($("#pitch"))$("#pitch").value=draft;}});
+ parent.postMessage({type:"advent-day17-ready"},location.origin);
+}
+renderLearn();
+</script></body></html>
