@@ -241,7 +241,7 @@ window.ADVENT = {
         { file: "pterodactyl.webp", alt: "A roast pterodactyl with spread wings on a festive dinner table.", lines: ["В этом году много не будем готовить."] },
         { file: "loki.webp", alt: "Loki the dog, caught with bread.", lines: ["Не трогай, это на Новый год."] },
         { file: "take-home.webp", alt: "A man arrives empty-handed and leaves carrying a stack of food containers.", lines: ["Тебе с собой положить?", "Нет, спасибо.", "– Я уже положила."], layout: "take-home" },
-        { file: "next-year.webp", alt: "A skeleton sits at a desk in front of a video call.", lines: ["Давайте уже в следующем году."] },
+        { file: "next-year.webp", alt: "A skeleton sits at a desk in front of a video call.", lines: ["Коллеги, может, созвонимся?", "Давайте уже в следующем году."] },
         { file: "red-nose.webp", alt: "A Christmas tree light makes a cat’s nose glow red.", layout: "red-nose", lines: ["На носу уже", "Новый год."] },
         { file: "tangerine.webp", alt: "A man starts peeling an enormous orange after the first snowflake.", layout: "tangerine", lines: ["Одна снежинка в ноябре падает на землю.", "Я: «Ну всё, пора»."] }
       ]
