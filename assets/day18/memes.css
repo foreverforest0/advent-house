@@ -56,3 +56,6 @@
 .mc-editor .mc-red-nose { --mc-ratio:.943; }
 .mc-editor .mc-tangerine { --mc-ratio:1.087; }
 @media(max-width:720px) { .mc-editor .mc-picture { width:min(100%, 340px, calc(clamp(240px, 49dvh, 370px) * var(--mc-ratio,.74))); } }
+
+/* Keep both faces and the takeaway stack visible below the original crop. */
+.mc-take-home .mc-source { inset: auto 5% 9%; }
