@@ -233,13 +233,18 @@ window.ADVENT = {
     },
     {
       d: 18, wd: "пт", type: "fun", min: 8, title: "Meme translation",
-      task: "Translate a Russian New Year meme for an English-speaking reader. Explain the joke in two sentences.",
-      b1: "Translate, then add “It’s funny because…”.",
-      b2: "Adapt it: change the reference so that a British person gets it instantly.",
-      out: "Мем + перевод.",
+      task: "Swipe through the memes. Rewrite each caption in English so the joke still works. Your translations appear on the board as you type.",
       word: "to land a joke",
-      note: "Лучшее упражнение на культурный перенос. Сразу видно, где калька, а где живой язык.",
-      prompt: "It’s funny because …"
+      note: "Не переводите дословно: сохраните шутку.",
+      prompt: "Meme #…: …\nMeme #…: …",
+      memeTranslations: [
+        { file: "pterodactyl.webp", alt: "A roast pterodactyl with spread wings on a festive dinner table.", lines: ["В этом году много не будем готовить."] },
+        { file: "loki.webp", alt: "Loki the dog, caught with bread.", lines: ["Не трогай, это на Новый год."] },
+        { file: "take-home.webp", alt: "A man arrives empty-handed and leaves carrying a stack of food containers.", lines: ["Тебе с собой положить?", "Нет, спасибо.", "– Я уже положила."], layout: "take-home" },
+        { file: "next-year.webp", alt: "A skeleton sits at a desk in front of a video call.", lines: ["Давайте уже в следующем году."] },
+        { file: "red-nose.webp", alt: "A Christmas tree light makes a cat’s nose glow red.", layout: "red-nose", lines: ["На носу уже", "Новый год."] },
+        { file: "tangerine.webp", alt: "A man starts peeling an enormous orange after the first snowflake.", layout: "tangerine", lines: ["Одна снежинка в ноябре падает на землю.", "Я: «Ну всё, пора»."] }
+      ]
     },
     {
       d: 19, wd: "сб", type: "culture", min: 9, title: "A tradition that died out",

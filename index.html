@@ -381,6 +381,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 }
 </style>
 <link rel="stylesheet" href="task-layout.css?v=snow-quest-16">
+<link rel="stylesheet" href="assets/day18/memes.css?v=carousel1">
 <style>.task-page.framed.tp-sweater-task .task-sheet{overflow-y:auto;overflow-x:hidden}.tp-sweater-task .tp-inner{min-width:0}</style>
 </head>
 <body>
@@ -504,7 +505,8 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 <script src="account.js?v=day-three-video"></script>
 <script src="student-tree.js?v=ornament-spacing"></script>
-<script src="data.js?v=ugly-sweater-17"></script>
+<script src="data.js?v=meme-carousel-18"></script>
+<script src="assets/day18/memes.js?v=carousel1"></script>
 <script>
 (function(){
   "use strict";
@@ -878,7 +880,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
       if (el("#taskPage").hidden) return;
       const sheet = el(".task-sheet"), inner = el("#tpInner");
       inner.style.zoom = "1";
-      if (el("#taskPage").classList.contains("tp-sweater-task")) return;
+      if (el("#taskPage").matches(".tp-sweater-task,.tp-translation-memes")) return;
       const available = sheet.clientHeight;
       const needed = inner.getBoundingClientRect().height;
       if (available && needed > available) inner.style.zoom = Math.max(.25, (available - 2) / needed);
@@ -2029,7 +2031,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const heading = '<header class="tp-heading"><div class="tp-num">' + String(day).padStart(2, "0") + '</div>' +
       '<h2 class="tp-title">' + esc(d.title) + '</h2></header>';
     const memeTask = Boolean(d.images?.[0]?.starter);
-    el("#tpInner").innerHTML = d.sweater ? sweaterHTML(heading) : d.snowGlobe ? snowQuestHTML(heading) : d.alphabet ? alphabetTaskHTML(d, heading) : day === 10 ? checkoutHTML(heading) : day === 9 ? holidayRoomHTML(heading) : day === 8 ? wrappedTaskHTML(heading) : d.songQuiz ? songTaskHTML(d, heading) : d.shapePuzzle ? shapeTaskHTML(d.shapePuzzle, heading) : memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
+    el("#tpInner").innerHTML = d.memeTranslations ? AdventMemeCarousel.html(d, heading) : d.sweater ? sweaterHTML(heading) : d.snowGlobe ? snowQuestHTML(heading) : d.alphabet ? alphabetTaskHTML(d, heading) : day === 10 ? checkoutHTML(heading) : day === 9 ? holidayRoomHTML(heading) : day === 8 ? wrappedTaskHTML(heading) : d.songQuiz ? songTaskHTML(d, heading) : d.shapePuzzle ? shapeTaskHTML(d.shapePuzzle, heading) : memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
       '<div class="tp-reading">' + heading +
       '<p class="tp-text">' + esc(d.task) + '</p>' +
       items + task2 + shots + media + letters + '</div>' +
@@ -2047,6 +2049,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     page.classList.toggle("tp-alphabet-task", Boolean(d.alphabet));
     page.classList.toggle("tp-snow-quest", Boolean(d.snowGlobe || d.sweater));
     page.classList.toggle("tp-sweater-task", Boolean(d.sweater));
+    page.classList.toggle("tp-translation-memes", Boolean(d.memeTranslations));
     page.classList.toggle("tp-meme-task", memeTask);
     page.classList.toggle("tp-gift-task", Boolean(d.sequence));
     page.classList.toggle("tp-interactive-illustration", Boolean(d.phrases && d.animation));
@@ -2087,6 +2090,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     if (d.phrases) setupTask2(d);
     if (d.sequence) setupTask3(d, day);
     if (memeTask) setupMemes(d, day);
+    if (d.memeTranslations) AdventMemeCarousel.mount(el("#tpInner"), d.memeTranslations, account);
     if (d.songQuiz) setupSongTask(d, day);
     if (day === 8) setupWrappedTask(day);
     if (day === 9) setupHolidayRoom(day);
