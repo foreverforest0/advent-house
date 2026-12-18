@@ -1,0 +1,8 @@
+English Wrapped 2026 visual and media credits
+
+Grand Central Terminal in March 2025 by Kevin Payravi, CC BY-SA 4.0. Resized and re-encoded to WebP; cropped on screen. The bundled adaptation is also CC BY-SA 4.0.
+https://commons.wikimedia.org/wiki/File:Main_Concourse_(Grand_Central_Terminal)_interior_in_March_2025.jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Visual scene renders from Butter Creatives’ Wrap Anything, MIT (see vendor/Butter-LICENSE.txt).
+Fonts: see the OFL notices in vendor/.
