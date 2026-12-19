@@ -155,7 +155,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opa
 .win .mark{position:absolute;right:-4px;bottom:-4px;width:12px;height:12px;border-radius:50%;background:var(--green);opacity:0;transition:opacity .3s .2s;pointer-events:none;box-shadow:0 0 0 2px var(--paper);}
 .win.done .mark{opacity:1}
 </style>
-<link rel="stylesheet" href="student-tree.css?v=shared-tree-frames">
+<link rel="stylesheet" href="student-tree.css?v=all-ornaments-1">
 <style>
 .raccoon-tail { transform-origin: 1359px 765px; animation: tail-sway 2.3s ease-in-out infinite alternate; }
 @keyframes tail-sway { from { transform: rotate(-4deg); } to { transform: rotate(5deg); } }
@@ -467,6 +467,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 <section class="tree-page" id="treePage" aria-labelledby="treeTitle" hidden>
   <h1 id="treeTitle">Christmas Tree</h1>
   <button class="tree-button tree-back" id="treeBack" type="button">← Back</button>
+  <button class="tree-button tree-gallery-button" id="treeGalleryButton" type="button" aria-haspopup="dialog">All ornaments</button>
   <button class="tree-tools" id="treeTools" type="button" aria-label="Draw an ornament">
     <img loading="lazy" src="assets/pencil.png" alt="">
   </button>
@@ -479,6 +480,13 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     <p id="treeSharedStatus" role="status"></p>
   </div>
 </section>
+<dialog class="ornament-gallery" id="ornamentGallery" aria-labelledby="ornamentGalleryTitle">
+  <header><h2 id="ornamentGalleryTitle">All ornaments</h2>
+    <form method="dialog"><button class="tree-button" type="submit">Close</button></form>
+  </header>
+  <p id="ornamentGalleryMessage" hidden></p>
+  <ul id="ornamentGalleryList" class="ornament-gallery-list"></ul>
+</dialog>
 <dialog class="ornament-editor" id="ornamentEditor" aria-labelledby="ornamentTitle">
   <h2 id="ornamentTitle">Draw an Ornament</h2>
   <div class="editor-controls">
@@ -504,8 +512,8 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </dialog>
 
 </div>
-<script src="account.js?v=day-three-video"></script>
-<script src="student-tree.js?v=ornament-spacing"></script>
+<script src="account.js?v=ornament-retry-1"></script>
+<script src="student-tree.js?v=all-ornaments-1"></script>
 <script src="data.js?v=christmas-beat-20"></script>
 <script src="assets/day18/memes.js?v=caption-board3"></script>
 <script>

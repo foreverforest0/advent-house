@@ -317,3 +317,37 @@ body { background: #252e50 }
 
 .tree-classmate { pointer-events: none }
 .tree-ornament-movable { z-index: 1 }
+
+/* Keep every drawing available at full size, even when the tree is crowded. */
+#treeBranches .tree-classmate { width: 13%; pointer-events: auto; }
+#treeBranches .ornament-nameable:not(.tree-ornament-movable) { cursor: pointer; }
+.tree-gallery-button {
+  position: absolute; z-index: 2; top: 64px; left: 12px;
+  max-width: calc(100% - 24px);
+}
+.tree-status:not(:has(p:not([hidden]):not(:empty))) { display: none; }
+.ornament-gallery {
+  box-sizing: border-box;
+  width: min(710px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  background: #f5f1e7;
+  color: #70251f;
+  border: 1px solid #174d1a;
+  border-radius: 4px;
+  padding: clamp(12px, 3vw, 24px);
+  overflow: auto;
+  font: 16px var(--serif);
+}
+.ornament-gallery::backdrop { background: rgba(24, 43, 27, .65); }
+.ornament-gallery > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ornament-gallery h2 { margin: 0; color: #174d1a; font: 400 clamp(22px, 5vw, 36px)/1.1 var(--heading); }
+.ornament-gallery-list {
+  list-style: none; margin: 14px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px;
+}
+.ornament-gallery-list li {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  gap: 4px; padding: 6px 4px; background: #fff9;
+  text-align: center; overflow-wrap: anywhere;
+}
+.ornament-gallery-list img { display: block; width: min(92px, 100%); aspect-ratio: 1; object-fit: contain; }

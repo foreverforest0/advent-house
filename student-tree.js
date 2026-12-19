@@ -30,6 +30,9 @@
   const treeStatus = byId("treeStatus"), guide = byId("ornamentGuide");
   const account = window.AdventAccount;
   const cacheKey = "ornament.";
+  const gallery = byId("ornamentGallery"), galleryButton = byId("treeGalleryButton");
+  const galleryList = byId("ornamentGalleryList"), galleryMessage = byId("ornamentGalleryMessage");
+  let sharedState = "loading";
   const history = [];
   const brushCache = new Map();
   let pencilScale = 1;
@@ -79,11 +82,42 @@
     }
   }
 
+  // Leave the tree footer clear without changing any saved position.
+  const liftFromFooter = ({x, y}) => ({x, y: Math.min(87, 15 + (y - 15) * .9)});
+  const sharedSlots = slots.map(liftFromFooter);
+
+  function updateGallery() {
+    const ornaments = [...byId("treeBranches").querySelectorAll(".tree-ornament")];
+    galleryButton.textContent = sharedState === "ready"
+      ? "All ornaments · " + ornaments.length : "All ornaments";
+    if (!gallery.open) return;
+    byId("ornamentGalleryTitle").textContent = sharedState === "ready"
+      ? "All ornaments (" + ornaments.length + ")" : "All ornaments";
+    galleryMessage.hidden = sharedState === "ready" && ornaments.length > 0;
+    galleryMessage.textContent = sharedState === "error"
+      ? "Shared ornaments couldn’t load. We’ll retry shortly."
+      : sharedState === "loading" ? "Loading shared ornaments…" : "No ornaments have been hung yet.";
+    galleryList.replaceChildren(...ornaments.map(original => {
+      const item = document.createElement("li"), image = new Image(), caption = document.createElement("span");
+      image.src = original.src;
+      image.alt = "";
+      image.loading = "lazy";
+      caption.textContent = original.dataset.ornamentName || "Unnamed";
+      item.append(image, caption);
+      return item;
+    }));
+  }
+  galleryButton.addEventListener("click", () => {
+    gallery.showModal();
+    updateGallery();
+    if (sharedState !== "ready") void refreshClassmates();
+  });
+
   function availableOrnamentPosition(preferred, occupied) {
     let best = preferred;
     let bestClearance = -1;
     const distance = (a, b) => Math.hypot((a.x - b.x) / 13, (a.y - b.y) / 9);
-    const candidates = [preferred, ...slots.slice().sort((a, b) => distance(a, preferred) - distance(b, preferred))];
+    const candidates = [preferred, ...sharedSlots.slice().sort((a, b) => distance(a, preferred) - distance(b, preferred))];
     for (const candidate of candidates) {
       const clearance = Math.min(...occupied.map(position => distance(position, candidate)));
       if (clearance >= 1) return candidate;
@@ -109,7 +143,7 @@
         image.className = "tree-ornament tree-classmate";
         image.draggable = false;
         const slot = slots[(seed % slots.length + number - 1) % slots.length];
-        const preferred = position || slot || slots[0];
+        const preferred = liftFromFooter(position && Number.isFinite(position.x) && Number.isFinite(position.y) ? position : (slot || slots[0]));
         const visiblePosition = availableOrnamentPosition(preferred, occupied);
         occupied.push(visiblePosition);
         place(image, visiblePosition);
@@ -117,6 +151,7 @@
         branch.append(image);
       }
     }
+    updateGallery();
   }
 
   async function refreshClassmates() {
@@ -124,9 +159,12 @@
     loadingClassmates = true;
     try {
       classmates = await account.sharedOrnaments();
+      sharedState = "ready";
       renderClassmates();
       byId("treeSharedStatus").textContent = "";
     } catch {
+      sharedState = "error";
+      updateGallery();
       byId("treeSharedStatus").textContent = "Classmates’ ornaments couldn’t load. We’ll retry shortly.";
     } finally {
       loadingClassmates = false;
@@ -384,7 +422,7 @@
       updateControls();
     }
     if (!saved) {
-      editorStatus.textContent = "Could not sync your ornament yet. Try again.";
+      editorStatus.textContent = "Your ornament hasn’t reached the shared tree yet. Keep this tab open and tap Hang it up again when you’re back online.";
       return;
     }
     displayTree();
@@ -392,7 +430,7 @@
     byId("treeMoveHint").hidden = false;
     treeStatus.textContent = "Day " + day + " ornament saved.";
   });
-  byId("treeBack").addEventListener("click", () => { scene.hidden = true; });
+  byId("treeBack").addEventListener("click", () => { if (gallery.open) gallery.close(); scene.hidden = true; });
   displayTree();
   window.AdventTree = {
     refresh() {
@@ -411,7 +449,7 @@
       scene.hidden = false;
       tools.disabled = !day;
       byId("treeMoveHint").hidden = !Array.from({ length: 31 }, (_, i) => read(i + 1)).some(Boolean);
-      treeStatus.textContent = day ? "" : "Complete a task to draw an ornament.";
+      treeStatus.textContent = "";
       displayTree();
       void refreshClassmates();
       if (draw) openEditor();

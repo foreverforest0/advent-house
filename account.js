@@ -51,15 +51,25 @@
     status("Saving…");
     flight = (async () => {
       try {
+        let blockedItem = false;
         for (const [key, value] of batch) {
-          if (keepalive && JSON.stringify(value).length > 55000) return false;
-          await request("/api/progress", "PUT", { id, key, value }, keepalive);
+          if (keepalive && JSON.stringify(value).length > 55000) continue;
+          try {
+            await request("/api/progress", "PUT", { id, key, value }, keepalive);
+          } catch (error) {
+            // Keep a rejected change on this device, but don't let it block
+            // all newer changes. Authentication and network errors still stop the batch.
+            if (![400, 413, 422].includes(error.status)) throw error;
+            blockedItem = true;
+            continue;
+          }
           if (pending[key] === value) delete pending[key];
           persist();
         }
-        failed = false;
-        status(Object.keys(pending).length ? "Saving…" : "Saved");
-        return true;
+        failed = blockedItem;
+        status(blockedItem ? "Some changes haven’t synced yet. Retrying…" :
+          Object.keys(pending).length ? "Saving…" : "Saved");
+        return !blockedItem;
       } catch (error) {
         failed = true;
         status(error.status === 401 || error.status === 409 ? "Sign in again to sync your changes." : "Sync paused. Retrying…");
@@ -86,7 +96,7 @@
   async function saveNow(key, value) {
     save(key, value);
     while (Object.hasOwn(pending, key)) {
-      if (!await flush()) return false;
+      if (!await flush()) return !Object.hasOwn(pending, key);
     }
     return true;
   }
