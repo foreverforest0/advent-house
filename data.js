@@ -258,15 +258,9 @@ window.ADVENT = {
       items: { a: ["Например: карнавальные костюмы из марли, стенгазеты, походы в баню 31-го, самодельные ёлочные игрушки."] }
     },
     {
-      d: 20, wd: "вс", type: "talk", min: 9, title: "2026 in five words",
-      task: "Summarise your 2026 in five words. Avoid “good” and “bad”. Tell the story behind two of them.",
-      b1: "Five words plus one sentence for each.",
-      b2: "Then write your year as a 30-word news headline and explain the choice.",
-      out: "Пять слов + история двух.",
-      word: "a turning point",
-      note: "Ограничение «не good и не bad» — самый быстрый способ вытащить настоящую лексику.",
-      prompt: "My five words: …",
-      items: { a: ["chaotic", "quiet", "expensive", "finally", "unexpected", "slow", "brave", "lucky"] }
+      d: 20, wd: "вс", type: "music", min: 6, title: "Christmas on Beat",
+      task: "Say the Christmas words out loud as the green frame lands on each picture.",
+      rhythmVideo: true
     },
     {
       d: 21, wd: "пн", type: "music", min: 8, title: "The song of your year",

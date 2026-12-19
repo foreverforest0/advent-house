@@ -383,6 +383,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 <link rel="stylesheet" href="task-layout.css?v=snow-quest-16">
 <link rel="stylesheet" href="assets/day18/memes.css?v=caption-board3">
 <style>.task-page.framed.tp-sweater-task .task-sheet{overflow-y:auto;overflow-x:hidden}.tp-sweater-task .tp-inner{min-width:0}</style>
+<link rel="stylesheet" href="assets/day20/rhythm.css?v=1">
 </head>
 <body>
 <div class="account-gate" id="accountGate">
@@ -505,7 +506,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
 </div>
 <script src="account.js?v=day-three-video"></script>
 <script src="student-tree.js?v=ornament-spacing"></script>
-<script src="data.js?v=meme-caption-board-18"></script>
+<script src="data.js?v=christmas-beat-20"></script>
 <script src="assets/day18/memes.js?v=caption-board3"></script>
 <script>
 (function(){
@@ -880,7 +881,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
       if (el("#taskPage").hidden) return;
       const sheet = el(".task-sheet"), inner = el("#tpInner");
       inner.style.zoom = "1";
-      if (el("#taskPage").matches(".tp-sweater-task,.tp-translation-memes")) return;
+      if (el("#taskPage").matches(".tp-sweater-task,.tp-translation-memes,.tp-rhythm-task")) return;
       const available = sheet.clientHeight;
       const needed = inner.getBoundingClientRect().height;
       if (available && needed > available) inner.style.zoom = Math.max(.25, (available - 2) / needed);
@@ -2002,7 +2003,35 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     frame.src = "day16-scene/index.html?v=gingerbread16";
     cleanupSnowQuest = () => { window.removeEventListener("message",onMessage); frame.remove(); };
   }
+  function rhythmHTML(heading) {
+    return '<section class="rhythm-brief">' + heading +
+      '<h3>1. Warm up</h3><p>Say the three words out loud. Tap each card for its meaning.</p>' +
+      '<div class="rhythm-words">' +
+      '<details><summary><span aria-hidden="true">🔔</span> bell</summary><span lang="ru">колокольчик</span></details>' +
+      '<details><summary><span aria-hidden="true">🎄</span> tree</summary><span lang="ru">ёлка</span></details>' +
+      '<details><summary><span aria-hidden="true">⛄</span> snowman</summary><span lang="ru">снеговик</span></details></div>' +
+      '<h3>2. Catch the beat</h3><p>Press play. Say each word when the green frame lands on it. If you miss one, jump back in on the next beat.</p>' +
+      '<h3>3. Play it again</h3><p>Replay your trickiest round. Playing together? Take turns saying one word each.</p></section>' +
+      '<section class="rhythm-stage" aria-label="Rhythm challenge video">' +
+      '<video id="rhythmVideo" controls playsinline preload="none" poster="assets/day20/preview.webp" src="assets/day20/christmas-rhythm.mp4" aria-label="Say the Word on Beat Christmas challenge"></video>' +
+      '<div class="rhythm-controls" aria-label="Playback speed"><button type="button" class="tp-step-btn" data-rhythm-rate="0.75" aria-pressed="false">Slow practice</button>' +
+      '<button type="button" class="tp-step-btn on" data-rhythm-rate="1" aria-pressed="true">Original speed</button></div>' +
+      '<p class="rhythm-status" id="rhythmStatus" role="status"></p></section>';
+  }
+  function setupRhythm() {
+    const video = el("#rhythmVideo");
+    const rates = Array.from(document.querySelectorAll("[data-rhythm-rate]"));
+    const sync = () => rates.forEach(button => {
+      const current = Number(button.dataset.rhythmRate) === video.playbackRate;
+      button.classList.toggle("on", current);
+      button.setAttribute("aria-pressed", String(current));
+    });
+    rates.forEach(button => button.addEventListener("click", () => { video.playbackRate = Number(button.dataset.rhythmRate); sync(); }));
+    video.addEventListener("ratechange", sync);
+    video.addEventListener("error", () => { el("#rhythmStatus").textContent = "The video didn’t load. Refresh the page and try again."; });
+  }
   function openTask(day){
+    el("#rhythmVideo")?.pause();
     cleanupSnowQuest?.();
     cleanupSnowQuest = undefined;
     cleanupSweater?.();
@@ -2031,7 +2060,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const heading = '<header class="tp-heading"><div class="tp-num">' + String(day).padStart(2, "0") + '</div>' +
       '<h2 class="tp-title">' + esc(d.title) + '</h2></header>';
     const memeTask = Boolean(d.images?.[0]?.starter);
-    el("#tpInner").innerHTML = d.memeTranslations ? AdventMemeCarousel.html(d, heading) : d.sweater ? sweaterHTML(heading) : d.snowGlobe ? snowQuestHTML(heading) : d.alphabet ? alphabetTaskHTML(d, heading) : day === 10 ? checkoutHTML(heading) : day === 9 ? holidayRoomHTML(heading) : day === 8 ? wrappedTaskHTML(heading) : d.songQuiz ? songTaskHTML(d, heading) : d.shapePuzzle ? shapeTaskHTML(d.shapePuzzle, heading) : memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
+    el("#tpInner").innerHTML = d.rhythmVideo ? rhythmHTML(heading) : d.memeTranslations ? AdventMemeCarousel.html(d, heading) : d.sweater ? sweaterHTML(heading) : d.snowGlobe ? snowQuestHTML(heading) : d.alphabet ? alphabetTaskHTML(d, heading) : day === 10 ? checkoutHTML(heading) : day === 9 ? holidayRoomHTML(heading) : day === 8 ? wrappedTaskHTML(heading) : d.songQuiz ? songTaskHTML(d, heading) : d.shapePuzzle ? shapeTaskHTML(d.shapePuzzle, heading) : memeTask ? memeTaskHTML(d, heading) : d.sequence ? task3HTML(d, animation, heading) :
       '<div class="tp-reading">' + heading +
       '<p class="tp-text">' + esc(d.task) + '</p>' +
       items + task2 + shots + media + letters + '</div>' +
@@ -2045,7 +2074,8 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     const page = el("#taskPage");
     window.AdventTree?.frame(page, day);
     page.hidden = false;
-    page.classList.toggle("tp-interactive-task", Boolean(d.sweater || d.snowGlobe || d.alphabet || day === 10 || day === 9 || day === 8 || d.phrases || d.sequence || memeTask || d.shapePuzzle || d.songQuiz));
+    page.classList.toggle("tp-interactive-task", Boolean(d.rhythmVideo || d.sweater || d.snowGlobe || d.alphabet || day === 10 || day === 9 || day === 8 || d.phrases || d.sequence || memeTask || d.shapePuzzle || d.songQuiz));
+    page.classList.toggle("tp-rhythm-task", Boolean(d.rhythmVideo));
     page.classList.toggle("tp-alphabet-task", Boolean(d.alphabet));
     page.classList.toggle("tp-snow-quest", Boolean(d.snowGlobe || d.sweater));
     page.classList.toggle("tp-sweater-task", Boolean(d.sweater));
@@ -2092,6 +2122,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     if (memeTask) setupMemes(d, day);
     if (d.memeTranslations) AdventMemeCarousel.mount(el("#tpInner"), d.memeTranslations, account);
     if (d.songQuiz) setupSongTask(d, day);
+    if (d.rhythmVideo) setupRhythm();
     if (day === 8) setupWrappedTask(day);
     if (day === 9) setupHolidayRoom(day);
     if (day === 10) setupCheckout(day);
@@ -2121,6 +2152,7 @@ body:has(#taskPage:not([hidden]), #treePage:not([hidden])) .village-motion g { a
     });
   }
   function closeTask(){
+    el("#rhythmVideo")?.pause();
     cleanupSnowQuest?.();
     cleanupSnowQuest = undefined;
     cleanupSweater?.();
