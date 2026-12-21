@@ -5,7 +5,7 @@ window.startWrapped = () => {
     ['Welcome','intro','welcome'],['Top 5 Lessons','concentric','topics'],
     ['Top 5 Grammar','concentric','grammar'],['Top 5 Words','flip','phrases'],
     ['Analog Receipt','checkers','print'],['Your English Place','concentric','place'],
-    ['Guess the Word','flip','guess'],['New Activity of the Year','intro','plot'],
+    ['Guess the Word','flip','guess'],
     ['Aura Points','checkers','aura'],['Word Cipher','checkers','cipher'],
     ['Choose Your 2027 Sequel','flip','sequel'],['Your Year Archive','concentric','archive']
   ];
