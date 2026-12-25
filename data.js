@@ -258,9 +258,15 @@ window.ADVENT = {
       items: { a: ["Например: карнавальные костюмы из марли, стенгазеты, походы в баню 31-го, самодельные ёлочные игрушки."] }
     },
     {
-      d: 20, wd: "вс", type: "music", min: 6, title: "Christmas on Beat",
-      task: "Say the Christmas words out loud as the green frame lands on each picture.",
-      rhythmVideo: true
+      d: 20, wd: "вс", type: "fun", min: 6, title: "Alphabet in two minutes",
+      task: "Write one Christmas word for each letter of the alphabet. You have two minutes.",
+      b1: "Ten letters is already a win.",
+      b2: "All 26 — plus one word with a story behind it.",
+      out: "Список букв и слов.",
+      word: "hearty",
+      note: "25-го почти никто не учится: задание должно занимать пять минут и не требовать подготовки.",
+      prompt: "A — advent … B — bells …",
+      items: { a: ["A — advent calendar", "B — bells", "C — candle", "…"] }
     },
     {
       d: 21, wd: "пн", type: "music", min: 8, title: "The song of your year",
@@ -309,15 +315,9 @@ window.ADVENT = {
       ]
     },
     {
-      d: 25, wd: "пт", type: "fun", min: 6, title: "Alphabet in two minutes",
-      task: "Write one Christmas word for each letter of the alphabet. You have two minutes.",
-      b1: "Ten letters is already a win.",
-      b2: "All 26 — plus one word with a story behind it.",
-      out: "Список букв и слов.",
-      word: "hearty",
-      note: "25-го почти никто не учится: задание должно занимать пять минут и не требовать подготовки.",
-      prompt: "A — advent … B — bells …",
-      items: { a: ["A — advent calendar", "B — bells", "C — candle", "…"] }
+      d: 25, wd: "пт", type: "music", min: 6, title: "Christmas on Beat",
+      task: "Say the Christmas words out loud as the green frame lands on each picture.",
+      rhythmVideo: true
     },
     {
       d: 26, wd: "сб", type: "culture", min: 8, title: "Explain it to a twelve-year-old",
