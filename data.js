@@ -290,15 +290,15 @@ window.ADVENT = {
       items: { a: ["IN: slow mornings, physical books, voice notes", "OUT: 5 a.m. workouts, endless group chats, “let’s circle back”"] }
     },
     {
-      d: 23, wd: "ср", type: "word", min: 7, title: "Word chain",
-      task: "Start with SNOW. Each new word starts with the previous word’s last letter. Write ten words without repeats.",
-      b1: "Any words are fine — the point is speed.",
-      b2: "Winter words only, and at least one compound (snowman, ice-skating).",
-      out: "10 слов.",
-      word: "to come up with",
-      note: "Быстрая игра на скорость и на первую букву. Хорошо работает голосом: студент диктует цепочку.",
-      prompt: "snow → window → …",
-      items: { a: ["snow → window → …", "Подсказка: думайте о буквах, а не о смысле."] }
+      d: 23, wd: "ср", type: "trend", min: 9, title: "Mini survey",
+      task: "Ask five people about their resolutions for 2027. Report their answers.",
+      b1: "“Three out of five people said…”",
+      b2: "Add one surprising finding and one conclusion: “This suggests that…”",
+      out: "Мини-отчёт, 60 секунд.",
+      word: "to carry out a survey",
+      note: "Настоящие данные вместо выдуманной статистики. Плюс reported speech и квантификаторы — сами, без правила.",
+      prompt: "Three out of five people said …",
+      items: { a: ["3 out of 5 people said…", "The most popular answer was…", "Nobody mentioned…"] }
     },
     {
       d: 24, wd: "чт", type: "screen", min: 9, title: "No words needed",
@@ -353,15 +353,15 @@ window.ADVENT = {
       items: { a: ["Forbidden: good, nice, cool, amazing."] }
     },
     {
-      d: 29, wd: "вт", type: "trend", min: 9, title: "Mini survey",
-      task: "Ask five people about their resolutions for 2027. Report their answers.",
-      b1: "“Three out of five people said…”",
-      b2: "Add one surprising finding and one conclusion: “This suggests that…”",
-      out: "Мини-отчёт, 60 секунд.",
-      word: "to carry out a survey",
-      note: "Настоящие данные вместо выдуманной статистики. Плюс reported speech и квантификаторы — сами, без правила.",
-      prompt: "Three out of five people said …",
-      items: { a: ["3 out of 5 people said…", "The most popular answer was…", "Nobody mentioned…"] }
+      d: 29, wd: "вт", type: "word", min: 7, title: "Word chain",
+      task: "Start with SNOW. Each new word starts with the previous word’s last letter. Write ten words without repeats.",
+      b1: "Any words are fine — the point is speed.",
+      b2: "Winter words only, and at least one compound (snowman, ice-skating).",
+      out: "10 слов.",
+      word: "to come up with",
+      note: "Быстрая игра на скорость и на первую букву. Хорошо работает голосом: студент диктует цепочку.",
+      prompt: "snow → window → …",
+      items: { a: ["snow → window → …", "Подсказка: думайте о буквах, а не о смысле."] }
     },
     {
       d: 30, wd: "ср", type: "word", min: 8, title: "3–2–1",
